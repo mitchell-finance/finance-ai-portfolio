@@ -1,8 +1,19 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from check import HERE, compare, read_rows
 
 
 class PaymentTests(unittest.TestCase):
+    def test_spaces_cannot_stand_in_for_a_payment_reference(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "payments.csv"
+            for row in ["   ,INV-101,240000", "SUP-01,   ,240000"]:
+                with self.subTest(row=row):
+                    path.write_text("supplier,invoice,pence\n" + row + "\n", encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "Invalid payment at line 2"):
+                        read_rows(path)
+
     def setUp(self):
         self.approved = read_rows(HERE / "approved.csv")
 

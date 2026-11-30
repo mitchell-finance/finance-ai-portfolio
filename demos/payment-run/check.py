@@ -15,7 +15,7 @@ def read_rows(path):
         rows = []
         for line, row in enumerate(reader, start=2):
             supplier, invoice, amount = (row.get(k) for k in reader.fieldnames)
-            if (None in row or not supplier or not invoice or not amount
+            if (None in row or not (supplier or "").strip() or not (invoice or "").strip() or not amount
                     or not amount.isascii() or not amount.isdigit() or int(amount) <= 0):
                 raise ValueError(f"Invalid payment at line {line}")
             rows.append((supplier, invoice, int(amount)))
