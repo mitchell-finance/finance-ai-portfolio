@@ -43,7 +43,7 @@ For a credit-control pilot, I’d agree with finance which invoices can be chase
 
 ## Run the examples
 
-On 30 November 2026 I ran all 90 tests across 14 demos on Windows using Python 3.13.14. [Run the same checks](run_tests.py).
+On 1 December 2026 I ran all 92 tests across 14 demos on Windows using Python 3.13.14. [Run the same checks](run_tests.py).
 
 From the repository folder, use Python 3.10 or later. The checks run offline with the standard library.
 

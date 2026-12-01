@@ -19,4 +19,6 @@ I’d put £6,600 against the whole hire period. Of that, £1,100 is already in 
 
 [Read the actual program output](expected-output.txt)
 
+**What happens when the invoice replaces an accrual?** In my [month-end example](accrual-reversal.json), finance accrues £1,100 for week one, reverses that posting in full, then books the supplier invoice for £1,100. I expect the three ledger lines to recognise one week of hire. Running `python forecast.py accrual-reversal.json` gives £5,500 still to recognise, £52,600 forecast final cost and £7,400 margin. The reversal names its original posting so the check also works when the export arrives in a different order. Partial or repeated reversals need review.
+
 [Back to my portfolio](../../README.md)

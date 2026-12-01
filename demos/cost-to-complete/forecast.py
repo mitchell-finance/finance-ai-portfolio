@@ -1,5 +1,6 @@
 """Bridge the previous whole-job forecast to the revised forecast, in whole GBP."""
 import json
+import argparse
 from pathlib import Path
 
 
@@ -11,8 +12,19 @@ def bridge(case):
     rows = case["ledger"]
     if len({row["ref"] for row in rows}) != len(rows):
         raise ValueError("Review duplicate ledger references")
-    if any(type(row["amount"]) is not int or row["amount"] < 0 for row in rows):
+    if any(type(row["amount"]) is not int for row in rows):
         raise ValueError("Review ledger amount")
+    postings = {row["ref"]: row["amount"] for row in rows}
+    reversed_refs = set()
+    for row in rows:
+        if "reverses" in row:
+            ref = row["reverses"]
+            if (row["amount"] >= 0 or postings.get(ref) != -row["amount"]
+                    or ref in reversed_refs):
+                raise ValueError("Review accrual reversal against its original posting")
+            reversed_refs.add(ref)
+        elif row["amount"] < 0:
+            raise ValueError("Identify the posting reversed by the negative ledger amount")
     allowance = old["weeks"] * old["weekly_rate"]
     hire = revised["weeks"] * revised["weekly_rate"]
     accrued = sum(row["amount"] for row in rows)
@@ -23,7 +35,9 @@ def bridge(case):
 
 
 if __name__ == "__main__":
-    case = json.loads(Path(__file__).with_name("forecast.json").read_text())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("case", nargs="?", type=Path, default=Path(__file__).with_name("forecast.json"))
+    case = json.loads(parser.parse_args().case.read_text(encoding="utf-8"))
     for label, value in zip(("Revised hire", "Hire still to recognise", "Forecast final cost",
                              "Forecast margin"), bridge(case)):
         print(f"{label}: GBP {value:,}")
