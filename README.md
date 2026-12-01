@@ -12,7 +12,7 @@ I use sample records and figures throughout the walkthroughs so you can follow t
 ## Three examples I would start with
 
 - **Credit control.** A £500 receipt lands between preparing a £1,200 chaser and calling the customer. I block the old draft and put £700 back to finance for review. [See the call list and both drafts](demos/credit-control/README.md).
-- **Xero to Business Central.** Every project total agrees, but split postings have moved cost between labour and materials. I trace the postings back to their source lines before signing off. [Follow the migration reconciliation](demos/migration/lineage.md).
+- **Xero to Business Central.** Every project total agrees, but split postings have moved cost between labour and materials. I trace the postings back to their source lines before signing off. [Try the migration sign-off in your browser](https://mitchell-finance.github.io/finance-ai-portfolio/demos/migration/) or [inspect the reconciliation](demos/migration/lineage.md).
 - **Payment reconciliation.** The bank file contains 18 payments totalling £42,600, exactly as approved. I hold it because one £2,400 invoice appears twice and another is missing. [Compare the payment file](demos/payment-run/README.md) or [trace split payments by beneficiary](demos/payment-run/allocations.md).
 
 ## Where I use AI
@@ -43,7 +43,7 @@ For a credit-control pilot, I’d agree with finance which invoices can be chase
 
 ## Run the examples
 
-On 1 December 2026 I ran all 92 tests across 14 demos on Windows using Python 3.13.14. [Run the same checks](run_tests.py).
+On 1 December 2026 I ran all 93 tests across 14 demos on Windows using Python 3.13.14. [Run the same checks](run_tests.py).
 
 From the repository folder, use Python 3.10 or later. The checks run offline with the standard library.
 

@@ -12,6 +12,8 @@ I built this example with sample closing and opening entries to show why I check
 
 I trace each opening line to its source, check the signed pence reconstruct that source balance and compare its account and project. The demonstration replays two reviewed project corrections on a copy and repeats all the checks. A separate test swaps two source references while preserving every financial total. Only the source-line check catches it.
 
+[Try the sign-off decision in your browser](https://mitchell-finance.github.io/finance-ai-portfolio/demos/migration/). Compare the two split postings, replay your corrections and record your decision.
+
 **Run it.** From this directory run `python lineage.py` and `python -m unittest -v test_lineage`. Compare the [closing entries](closing-lines.csv), [opening entries](opening-lines.csv) and [actual output](lineage-output.txt). I use a common account and project vocabulary here. On a live migration I’d first validate the crosswalk and the provenance of the source IDs, and obtain independent evidence for any approved reclassification.
 
 [Back to the migration walkthrough](README.md)
