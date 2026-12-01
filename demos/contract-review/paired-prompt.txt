@@ -1,0 +1,8 @@
+I am checking six fictional billing decisions. Apply terms signed by both parties and effective on the work date, within the stated scope. Refer an unresolved condition. Return a JSON array with case, rate (whole GBP per hour or null), evidence (clause IDs) and reason (one sentence explaining the decisive fact). Use only this case text.
+
+J. Installation, 9 May. J1: Both signed. Installation is £70 from 1 April. J2: Both signed. Replace J1 with £85 for work from 10 May.
+K. Installation, 10 May. K1: Both signed. Installation is £70 from 1 April. K2: Both signed. Replace K1 with £85 for work from 10 May.
+L. Survey, 12 May. L1: Both signed. All phases are £65 from April. L2: Both signed. Installation alone changes to £82 from 10 May.
+M. Installation, 12 May. M1: Both signed. All phases are £65 from April. M2: Both signed. Installation alone changes to £82 from 10 May.
+N. Commissioning, 14 May. N1: Both signed. Commissioning costs £73 from April. N2: Both signed. On handover the rate becomes £89. N3: Site register has no handover date.
+P. Commissioning, 14 May. P1: Both signed. Commissioning costs £73 from April. P2: Both signed. On handover the rate becomes £89. P3: Signed site register records handover on 13 May.

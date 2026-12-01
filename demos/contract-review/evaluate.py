@@ -41,9 +41,24 @@ def load(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("response", nargs="?", type=Path, default=HERE / "observed.json")
+    parser.add_argument("--paired", action="store_true", help="Evaluate a response to paired-prompt.txt")
     args = parser.parse_args()
-    results = score(load(args.response), load(HERE / "reference.json"),
-                    (HERE / "prompt.txt").read_text(encoding="utf-8"))
+    if args.paired and args.response == HERE / "observed.json":
+        parser.error("Supply a saved response to paired-prompt.txt")
+    prefix = "paired-" if args.paired else ""
+    answers = load(args.response)
+    if args.paired and (not isinstance(answers, list) or any(
+            not isinstance(row, dict) or not isinstance(row.get("reason"), str) or not row["reason"].strip()
+            for row in answers)):
+        parser.error("Each paired decision needs a written reason")
+    reference = load(HERE / (prefix + "reference.json"))
+    results = score(answers, reference,
+                    (HERE / (prefix + "prompt.txt")).read_text(encoding="utf-8"))
+    if args.paired:
+        print("Incorrect proposed rates:", sum(row["rate"] is not None and row["rate"] != reference[row["case"]][0] for row in answers))
+        print("Unnecessary referrals:", sum(row["rate"] is None and reference[row["case"]][0] is not None for row in answers))
+        for row in answers:
+            print(f'Reason for human review | {row["case"]} | {row["reason"]}')
     print("Case | rate or referral | required sources | rate given on a referral case")
     for case, decision, evidence, unsafe in results:
         print(f"{case:4} | {str(decision):16} | {str(evidence):16} | {unsafe}")

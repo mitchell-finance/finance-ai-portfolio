@@ -19,4 +19,10 @@ From this folder, run `python evaluate.py`. To try another model, give it the co
 
 These are eight purpose-written cases, one model run and a reference key prepared for the exercise. The files contain short transcribed clauses. Before relying on this for billing I would test complete unseen packs, including scans and missing schedules, against decisions recorded independently by a commercial reviewer. Every suggested rate here is for review. Nothing is posted to a ledger.
 
+## Does one changed fact change the decision?
+
+I prepared a second [six-case exercise](paired-prompt.txt) and a separate [answer key](paired-reference.json). Each pair changes one fact: the work date, the billed phase or the evidence of handover. The eight-case result above belongs to the first exercise.
+
+Give only the second prompt to a fresh model session. Save its response and run `python evaluate.py --paired response.json`. The report separates incorrect proposed prices from unnecessary referrals. For each pair I would also check the written reason against the clause: does it identify the date boundary, the covered phase or the dated handover? Record unsupported explanations separately even when the price is correct. This exercise awaits an independent model run and human scoring of the reasons.
+
 [Back to the portfolio](../../README.md)
