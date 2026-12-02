@@ -1,4 +1,7 @@
 """Replay a reviewed order feed. Versions replace the prior value of the same order."""
+import argparse
+
+
 def forecast(deal, value, events):
     messages, revisions, orders = {}, {}, {}
     for event_id, opportunity, order, version, amount in events:
@@ -29,5 +32,20 @@ EVENTS = [
 
 
 if __name__ == "__main__":
-    booked, open_value = forecast("OP17", 48000, EVENTS)
-    print(f"Verified order cover: GBP {booked:,}; still open: GBP {open_value:,}")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cancel-one-order", action="store_true",
+                        help="Replay a cancellation on a deal with two purchase orders")
+    args = parser.parse_args()
+    events = EVENTS.copy()
+
+    def report():
+        booked, open_value = forecast("OP17", 48000, events)
+        print(f"Verified order cover: GBP {booked:,}; still open: GBP {open_value:,}")
+
+    if args.cancel_one_order:
+        events.append(("M04", "OP17", "PO10", 1, 9000))
+        print("Both orders confirmed")
+        report()
+        events.extend([("M05", "OP17", "PO8", 3, 0), EVENTS[0]])
+        print("PO8 cancelled; its earlier confirmation arrives again")
+    report()

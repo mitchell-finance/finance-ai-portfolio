@@ -8,4 +8,15 @@ Run `python order_events.py` and `python -m unittest -v test_order_events`. [Ins
 
 AI can suggest the opportunity from the meeting notes. The calculation requires a confirmed opportunity match and verified source events. Sales reviews the remaining forecast before updating the CRM.
 
+## The buyer cancels one of two orders. What stays booked?
+
+In my fictional £48,000 deal, PO8 covers £16,000 and PO10 covers £9,000. The buyer cancels PO8. Its earlier confirmation then arrives again. I expect the cancellation to reopen £16,000 and the separate £9,000 order to stay booked.
+
+Run `python order_events.py --cancel-one-order` from this folder. The replay gives:
+
+| Stage | Confirmed orders | Still open |
+| --- | ---: | ---: |
+| Both orders confirmed | £25,000 | £23,000 |
+| PO8 cancelled and its old confirmation replayed | £9,000 | £39,000 |
+
 [Back to CRM review](README.md)
