@@ -16,4 +16,6 @@ I built this offline support exercise with fictional invoices. The staging ledge
 
 Run `python recover.py` and `python -m unittest -v` in this folder. The demonstration uses a temporary SQLite file, one closed batch, a trusted source manifest and whole pence. I model the daily control locally. A deployed service would also need a schedule, a named alert recipient and access to the source export and staging system.
 
+**What if the count and value both agree?** In a second fictional run, I increase S101 by one penny to £1,200.01 and reduce S102 by one penny to £824.99. All three invoices arrive and the batch still totals £3,625. I expect the comparison to flag both references and leave the staging ledger untouched. Run `python -m unittest -v test_recover.ImportRecoveryTests.test_offsetting_penny_errors_hold_both_invoices` from this folder to reproduce the hold and check every stored row.
+
 [Source and recovery procedure](recover.py) · [Regression checks](test_recover.py) · [Back to my portfolio](../../README.md)

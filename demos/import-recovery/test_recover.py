@@ -31,6 +31,18 @@ class ImportRecoveryTests(unittest.TestCase):
             recover(self.db, BATCH, self.source)
         self.assertEqual(len(inspect(self.db, BATCH, self.source)[0]), 3)
 
+    def test_offsetting_penny_errors_hold_both_invoices(self):
+        offsets = {"S101": 1, "S102": -1, "S103": 0}
+        staged = [(BATCH, ref, customer, pence + offsets[ref])
+                  for ref, customer, pence in ROWS]
+        self.seed(staged)
+        self.assertEqual(self.db.execute("SELECT COUNT(*), SUM(pence) FROM staged").fetchone(),
+                         (3, 362500))
+        self.assertEqual(inspect(self.db, BATCH, self.source), ([], [], ["S101", "S102"]))
+        with self.assertRaisesRegex(ValueError, "conflicting"):
+            recover(self.db, BATCH, self.source)
+        self.assertEqual(self.db.execute("SELECT * FROM staged ORDER BY invoice").fetchall(), staged)
+
     def test_incomplete_and_duplicate_source_rejected(self):
         for rows in ([], ROWS[:2], [ROWS[0], ROWS[0], ROWS[2]]):
             with self.assertRaises(ValueError):
