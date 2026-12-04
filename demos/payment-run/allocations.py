@@ -1,4 +1,5 @@
 """Reconcile a fictional many-to-many payment schedule, using exact integer pence."""
+import argparse
 import json
 import sqlite3
 from contextlib import closing
@@ -60,13 +61,21 @@ def reconcile(case):
         return {label: db.execute(query).fetchall() for label, query in CHECKS.items()}
 
 
-def load_case():
-    return json.loads(Path(__file__).with_name("allocation-case.json").read_text())
+def load_case(path=None):
+    if path is None:
+        path = Path(__file__).with_name("allocation-case.json")
+    return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
 if __name__ == "__main__":
-    case = load_case()
-    report = reconcile(case)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("schedule", nargs="?", type=Path, help="Allocation schedule to check (JSON)")
+    args = parser.parse_args()
+    try:
+        report = reconcile(load_case(args.schedule))
+    except (OSError, ValueError) as error:
+        print(f"HOLD: cannot reconcile schedule. {error}")
+        raise SystemExit(2)
     for label, rows in report.items():
         print(f"{label}: {len(rows)}")
         for row in rows:

@@ -14,6 +14,8 @@ I would send the **allocation schedule** back for correction. In this case the c
 
 **Run the evidence.** From this directory run `python allocations.py` (status 1 means hold), then `python -m unittest -v test_allocations`. The [data file](allocation-case.json) contains the approved invoices, transfers and allocation rows in pence. The [Python and SQL](allocations.py) reconcile each invoice, each transfer and each relationship. The tests exercise the corrected schedule, missing allocations, duplicate rows and unknown references.
 
+**Recheck the corrected file.** I keep the original as evidence and save a copy of [the schedule](allocation-case.json) as `reviewed.json`. In its allocations, change the invoice on T02 from B09 to A18 and the invoice on T03 from A18 to B09. Keep both £1,000 amounts and the bank transfers as supplied. Run `python allocations.py reviewed.json`. Both allocation difference counts stay at zero, the wrong-beneficiary count falls from two to zero and the result is `MATCH: ready for finance review.` A missing or unreadable schedule returns a hold with status 2.
+
 This independent example assumes unique invoice IDs and trusted supplier identifiers on approved invoices and bank transfers. Verifying actual beneficiary account details is a separate control.
 
 [Back to the payment-run example](README.md)
