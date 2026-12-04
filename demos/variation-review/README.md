@@ -1,5 +1,7 @@
 # The site says 110 metres are finished. How much can I put forward this month?
 
+[Follow the job from site evidence to cash](https://mitchell-finance.github.io/finance-ai-portfolio/demos/variation-review/). In my fictional browser case, I can post October’s £5,300 invoice or leave it in draft. November’s certificate then produces either a second £850 invoice or one revised £6,150 invoice. I assume the earlier £3,200 was settled. A separate £5,300 invoice for the same customer makes the bank receipt ambiguous until the remittance arrives. All values are net GBP. Restarting or refreshing opens a fresh case.
+
 I built this example using sample correspondence for an order of extra ducting on job V17. I’d start by comparing the instruction, the site diary and the signed certificate. The original allowance was 100 metres at £80. A revised instruction replaces it with **120 metres in total at £85**. The site diary records 110 metres installed. On 31 October, the commercial manager has certified 100.
 
 | At 31 October | Net value |

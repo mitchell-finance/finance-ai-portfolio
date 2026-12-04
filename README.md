@@ -9,7 +9,9 @@ For a £30m construction business, I led the client-side finance migration from 
 
 I use sample records and figures throughout the walkthroughs so you can follow the decisions I describe.
 
-## Three examples I would start with
+## Examples I would start with
+
+- **Construction billing.** The site installed 110 metres. I follow the certificate, choose whether to post October’s invoice and trace the customer’s receipt back to the right job. [Try the billing workflow](https://mitchell-finance.github.io/finance-ai-portfolio/demos/variation-review/).
 
 - **Credit control.** A £500 receipt lands between preparing a £1,200 chaser and calling the customer. I block the old draft and put £700 back to finance for review. [See the call list and both drafts](demos/credit-control/README.md).
 - **Xero to Business Central.** Every project total agrees, but split postings have moved cost between labour and materials. I trace the postings back to their source lines before signing off. [Try the migration sign-off in your browser](https://mitchell-finance.github.io/finance-ai-portfolio/demos/migration/) or [inspect the reconciliation](demos/migration/lineage.md).
@@ -43,7 +45,7 @@ For a credit-control pilot, I’d agree with finance which invoices can be chase
 
 ## Run the examples
 
-On 4 December 2026 I ran all 96 tests across 14 demos on Windows using Python 3.13.14. [Run the same checks](run_tests.py).
+On 4 December 2026 I ran all 97 tests across 14 demos on Windows using Python 3.13.14. [Run the same checks](run_tests.py).
 
 From the repository folder, use Python 3.10 or later. The checks run offline with the standard library.
 
