@@ -48,7 +48,9 @@ I used two fictional overdue invoices for £2,400 each. The bank receipt identif
 | Remittance names INV-A | £2,400 | £0 | £2,400 | INV-B only |
 | Same remittance arrives again | £2,400 | £0 | £2,400 | INV-B only |
 
-From this folder, run `python unapplied.py` to see all three decisions. The replay starts from the same pre-allocation snapshot each time. It covers one receipt settling one invoice in full. Conflicting instructions require finance review. [Sample records](data/unapplied-receipt.json) · [Actual output and draft](unapplied-output.txt) · [Regression tests](test_unapplied.py)
+From this folder, run `python unapplied.py` to see all three decisions. The replay starts from the same pre-allocation snapshot each time. Conflicting instructions require finance review. [Sample records](data/unapplied-receipt.json) · [Actual output and draft](unapplied-output.txt) · [Regression tests](test_unapplied.py)
+
+**What if the customer pays £900 towards invoice A?** Run `python unapplied.py --part-payment`. Before remittance arrives I hold the invoice-specific reminder. Once the customer identifies A, I expect £1,500 still due on A and £2,400 on B. The replay shows both balances in the £3,900 draft. Repeating the advice leaves both balances unchanged. If the receipt exceeds A’s open balance, I refer the surplus to finance for allocation.
 
 ## Client work I delivered
 

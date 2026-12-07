@@ -32,3 +32,17 @@ class UnappliedReceiptTests(unittest.TestCase):
     def test_conflicting_advice_requires_review(self):
         with self.assertRaisesRegex(DataError, "Conflicting"):
             self.review([self.advice, dict(self.advice, invoice="INV-B")])
+
+    def test_named_partial_receipt_reduces_only_invoice_a(self):
+        self.case["receipt"]["pence"] = 90000
+        self.assertEqual(self.review([]), (480000, 90000, 390000, None))
+        result = self.review([self.advice])
+        self.assertEqual(result[:3], (390000, 0, 390000))
+        self.assertIn("INV-A (£1,500.00)", result[3])
+        self.assertIn("INV-B (£2,400.00)", result[3])
+        self.assertEqual(self.review([self.advice, self.advice]), result)
+
+    def test_excess_on_named_invoice_stays_on_hold(self):
+        self.case["receipt"]["pence"] = 250000
+        with self.assertRaisesRegex(DataError, "cannot absorb"):
+            self.review([self.advice])

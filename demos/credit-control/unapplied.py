@@ -1,4 +1,5 @@
 """Replay a single identified customer receipt against a pre-allocation snapshot."""
+import argparse
 from copy import deepcopy
 from datetime import datetime
 from pathlib import Path
@@ -31,8 +32,8 @@ def position(snapshot, receipt, advice, now):
     target = targets.pop()
     invoice = next((row for row in ledger["invoices"]
                     if row["reference"] == target and row["customer_id"] == customer), None)
-    if invoice is None or amount != invoice["gross_pence"] - invoice["received_pence"]:
-        raise DataError("Hold for review: expected one matching invoice balance")
+    if invoice is None or amount > invoice["gross_pence"] - invoice["received_pence"]:
+        raise DataError("Hold for review: named invoice cannot absorb the full receipt")
     invoice["received_pence"] += amount
     review = review_customer(ledger, customer, now)
     remaining = sum(row.outstanding_pence for row in review.decisions)
@@ -40,7 +41,13 @@ def position(snapshot, receipt, advice, now):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--part-payment", action="store_true",
+                        help="Replay a GBP 900 receipt against invoice A")
+    args = parser.parse_args()
     case = load_snapshot(HERE / "data" / "unapplied-receipt.json")
+    if args.part_payment:
+        case["receipt"]["pence"] = 90000
     now = datetime.fromisoformat(case["snapshot"]["checked_at"])
     for label, advice in (("Bank receipt only", []), ("Remittance received", [case["advice"]]),
                           ("Duplicate remittance", [case["advice"]] * 2)):
