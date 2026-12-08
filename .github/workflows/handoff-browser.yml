@@ -4,10 +4,12 @@ on:
     paths:
       - 'demos/lead-handoff/**'
       - '.github/workflows/handoff-browser.yml'
+      - '!**/README.md'
   pull_request:
     paths:
       - 'demos/lead-handoff/**'
       - '.github/workflows/handoff-browser.yml'
+      - '!**/README.md'
   workflow_dispatch:
 permissions:
   contents: read
