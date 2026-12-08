@@ -1,6 +1,6 @@
 # Can we commit £18,000 when the bank shows £77,900?
 
-I built this independent demonstration using fictional records for Beacon Yard Analytics, a UK subscription business. It shows the advice I would give its founder after taking over a month-end close from an external bookkeeper.
+I built this example using fictional financial records.
 
 **My decision: defer the software purchase, correct the November pack and protect payroll.** The draft shows a £3,000 operating profit. After three evidenced corrections, November made a **£12,100 operating loss**. If the customers pay late, buying the software takes cash below the founder’s £30,000 minimum in week four. I’d also hold the supplier file until one overseas beneficiary is corrected.
 
