@@ -1,0 +1,95 @@
+"""Signed-out desktop and phone-width smoke checks. Requires Playwright for Python."""
+import os
+import re
+import sys
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "demos/finance-control"))
+from review import close_month, forecast, load_case
+
+FINANCE = os.environ.get("FINANCE_DEMO_URL", "https://mitchell-finance.github.io/finance-ai-portfolio").rstrip("/")
+SCHOOL = os.environ.get("SCHOOL_DEMO_URL", "https://mitchell-finance.github.io/school-finance-lab").rstrip("/")
+
+
+def open_case(page, url):
+    response = page.goto(url)
+    assert response and response.ok, url
+    expect(page.locator("h1")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Page overflow: {url}"
+
+
+def click(page, label):
+    page.get_by_role("button", name=label, exact=True).click()
+
+
+def finance_cases(page):
+    open_case(page, FINANCE + "/demos/migration/")
+    click(page, "Sign off project costs")
+    expect(page.locator("#decision")).to_contain_text("Sign-off held")
+    page.get_by_text("Inspect the original exports", exact=True).click()
+    expect(page.get_by_text("Closing records (CSV)", exact=True)).to_be_visible()
+
+    open_case(page, FINANCE + "/demos/variation-review/")
+    click(page, "Review the October certificate")
+    click(page, "Keep £5,300 in draft")
+    expect(page.locator("#figures")).to_contain_text("Draft")
+    page.locator("#docs summary").click()
+    expect(page.locator("#sources")).to_be_visible()
+
+    open_case(page, FINANCE + "/demos/finance-control/")
+    case = load_case()
+    ledger, _ = close_month(case)
+    page.get_by_text("Inspect all 13 weekly balances").click()
+    for timing in [2, 9, 0]:
+        for buy in [False, True]:
+            page.locator("#collection").select_option(str(timing))
+            page.locator("#buy").set_checked(buy)
+            rows = forecast(case, ledger, timing or None, buy)
+            balances = [("-" if cash < 0 else "") + f"£{abs(cash):,.0f}" for _, _, _, cash in rows]
+            expect(page.locator("#rows tr td:last-child")).to_have_text(balances)
+            first = next((w for w, _, _, c in rows if c < case["forecast"]["floor"]), None)
+            expect(page.locator("#risk")).to_contain_text(f"week {first}:" if first else "All 13")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def school_cases(page):
+    open_case(page, SCHOOL + "/trip-settlement/")
+    click(page, "Compare statement")
+    expect(page.locator("#result")).to_contain_text("£24")
+
+    open_case(page, SCHOOL + "/delegated-approval/")
+    for selector in ["#decide", "#quote", "#decide", "#lead", "#issue"]:
+        page.locator(selector).click()
+    expect(page.locator("#followOrder")).to_be_visible()
+    page.locator("#followOrder").click()
+    expect(page).to_have_url(re.compile(r"order=PO-SC-18"))
+    for label in ["Receive ten kits", "Import invoice INV-208", "Raise supplier query",
+                  "Supplier sends two kits", "Confirm receipt of two kits", "Post to science budget"]:
+        click(page, label)
+    page.locator("#inspection").click()
+    for label in ["Review the inspection report", "Request a £400 credit", "Post the £400 credit",
+                  "Recheck the same credit note"]:
+        click(page, label)
+    expect(page.locator("#message")).to_contain_text("already posted")
+    expect(page.locator("#position")).to_contain_text("£2,000")
+    page.locator("#docs summary").click()
+    expect(page.locator("#trail")).to_contain_text("CN-210")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+if __name__ == "__main__":
+    with sync_playwright() as driver:
+        browser = driver.chromium.launch(channel=os.environ.get("BROWSER_CHANNEL") or None)
+        for width in [1280, 390]:
+            context = browser.new_context(viewport={"width": width, "height": 844})
+            page = context.new_page()
+            errors = []
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            finance_cases(page)
+            school_cases(page)
+            assert not errors, errors
+            print(f"Passed seven workflow checks at {width}px")
+            context.close()
+        browser.close()
