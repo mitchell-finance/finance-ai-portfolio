@@ -4,7 +4,7 @@ Stephen Mitchell · Finance Director and software developer
 
 **Mitchell Finance & Technology Ltd · Liverpool · Available for fractional FD work, contract roles and finance systems projects across the UK**
 
-My work spans finance leadership, systems migration and software development. I work with management teams on financial planning and control, build integrations and use AI to automate processes. That work is shaping the finance platform I’m developing. [Request a private demo](mailto:stephen@mitchellfinance.co.uk?subject=Finance%20platform%20demo).
+My work spans finance leadership, systems migration and software development. I work with management teams on financial planning and control, build integrations and use AI to automate processes. That work is shaping the finance platform I’m developing. [Request a private demo](mailto:stephen@mitchellfinance.co.uk?subject=Finance%20platform%20demo&body=Hi%20Stephen%2C%0D%0A%0D%0AI%E2%80%99d%20like%20a%20private%20walkthrough%20of%20your%20finance%20platform.%20Could%20you%20suggest%20a%20couple%20of%20times%20that%20would%20work%3F%0D%0A%0D%0AMany%20thanks.).
 
 **Client delivery.** My work includes a utilities billing changeover and finance systems migration. [Read the migration case](demos/migration/README.md).
 
