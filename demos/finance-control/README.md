@@ -64,7 +64,9 @@ The first two scenarios both finish at £35,180. Their week-eight balances diffe
 
 You can check how I reached the £18,000 spending decision yourself. For a quick second opinion, use the prompt below. To see every week of the cash forecast and check the supplier payments, use the small download.
 
-### Quick check with your AI tool
+<a id="quick-check-with-your-ai-tool"></a>
+
+### Review it yourself with your AI tool
 
 1. Open a new chat in your AI tool. Give it [this worked example](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/finance-control/README.md) and the [source figures](november.json). If it can’t open links, paste the text from both pages.
 2. Copy and send this prompt:

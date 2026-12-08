@@ -19,3 +19,9 @@ I would send the **allocation schedule** back for correction. In this case the c
 This independent example assumes unique invoice IDs and trusted supplier identifiers on approved invoices and bank transfers. Verifying actual beneficiary account details is a separate control.
 
 [Back to the payment-run example](README.md)
+
+## Review it yourself
+
+Give your AI tool this page and the [case evidence](allocation-case.json). Include any comparison files linked above.
+
+> Reconcile each payment to its invoice allocations and beneficiary. Which exception survives a total-only check, and what would you verify before release? If evidence is missing, say what you would request.

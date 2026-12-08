@@ -1,0 +1,20 @@
+lead_id,kind,actor,occurred_at
+L01,assigned,SDR-East,2026-11-18 09:20:00
+L01,outreach,SDR-East,2026-11-18 10:10:00
+L02,assigned,SDR-East,2026-11-18 09:20:00
+L02,outreach,SDR-East,2026-11-18 10:10:00
+L03,assigned,SDR-East,2026-11-18 09:20:00
+L03,outreach,SDR-East,2026-11-18 10:10:00
+L04,assigned,SDR-East,2026-11-18 09:20:00
+L04,outreach,SDR-East,2026-11-18 10:10:00
+L05,assigned,SDR-East,2026-11-18 09:20:00
+L05,outreach,SDR-East,2026-11-18 10:10:00
+L06,assigned,SDR-East,2026-11-18 09:20:00
+L06,outreach,SDR-East,2026-11-18 10:10:00
+L07,assigned,SDR-East,2026-11-18 09:20:00
+L07,outreach,SDR-East,2026-11-18 10:10:00
+L08,assigned,SDR-East,2026-11-18 09:20:00
+L08,outreach,SDR-East,2026-11-18 10:10:00
+L10,assigned,Account-Jo,2026-11-18 09:15:00
+L12,assigned,SDR-East,2026-11-18 09:10:00
+L12,automated_email,Marketing,2026-11-18 09:12:00

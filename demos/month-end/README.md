@@ -20,3 +20,9 @@ I use sample figures to show how I’d explain a late supplier invoice. The boar
 **Technical route.** Run `python pack.py` for the corrected input or `python pack.py --export stale-project-costs.json` to reproduce the hold. Run `python -m unittest -v` from this folder. The comparison reads local files, uses whole GBP and assumes one invoice fully replaces one accrual. A changed unrelated cost or mismatched work reference requires separate investigation. It prepares a management-report comparison without posting journals.
 
 [Back to my portfolio](../../README.md)
+
+## Review it yourself
+
+Give your AI tool this page and the [case evidence](issued.json). Include any comparison files linked above.
+
+> Compare the issued pack with the later invoice linked above. Rebuild the profit bridge and explain how you would preserve the originally issued figures. If evidence is missing, say what you would request.

@@ -24,3 +24,9 @@ For this cutover I expect three closing rows and four opening rows from the samp
 [Back to the portfolio](../../README.md)
 
 **A harder cutover decision:** [Both project margins agree. Can I trust the labour and materials figures?](lineage.md) Follow two split postings through four offsetting differences and test their source references.
+
+## Review it yourself
+
+Give your AI tool this page and the [case evidence](xero.csv). Include any comparison files linked above.
+
+> Compare the closing and opening exports linked on this page by account and project. Which total conceals a mismatch, and what mapping evidence would allow cutover? If evidence is missing, say what you would request.

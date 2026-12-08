@@ -18,3 +18,9 @@ Run `python receipt_review.py` and `python -m unittest -v` from this directory. 
 I require a positive whole-number revision on both the order and approval. If either reference is missing, I hold the invoice even when the quantities agree.
 
 [Back to my portfolio](../../README.md)
+
+## Review it yourself
+
+Give your AI tool this page and the [case evidence](receipt_review.py). Include any comparison files linked above.
+
+> Trace the inspection correction to the receipt and invoice. Which quantity is eligible for matching, who must review the exception, and which evidence closes it? If evidence is missing, say what you would request.

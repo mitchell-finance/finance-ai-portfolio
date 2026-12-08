@@ -17,3 +17,9 @@ I trace each opening line to its source, check the signed pence reconstruct that
 **Run it.** From this directory run `python lineage.py` and `python -m unittest -v test_lineage`. Compare the [closing entries](closing-lines.csv), [opening entries](opening-lines.csv) and [actual output](lineage-output.txt). I use a common account and project vocabulary here. On a live migration I’d first validate the crosswalk and the provenance of the source IDs, and obtain independent evidence for any approved reclassification.
 
 [Back to the migration walkthrough](README.md)
+
+## Review it yourself
+
+Give your AI tool this page and the [case evidence](closing-lines.csv). Include any comparison files linked above.
+
+> Match the closing rows to the opening rows using the linked evidence. Which split postings explain why project totals agree while cost categories differ? If evidence is missing, say what you would request.

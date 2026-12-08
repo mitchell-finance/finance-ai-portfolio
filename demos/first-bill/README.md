@@ -72,3 +72,9 @@ python demos/first-bill/boundary.py
 ```
 
 [Back to the finance portfolio](../../README.md)
+
+## Review it yourself
+
+Give your AI tool this page and the [case evidence](queue-offsetting.csv). Include any comparison files linked above.
+
+> Use the contract, trial and pending queue linked above to rebuild June by service. Explain how a zero net queue can still block release and specify the evidence UK Finance needs. If evidence is missing, say what you would request.

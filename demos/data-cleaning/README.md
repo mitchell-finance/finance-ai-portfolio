@@ -14,3 +14,9 @@ I keep the original IDs and names intact. A normalised name is a search aid. It 
 Run `python clean.py` and `python -m unittest -v`. The [matching rules and records](clean.py) deliberately use conservative exact identifiers and report one decision per input row. In the sample decision log the owner approved L1 against M1. The export contains that one mapping. L2 stays with the supplier data owner to resolve the legal entity, L3 goes to accounts payable for independent bank verification, and L4 needs supporting records from purchasing. The control accounts for all four source rows: one accepted, three pending. A later change to the reviewed bank label invalidates the approval on replay.
 
 [Back to my portfolio](../../README.md)
+
+## Review it yourself
+
+Give your AI tool this page and the [case evidence](clean.py). Include any comparison files linked above.
+
+> Review the sample supplier records. Which matches are safe to propose and which conflicting fields require a person to decide? Cite the source fields. If evidence is missing, say what you would request.

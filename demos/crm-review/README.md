@@ -16,6 +16,14 @@ There is still a useful update to make. I’d propose a task for the account man
 
 [Read the actual program output](expected-output.txt)
 
+[Earlier in the sales process: review the 12-lead handoff](../lead-handoff/README.md).
+
 [Back to my portfolio](../../README.md)
 
 [Advanced case: reconcile partial orders, late revisions and repeated events](order-events.md).
+
+## Review it yourself
+
+Give your AI tool this page and the [case evidence](meeting.json). Include any comparison files linked above.
+
+> Compare the proposed stage change with the buyer’s actual words and the order evidence. Draft one supported task and identify the decision that still needs human approval. If evidence is missing, say what you would request.

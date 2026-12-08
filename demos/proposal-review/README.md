@@ -22,3 +22,9 @@ I built this example with a sample manufacturing enquiry. A buyer has requested 
 [Back to my portfolio](../../README.md)
 
 [Advanced case: carry terms forward across partial amendments](amendments.md).
+
+## Review it yourself
+
+Give your AI tool this page and the [case evidence](quote.json). Include any comparison files linked above.
+
+> Compare the draft commitments with the buyer’s wording and priced terms. Identify an unsupported promise and propose wording a commercial reviewer could approve. If evidence is missing, say what you would request.
