@@ -62,15 +62,22 @@ The first two scenarios both finish at £35,180. Their week-eight balances diffe
 
 ## Reproduce the review
 
-### Check the recommendation with your own AI tool
+You can check how I reached the £18,000 spending decision yourself. For a quick second opinion, use the prompt below. To see every week of the cash forecast and check the supplier payments, use the small download.
 
-Give your tool this README and the [source figures](november.json), then copy this prompt:
+### Quick check with your AI tool
+
+1. Open a new chat in your AI tool. Give it [this worked example](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/finance-control/README.md) and the [source figures](november.json). If it can’t open links, paste the text from both pages.
+2. Copy and send this prompt:
 
 > Using only the supplied records, independently calculate November operating profit and week-four closing cash if customers pay in week nine and the software is bought upfront. Show your workings, flag any discrepancy with the README, and identify one assumption you would verify before advising the founder. If an input is missing, name it.
 
-### Run the checks locally
+Compare its workings with mine. The three adjustments give a **£12,100 operating loss**. With the purchase paid upfront and customers paying in week nine, week four closes at **£28,280**, or **£1,720 below** the cash minimum.
 
-[Download just this example (ZIP)](https://github.com/mitchell-finance/finance-ai-portfolio/releases/download/finance-control-v1/finance-control.zip). Extract it, open the `finance-control` folder and run these commands there with Python 3.10 or later.
+### Run the full check on your computer
+
+1. [Download just this example (ZIP)](https://github.com/mitchell-finance/finance-ai-portfolio/releases/download/finance-control-v1/finance-control.zip) and extract it.
+2. Open the extracted `finance-control` folder, then open a terminal there. On Windows, click the folder’s address bar, type `powershell` and press Enter.
+3. With Python 3.10 or later installed, run the commands below one at a time. The first prints the corrected accounts and 13-week forecast. The second shows which payment file to hold and why. The third runs nine checks and should finish with `OK`.
 
 ```sh
 python review.py
