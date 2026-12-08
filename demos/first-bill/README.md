@@ -10,9 +10,11 @@
 
 I would ask Billing Operations to remove the second circuit’s June charge from the old system and supply a fresh queue extract. Finance can release the trial bill once the rerun shows £300 and £150 on the correct services and nothing outstanding in the queue.
 
+[Read my migration options paper](migration-options.md) for the UK and Group ownership decisions, the reason I would move one billing account at a time, and the evidence I would ask for before releasing its first bill.
+
 ## Evidence for sign-off
 
-This is an independent portfolio demonstration. The UK business customer, telecoms-style services, contract terms and billing extracts are fictional. Both systems use the same account and service references in this example.
+This is an independent portfolio demonstration. The UK business customer, telecoms-style services, contract terms and billing extracts are fictional. The first reconciliation uses common service names. The second check starts with Group subscription IDs and requires a UK service mapping.
 
 I calculate each expected charge from the [contract and activation dates](contract.csv). I then match the [trial bill](trial.csv) and the [old system’s pending queue](queue-before.csv) by account, service and billing month. The difference is the amount that could be released from both systems, less the expected charge. A positive figure is a potential overcharge.
 
@@ -33,4 +35,22 @@ From the repository folder, run this command with Python 3.10 or later. It print
 
 ```sh
 python demos/first-bill/check.py
+```
+
+## Can I trace the second circuit across the boundary?
+
+| UK order | UK activation | UK service | Group subscription | June invoice line |
+| --- | --- | --- | --- | --- |
+| ORD-29 | ACT-35 | Second circuit | SUB-884 | JUN-02 · £150 |
+
+The [Group trial](group-lines.csv) still totals £450 when I remove the second circuit from the [service map](service-map.csv). Finance holds FH01 because it cannot tie JUN-02 to a UK service. When Operations restores the mapping, the rerun compares both lines against the contract, checks the cleared UK queue and releases the bill.
+
+## What if Group receives the same £40 credit twice?
+
+After invoice INV-JUN is issued, UK Finance approves a £40 credit against JUN-02. Group posts it, but the acknowledgement is lost. UK Operations sends the instruction again using the original approval reference, UK-CR-40. Group finds the existing posting. The invoice remains £450, one £40 credit is on record and net customer billing is **£410 before VAT**. A retry with a changed amount goes to exception review. UK and Group Finance still need to agree the internal settlement against their own terms.
+
+Run both boundary checks from the repository folder:
+
+```sh
+python demos/first-bill/boundary.py
 ```
