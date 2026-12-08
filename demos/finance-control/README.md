@@ -2,19 +2,19 @@
 
 I built this example using fictional financial records.
 
-**My decision: defer the software purchase, correct the November pack and protect payroll.** The draft shows a £3,000 operating profit. After three evidenced corrections, November made a **£12,100 operating loss**. If the customers pay late, buying the software takes cash below the founder’s £30,000 minimum in week four. I’d also hold the supplier file until one overseas beneficiary is corrected.
+**I’d defer the £18,000 software purchase.** If customers pay in week nine, buying now leaves £28,280 at the end of week four, £1,720 below the founder’s minimum. I’d also correct the November pack before it goes to investors. Three adjustments turn a £3,000 draft operating profit into a £12,100 loss.
 
 | Founder’s question | My answer |
 | --- | --- |
 | What can I tell investors? | November revenue was £25,000. Monthly recurring revenue ended flat at £12,000, but one customer left. Expansion and a new contract offset the churn. |
 | Can I release the supplier run? | The approved obligations are £12,000 and US$5,000. One beneficiary differs. The corrected file is ready for independent bank authorisation. |
-| How much time do we have? | Under late collection, week eight closes at £30,680 before the purchase. That leaves only £680 above the agreed floor. I would chase both invoices now and check the daily cash position before payroll. |
+| How close do we get to the cash floor? | Even if I defer the purchase, late collection leaves just £680 above the £30,000 floor in week eight. I’d chase both invoices now and check daily cash before payroll. |
 
 [Read the financial review below](#how-i-rebuilt-the-close) · [See how I would run the function and hand it over](handover.md) · [Inspect the source balances and assumptions](november.json)
 
 ## How I rebuilt the close
 
-I started with a balanced trial balance. It still contained three errors. The signed convention in the source file is debit positive and credit negative. The figures below show the effect on operating profit.
+The trial balance balanced before I posted these three corrections. In the source file, debits are positive and credits negative.
 
 | November evidence | Proposed journal | Profit movement |
 | --- | --- | ---: |
@@ -58,11 +58,20 @@ The model starts on 1 December with reconciled cash of £77,900. It assumes £4,
 | Week 9 collection and £18,000 paid upfront in week 1 | £28,280 | £12,680 | £17,180 | Week 4 |
 | Opening invoices unpaid throughout, purchase deferred | £46,280 | £30,680 | £17,180 | Week 13 |
 
-The two collection scenarios finish with the same bank balance. A month-end or quarter-end snapshot could hide the week-eight exposure. These are **week-ending** balances. I’d inspect daily receipts and payment times in the payroll weeks before releasing funds. If the £18,000 stays unpaid throughout, even without the purchase, the forecast ends at £17,180. I would seek monthly software terms, review actual seat usage and rerun the downside before committing. I give no cash credit for a possible fundraise or an unsigned saving.
+The first two scenarios both finish at £35,180. Their week-eight balances differ by £18,000. I’d check daily cash before payroll, review seat usage and ask for monthly software terms. I’d reconsider the purchase once a fresh forecast shows the agreed payment terms keep cash above the floor, including on payroll day.
 
 ## Reproduce the review
 
-The [source case](november.json) contains the draft ledger, schedules, subscriptions, approved beneficiaries and forecast inputs. From the repository root, run the following with Python 3.10 or later. The first command prints the journals, corrected balances, retention and all 13 weeks for each scenario. The second compares the two bank files. The tests include stale support, payment exceptions and the cash-floor breach.
+<details>
+<summary>Check the recommendation with your own AI tool</summary>
+
+Give your tool this README and the [source figures](november.json), then copy this prompt:
+
+> Using only the supplied records, independently calculate November operating profit and week-four closing cash if customers pay in week nine and the software is bought upfront. Show your workings, flag any discrepancy with the README, and identify one assumption you would verify before advising the founder. If an input is missing, name it.
+
+</details>
+
+To reproduce the figures and check both payment files locally, run these commands from the repository root with Python 3.10 or later.
 
 ```sh
 python demos/finance-control/review.py
