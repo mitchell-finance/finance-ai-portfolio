@@ -53,3 +53,18 @@ test('repeat qualification cannot enter the queue, even on a direct approval req
   await expect(page.getByRole('heading', { name: 'L09 · Duplicate qualification' })).toBeVisible();
   await expect(page.getByText('No follow-up tasks.')).toBeVisible();
 });
+
+test('two approvals sent together save one follow-up task', async ({ page }) => {
+  await page.goto('/#L12');
+  await expect(page.getByRole('heading', { name: 'L12 · Follow-up overdue' })).toBeVisible();
+  const approvals = await Promise.all([
+    page.request.post('/approve/L12'),
+    page.request.post('/approve/L12'),
+  ]);
+  for (const approval of approvals) {
+    expect(approval.status()).toBe(200);
+    expect(await approval.json()).toEqual({ message: 'Handoff approved.' });
+  }
+  await page.reload();
+  await checkSavedTask(page);
+});
