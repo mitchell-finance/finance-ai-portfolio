@@ -31,13 +31,26 @@ I calculate each expected charge from the [contract and activation dates](contra
 
 The first trial passes even a service-by-service check if I look only at the new system. The [fresh queue extract](queue-after.csv) shows when the hold can be lifted. In the [wrong-service trial](trial-wrong-service.csv), the account total still comes to £450 and the queue is clear. I would ask Billing Operations to move the £150 charge onto the second circuit, regenerate the trial and return it to Finance for another check.
 
-## Reproduce the three decisions
+**Can £0 still mean hold?** In the [offsetting queue](queue-offsetting.csv), a £150 charge and a £150 credit are both pending against the second circuit. They sum to £0 and the June trial still agrees to £450. I hold because two instructions can still reach the customer. Billing Operations clears both and supplies a fresh extract. The rerun shows zero pending items and Finance can release.
+
+## Reproduce the billing checks
 
 From the repository folder, run this command with Python 3.10 or later. It prints each reconciliation in GBP and the Finance decision for each case.
 
 ```sh
 python demos/first-bill/check.py
 ```
+
+## Why would I hold a bill for one penny?
+
+In a separate June trial for FH01, the UK queue is clear and the £450 recurring charges have passed. The second circuit also has [three one-unit usage events](usage-events.csv). The fictional tariff charges £0.005 per unit. I add the unrounded charges for each service in the billing month, then round half-up to the nearest penny.
+
+| June run | Rating calculation | Usage | Total before VAT | Decision |
+| --- | --- | ---: | ---: | --- |
+| Original trial | Round each £0.005 event to £0.01, then add | £0.03 | £450.03 | Hold |
+| Corrected trial | Add to £0.015, then round once | £0.02 | £450.02 | Release |
+
+I would ask Group Billing Operations to correct the rounding rule and rerate the service. Finance can then compare the [two trial extracts](usage-trials.csv) with the amount due from the events. Run `python demos/first-bill/usage.py` from the repository folder to see the penny difference and the rerun.
 
 ## Can I trace the second circuit across the boundary?
 

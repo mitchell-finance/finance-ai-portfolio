@@ -47,6 +47,6 @@ The [runnable reconciliation](README.md) returns **hold** when £150 is queued, 
 
 The [boundary checks](boundary.py) also hold a £450 trial when the second subscription has no UK service mapping. After release, they trace a £40 customer credit to the issued line and recognise a replay of the same UK approval. I would ask the interface owners to demonstrate these controls on representative extracts before transferring release authority.
 
-Before extending the pilot to usage-rated accounts, I would ask Product for the contractual rounding unit and a late-event example. Three usage events worth £0.005 each produce £0.03 if each is rounded half-up to a penny, or £0.02 if the unrounded charges are summed first. Finance needs the agreed rule to explain that penny. Usage, production interface recovery and internal settlement still need acceptance tests.
+The [usage check](usage.py) holds a £450.03 trial and releases the £450.02 rerun under the fictional tariff. Three half-penny events reveal whether Group rounds at the service-month level agreed in the contract. The queue check also counts pending instructions so an offsetting charge and credit keep the bill on hold. Before expanding the pilot I would ask for acceptance tests covering late usage, production interface recovery and internal settlement.
 
 [Return to the worked bill](README.md) · [Browse the finance portfolio](../../README.md)

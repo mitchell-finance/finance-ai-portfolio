@@ -16,7 +16,14 @@ class FirstBillTests(unittest.TestCase):
     def test_correct_trial_with_queued_duplicate(self):
         first, second = self.check_case("trial.csv", "queue-before.csv")
         self.assertEqual(first[-1], "PASS")
-        self.assertEqual(second[3:], (150, 150, 150, 150, "HOLD"))
+        self.assertEqual(second[3:], (150, 150, 150, 1, 150, "HOLD"))
+
+    def test_offsetting_instructions_hold_until_both_are_cleared(self):
+        first, second = self.check_case("trial.csv", "queue-offsetting.csv")
+        self.assertEqual(first[-1], "PASS")
+        self.assertEqual(second[3:], (150, 150, 0, 2, 0, "HOLD"))
+        cleared = self.check_case("trial.csv", "queue-after.csv")
+        self.assertEqual(cleared[1][3:], (150, 150, 0, 0, 0, "PASS"))
 
     def test_clearance_rerun(self):
         rows = self.check_case("trial.csv", "queue-after.csv")

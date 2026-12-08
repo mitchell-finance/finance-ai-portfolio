@@ -44,14 +44,20 @@ def charges_by_service(rows, period):
 def reconcile(contracts, trial_rows, queue_rows, period=PERIOD):
     expected = contract_charges(contracts, period)
     trial = charges_by_service(trial_rows, period)
-    queue = charges_by_service(queue_rows, period)
+    queue = defaultdict(Decimal)
+    pending = defaultdict(int)
+    for row in queue_rows:
+        if row["period"] == period:
+            key = row["account"], row["service"], period
+            queue[key] += Decimal(row["gbp"])
+            pending[key] += 1
     lines = []
     for key in sorted(expected.keys() | trial.keys() | queue.keys()):
         due = expected.get(key, Decimal(0))
         billed, queued = trial[key], queue[key]
         difference = billed + queued - due
-        decision = "PASS" if billed == due and queued == 0 and key in expected else "HOLD"
-        lines.append((*key, due, billed, queued, difference, decision))
+        decision = "PASS" if billed == due and pending[key] == 0 and key in expected else "HOLD"
+        lines.append((*key, due, billed, queued, pending[key], difference, decision))
     return lines
 
 
@@ -59,15 +65,16 @@ def main():
     contracts = read_csv("contract.csv")
     for title, trial, queue in [
         ("First check", "trial.csv", "queue-before.csv"),
+        ("Offsetting UK instructions", "trial.csv", "queue-offsetting.csv"),
         ("Rerun after queue clearance", "trial.csv", "queue-after.csv"),
         ("Wrong service", "trial-wrong-service.csv", "queue-after.csv"),
     ]:
         lines = reconcile(contracts, read_csv(trial), read_csv(queue))
         print(f"\n{title} (GBP before VAT)")
-        print("Account | Service | Period | Expected | Trial | Queued | Difference | Decision")
-        for account, service, period, due, billed, queued, diff, decision in lines:
+        print("Account | Service | Period | Expected | Trial | Net queued | Pending items | Difference | Decision")
+        for account, service, period, due, billed, queued, count, diff, decision in lines:
             print(f"{account} | {service} | {period} | {due:.2f} | {billed:.2f} | "
-                  f"{queued:.2f} | {diff:+.2f} | {decision}")
+                  f"{queued:.2f} | {count} | {diff:+.2f} | {decision}")
         release = all(line[-1] == "PASS" for line in lines)
         print("Finance decision:", "RELEASE" if release and lines else "HOLD")
 
