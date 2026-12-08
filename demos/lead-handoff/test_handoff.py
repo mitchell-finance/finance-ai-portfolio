@@ -39,6 +39,11 @@ class HandoffTests(unittest.TestCase):
         self.db.execute("DELETE FROM activity WHERE lead_id='L10'")
         self.assertEqual(self.outcomes()["L10"], "Routing overdue")
 
+    def test_existing_account_handoff_retains_late_assignment(self):
+        self.db.execute("UPDATE activity SET occurred_at='2026-11-18 11:00:00' WHERE lead_id='L10'")
+        self.assertEqual(self.outcomes("2026-11-18 10:15:00")["L10"], "Routing overdue")
+        self.assertEqual(self.outcomes()["L10"], "With account owner (late)")
+
     def test_replayed_activity_does_not_double_count(self):
         before = self.outcomes()
         self.db.execute("INSERT INTO activity SELECT * FROM activity")
