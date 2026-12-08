@@ -2,7 +2,7 @@
 from collections import defaultdict
 from decimal import Decimal, ROUND_HALF_UP
 
-from check import PENNY, PERIOD, contract_charges, read_csv
+from check import PENNY, PERIOD, read_csv, reconcile
 
 UNIT_RATE = Decimal("0.005")
 
@@ -22,24 +22,35 @@ def rate_events(events):
     return {key: (penny(total), event_rounded[key]) for key, total in unrounded.items()}
 
 
+def check_bill(recurring_lines, expected_usage, trial_usage):
+    usage_matches = trial_usage == expected_usage
+    recurring_passes = bool(recurring_lines) and all(line[-1] == "PASS" for line in recurring_lines)
+    return ("Usage matches" if usage_matches else "Usage difference",
+            "RELEASE" if usage_matches and recurring_passes else "HOLD")
+
+
 def main():
-    recurring = contract_charges(read_csv("contract.csv"), PERIOD)
-    key = ("FH01", "Second circuit", PERIOD)
+    contracts = read_csv("contract.csv")
+    trial = read_csv("trial.csv")
     rates = rate_events(read_csv("usage-events.csv"))
-    base = sum(amount for (account, _, month), amount in recurring.items()
-               if (account, month) == (key[0], key[2]))
-    print("FH01 | Second circuit | June usage | GBP before VAT | UK queue cleared")
+    key = ("FH01", "Second circuit", PERIOD)
+    print("FH01 | Second circuit | June usage | GBP before VAT")
     for row in read_csv("usage-trials.csv"):
-        trial_key = row["account"], row["service"], row["period"]
-        if trial_key != key:
-            raise ValueError(f"Unexpected trial line: {trial_key}")
-        expected, per_event = rates[trial_key]
+        if (row["account"], row["service"], row["period"]) != key:
+            raise ValueError(f"Unexpected trial line: {row}")
+        expected, per_event = rates[key]
         actual = Decimal(row["gbp"])
-        label = row["run"]
-        print(f"Contract rounding {expected:.2f} | per-event rounding {per_event:.2f}")
-        decision = "RELEASE" if actual == expected else "HOLD"
-        print(f"{label}: expected {expected:.2f} | usage billed {actual:.2f} | "
-              f"difference {actual - expected:+.2f} | bill {base + actual:.2f} | {decision}")
+        print(f"{row['run']}: contract rounding {expected:.2f} | per-event rounding {per_event:.2f}")
+        for extract in ("queue-before.csv", "queue-after.csv"):
+            lines = [line for line in reconcile(contracts, trial, read_csv(extract))
+                     if line[0] == key[0]]
+            usage_result, decision = check_bill(lines, expected, actual)
+            pending = sum(line[6] for line in lines)
+            queued = sum(line[5] for line in lines)
+            bill = sum(line[4] for line in lines) + actual
+            print(f"{usage_result} | trial usage {actual:.2f} | difference {actual - expected:+.2f} | "
+                  f"trial bill {bill:.2f} | UK queue {pending} pending ({queued:.2f}) | "
+                  f"UK Finance: {decision}")
 
 
 if __name__ == "__main__":
