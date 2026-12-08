@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The £18,000 cash decision · Stephen Mitchell</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193a32;background:#faf9f4;font:1rem/1.55 system-ui,sans-serif}header,main,footer{max-width:1020px;margin:auto;padding:1.2rem clamp(1rem,5vw,3rem)}header{border-top:5px solid #275f4b;border-bottom:1px solid #b8c7b9}a{color:#225a43}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.1}h1{max-width:20ch;font-size:clamp(2.3rem,6vw,4.2rem);margin:.35em 0}h2{font-size:1.65rem}main{padding-block:2rem}form{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;border-block:1px solid #b8c7b9;padding:1rem 0}label,select{font:inherit}select{display:block;margin-top:.3rem;padding:.4rem}input{width:1.2rem;height:1.2rem;vertical-align:middle}#result{padding:1rem 1.4rem;background:#e4eee7;border-left:4px solid #275f4b;margin:1rem 0}#result.breach{background:#fff0df;border-color:#97541c}#result h2{margin:.2rem 0}#result p{margin:.5rem 0}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.35rem;text-align:right;border-bottom:1px solid #d7dfd9}th:first-child{text-align:left}tr.low{background:#fff0df}summary{cursor:pointer;padding:.6rem 0}footer{border-top:1px solid #b8c7b9}small{color:#43594f}
+</style></head><body><header>Stephen Mitchell · Financial control</header><main>
+<small>Fictional management accounts · GBP</small><h1>Can we commit £18,000 before payroll?</h1>
+<p>There is £77,900 in the bank. Change when two customers pay their £18,000 of invoices and see whether buying the software would take cash below the £30,000 minimum.</p>
+<form><label>When do the customers pay?<select id="collection" disabled></select></label>
+<label><input type="checkbox" id="buy" checked disabled> Pay £18,000 for software in week one</label></form>
+<section id="result" role="status"><h2 id="decision">Loading the forecast…</h2><p id="risk"></p><p id="lowest"></p></section>
+<details><summary>Inspect all 13 weekly balances</summary><div class="scroll"><table><thead><tr><th scope="col">Week</th><th scope="col">Receipts</th><th scope="col">Payments</th><th scope="col">Closing cash</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+<p><small>These are week-ending balances. I would check the daily payment and receipt times before authorising payroll.</small></p></main>
+<footer><a href="https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/finance-control/README.md#reproduce-the-review">Review it yourself and inspect the source figures</a></footer>
+<script type="module" src="cash-decision.mjs"></script></body></html>

@@ -2,6 +2,8 @@
 
 I built this example using fictional financial records.
 
+[Try the cash decision in your browser](https://mitchell-finance.github.io/finance-ai-portfolio/demos/finance-control/). Change when customers pay and see how the software purchase affects payroll headroom.
+
 **I’d defer the £18,000 software purchase.** If customers pay in week nine, buying now leaves £28,280 at the end of week four, £1,720 below the founder’s minimum. I’d also correct the November pack before it goes to investors. Three adjustments turn a £3,000 draft operating profit into a £12,100 loss.
 
 | Founder’s question | My answer |

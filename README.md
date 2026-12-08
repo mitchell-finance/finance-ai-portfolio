@@ -16,6 +16,8 @@ I use sample records and figures throughout the walkthroughs so you can follow t
 
 ## Try a decision in your browser
 
+- **Cash before payroll.** Move the collection date and decide whether to pay £18,000 upfront. See the first cash shortfall and trace all thirteen weekly balances. [Try the founder’s cash decision](https://mitchell-finance.github.io/finance-ai-portfolio/demos/finance-control/).
+
 - **Migration sign-off.** Every project total agrees, but two postings have moved costs between labour and materials. Decide whether to authorise cutover. [Review the migration](https://mitchell-finance.github.io/finance-ai-portfolio/demos/migration/).
 - **Construction billing.** The site installed 110 metres. Follow the certificate, choose whether to post the invoice and trace the receipt to the job. [Follow the billing workflow](https://mitchell-finance.github.io/finance-ai-portfolio/demos/variation-review/).
 
@@ -46,6 +48,8 @@ I built a Claude workflow to prepare credit-control call lists from Xero and dra
 
 For a utilities contractor, I ran an in-person workshop with four office staff and managers using a completed job. A colleague went on to cost jobs independently and I checked their figures.
 
+For a billing changeover, I’d use the same handover test: give a colleague the contract, the activation record, the trial invoice and the old system’s queue. Ask them to explain the customer’s first bill and decide whether to release it. I’d review their reasoning against the evidence. [Try that decision with fictional records](demos/first-bill/README.md).
+
 For a credit-control pilot, I’d agree with finance which invoices can be chased, then test a call list against a recent ledger extract. I’d hand over the call list, draft reminders and a guide to the exceptions. To check the handover, a colleague would run a fresh extract and explain which invoices they’d hold and why. [Discuss a project with me](https://mitchellfinance.co.uk/).
 
 ## Run the examples
@@ -58,4 +62,12 @@ From the repository folder, use Python 3.10 or later. The checks run offline wit
 python run_tests.py
 python demos/credit-control/credit_review.py
 python demos/contract-review/evaluate.py
+```
+
+For the signed-out desktop and phone-width workflow checks, install Playwright in a Python environment, install its Chromium browser, then run the browser suite. It opens the public demos and compares the cash table with the Python forecast. To test local previews, set FINANCE_DEMO_URL and SCHOOL_DEMO_URL to their server roots.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python checks/browser_workflows.py
 ```
