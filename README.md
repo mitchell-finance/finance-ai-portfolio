@@ -34,6 +34,10 @@ I use sample records and figures throughout the walkthroughs so you can follow t
 
 For school trusts, I keep the interactive trip settlement and science purchase workflows together in the [School Finance Lab](https://mitchell-finance.github.io/school-finance-lab/).
 
+## Review it yourself
+
+Each worked example includes the source records and a question you can check independently. For a quick start, [rebuild the founder’s cash decision](demos/finance-control/README.md#reproduce-the-review) or [check which two leads need follow-up](demos/lead-handoff/README.md#review-it-yourself).
+
 ## Where I use AI
 
 I built a Claude workflow to prepare credit-control call lists from Xero and draft Outlook chasers for finance to review. In the public [contract review pilot](demos/contract-review/README.md), you can inspect the actual model response: it selected five supported rates and referred three unresolved files in one eight-case exercise. For commercial teams, the [proposal](demos/proposal-review/README.md) and [CRM](demos/crm-review/README.md) examples show the checks I would apply before a suggested change reaches a customer or a sales forecast.
@@ -46,7 +50,7 @@ For a credit-control pilot, I’d agree with finance which invoices can be chase
 
 ## Run the examples
 
-On 8 December 2026 I ran all 130 tests across 17 demos on Windows using Python 3.13.14. [Run the same checks](run_tests.py).
+On 8 December 2026 I ran all 131 tests across 17 demos on Windows using Python 3.13.14. [Run the same checks](run_tests.py).
 
 From the repository folder, use Python 3.10 or later. The checks run offline with the standard library.
 

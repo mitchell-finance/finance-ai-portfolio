@@ -32,6 +32,8 @@ SELECT lead_id, expected_owner, assigned_at, contacted_at,
          WHEN occurrence > 1 THEN 'Duplicate qualification'
          WHEN assigned_at IS NULL AND :cutoff > datetime(qualified_at, '+1 hour') THEN 'Routing overdue'
          WHEN assigned_at IS NULL THEN 'Awaiting assignment'
+         WHEN account_owner IS NOT NULL AND assigned_at > datetime(qualified_at, '+1 hour')
+           THEN 'With account owner (late)'
          WHEN account_owner IS NOT NULL THEN 'With account owner'
          WHEN contacted_at IS NULL AND :cutoff > datetime(qualified_at, '+4 hours') THEN 'Follow-up overdue'
          WHEN contacted_at IS NULL THEN 'Awaiting outreach'
