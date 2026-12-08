@@ -44,12 +44,15 @@ python demos/first-bill/check.py
 
 ## Why would I hold a bill for one penny?
 
-In a separate June trial for FH01, the UK queue is clear and the £450 recurring charges have passed. The second circuit also has [three one-unit usage events](usage-events.csv). The fictional tariff charges £0.005 per unit. I add the unrounded charges for each service in the billing month, then round half-up to the nearest penny.
+In a separate June trial for FH01, I check usage alongside the £450 recurring trial and the UK queue. The second circuit also has [three one-unit usage events](usage-events.csv). The fictional tariff charges £0.005 per unit. I add the unrounded charges for each service in the billing month, then round half-up to the nearest penny.
 
-| June run | Rating calculation | Usage | Total before VAT | Decision |
-| --- | --- | ---: | ---: | --- |
-| Original trial | Round each £0.005 event to £0.01, then add | £0.03 | £450.03 | Hold |
-| Corrected trial | Add to £0.015, then round once | £0.02 | £450.02 | Release |
+| June trial | Usage expected | Usage on trial | Trial bill before VAT | UK queue | UK Finance |
+| --- | ---: | ---: | ---: | --- | --- |
+| Each event rounded separately | £0.02 | £0.03 | £450.03 | Clear | Hold |
+| Rounding corrected | £0.02 | £0.02 | £450.02 | One £150 charge pending | **Hold** |
+| Same corrected trial, fresh queue extract | £0.02 | £0.02 | £450.02 | Clear | **Release** |
+
+The £150 is still an instruction in the old system. It sits outside the £450.02 trial. I’d keep the bill on hold until UK Billing Operations supplies a fresh extract and the rerun shows that the recurring lines, usage and queue all pass.
 
 I would ask Group Billing Operations to correct the rounding rule and rerate the service. Finance can then compare the [two trial extracts](usage-trials.csv) with the amount due from the events. Run `python demos/first-bill/usage.py` from the repository folder to see the penny difference and the rerun.
 
