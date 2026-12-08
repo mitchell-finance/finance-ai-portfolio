@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales handoff review | Mitchell Finance</title>
+<style>
+:root {font: 17px/1.55 system-ui; color: #19383b; background: #f3f6f4}
+main {max-width: 48rem; margin: 3rem auto; padding: 0 1rem}
+h1,h2 {line-height: 1.18} h1 {font: bold 2.6rem Georgia,serif; margin-bottom: .4rem}
+section {background: white; padding: 1.3rem; margin: 1rem 0; border: 1px solid #c6d6d1}
+nav {display:flex;gap:1.2rem;flex-wrap:wrap} a {color:#005e62}
+button {background:#075958;color:white;border:0;padding:.7rem 1rem;font:inherit;cursor:pointer}
+table {width:100%;border-collapse:collapse;text-align:left} th,td {padding:.45rem;border-bottom:1px solid #ccd9d4}
+[role=status] {font-weight:600}
+</style>
+<main>
+<h1>Sales handoff review</h1>
+<p>Simulated Salesforce workflow · Fictional records · 18 November 2026, 15:00 UTC</p>
+<nav aria-label="Review cases"><a href="#L12">Review L12</a><a href="#L09">Review L09</a></nav>
+<section aria-labelledby="case"><h2 id="case"></h2><p id="source"></p><ul id="activity"></ul>
+<p id="draft"></p><button hidden>Approve handoff</button><p role="status"></p></section>
+<section aria-labelledby="tasks"><h2 id="tasks">Follow-up tasks</h2>
+<p id="empty">No follow-up tasks.</p>
+<table aria-label="Saved follow-up tasks" hidden><thead><tr><th>Lead</th><th>Owner</th><th>Subject</th><th>Status</th></tr></thead><tbody></tbody></table>
+</section></main>
+<script type="module">
+const find = selector => document.querySelector(selector);
+const current = () => location.hash === '#L09' ? 'L09' : 'L12';
+
+async function render() {
+  const response = await fetch('/desk');
+  if (!response.ok) throw Error('Could not load the task register.');
+  const {records, tasks} = await response.json();
+  const row = records[current()];
+  find('#case').textContent = row.lead_id + ' · ' + row.outcome;
+  find('#source').textContent = row.person_id + ' / ' + row.account_id + ' · Qualified ' + row.qualified_at + ' UTC';
+  find('#activity').replaceChildren(...row.activity.map(event => {
+    const item = document.createElement('li');
+    item.textContent = [event.occurred_at.slice(11,16), event.kind.replace('_',' '), event.actor].join(' · ');
+    return item;
+  }));
+  find('#draft').textContent = row.draft || 'Repeat qualification for the same person and account as L01. No follow-up task is due.';
+  find('button').hidden = !row.draft;
+  find('#empty').hidden = tasks.length > 0;
+  find('table').hidden = tasks.length === 0;
+  find('tbody').replaceChildren(...tasks.map(task => {
+    const tr = document.createElement('tr');
+    for (const field of ['lead','owner','subject','status']) tr.insertCell().textContent = task[field];
+    return tr;
+  }));
+}
+function showError(error) { find('[role=status]').textContent = error.message; }
+find('button').onclick = async () => {
+  try {
+    const response = await fetch('/approve/' + current(), {method:'POST'});
+    if (!response.ok) throw Error('Approval declined. Review the handoff again.');
+    await render();
+    find('[role=status]').textContent = (await response.json()).message;
+  } catch (error) { showError(error); }
+};
+window.onhashchange = () => { find('[role=status]').textContent = ''; render().catch(showError); };
+render().catch(showError);
+</script>
+</html>

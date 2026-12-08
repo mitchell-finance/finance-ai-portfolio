@@ -1,0 +1,39 @@
+name: Handoff browser checks
+on:
+  push:
+    paths:
+      - 'demos/lead-handoff/**'
+      - '.github/workflows/handoff-browser.yml'
+  pull_request:
+    paths:
+      - 'demos/lead-handoff/**'
+      - '.github/workflows/handoff-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: demos/lead-handoff/browser
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: handoff-browser-failure
+          path: |
+            demos/lead-handoff/browser/playwright-report/
+            demos/lead-handoff/browser/test-results/
+          retention-days: 7

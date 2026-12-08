@@ -1,0 +1,14 @@
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './tests',
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  reporter: [['list'], ['html', { open: 'never' }]],
+  use: { baseURL: 'http://127.0.0.1:4175', trace: 'retain-on-failure' },
+  webServer: {
+    command: 'python server.py',
+    url: 'http://127.0.0.1:4175',
+    reuseExistingServer: false,
+  },
+});
