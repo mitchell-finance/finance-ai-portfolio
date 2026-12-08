@@ -6,7 +6,7 @@ Stephen Mitchell · Finance systems and integrations
 
 I help teams collect the right debts, find unbilled work and check systems before switching. I build the integrations and work with your staff, retaining human review for decisions affecting money or a customer.
 
-**Client delivery.** For a £30m construction business, I led the client-side finance migration from Xero to Business Central with 4PS as implementation partner. I reconciled costs by project and authorised finance cutover. Finance went live in the planned quarter, with around 50 system users across the business. My delivery work also includes a utilities billing changeover. [Read the migration case](demos/migration/README.md).
+**Client delivery.** My work includes a utilities billing changeover and finance systems migration. [Read the migration case](demos/migration/README.md).
 
 **Independent telecoms demonstration — [Who can release the first bill after migration?](demos/first-bill/README.md)** I follow one fictional UK account across a billing changeover. A £450 trial bill looks right, but £150 is still queued in the old system. I compare three migration options, trace the second circuit across UK and Group records, and check what happens when a £40 credit arrives twice.
 
