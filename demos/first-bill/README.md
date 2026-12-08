@@ -1,5 +1,7 @@
 # Checking the first bill after a systems change
 
+I built this example using a fictional customer, contract and billing records.
+
 **June bill: £450 before VAT. My sign-off decision: hold release.** The new billing system has calculated the right trial bill for Fenwick Harbour Print Ltd. The old billing system still has £150 queued for the same second circuit in June. That £150 has yet to be invoiced. If both systems release their charges, the customer could be billed £600.
 
 | Service | What the contract allows in June | Expected before VAT |
@@ -14,7 +16,7 @@ I would ask Billing Operations to remove the second circuit’s June charge from
 
 ## Evidence for sign-off
 
-This is an independent portfolio demonstration. The UK business customer, telecoms-style services, contract terms and billing extracts are fictional. The first reconciliation uses common service names. The second check starts with Group subscription IDs and requires a UK service mapping.
+The first reconciliation uses common service names. The second check starts with Group subscription IDs and requires a UK service mapping.
 
 I calculate each expected charge from the [contract and activation dates](contract.csv). I then match the [trial bill](trial.csv) and the [old system’s pending queue](queue-before.csv) by account, service and billing month. The difference is the amount that could be released from both systems, less the expected charge. A positive figure is a potential overcharge.
 
