@@ -1,6 +1,7 @@
-# Stephen Mitchell
+# Finance systems and AI portfolio
 
-Practical AI implementation · Finance transformation · Systems migration  
+Stephen Mitchell · Finance systems and integrations
+
 **Mitchell Finance & Technology Ltd · Liverpool · Available for short projects across the UK**
 
 I help teams collect the right debts, find unbilled work and check systems before switching. I build the integrations and work with your staff, retaining human review for decisions affecting money or a customer.
@@ -11,13 +12,23 @@ I help teams collect the right debts, find unbilled work and check systems befor
 
 I use sample records and figures throughout the walkthroughs so you can follow the decisions I describe.
 
-## Examples I would start with
+## Try a decision in your browser
 
-- **Construction billing.** The site installed 110 metres. I follow the certificate, choose whether to post October’s invoice and trace the customer’s receipt back to the right job. [Try the billing workflow](https://mitchell-finance.github.io/finance-ai-portfolio/demos/variation-review/).
+- **Migration sign-off.** Every project total agrees, but two postings have moved costs between labour and materials. Decide whether to authorise cutover. [Review the migration](https://mitchell-finance.github.io/finance-ai-portfolio/demos/migration/).
+- **Construction billing.** The site installed 110 metres. Follow the certificate, choose whether to post the invoice and trace the receipt to the job. [Follow the billing workflow](https://mitchell-finance.github.io/finance-ai-portfolio/demos/variation-review/).
 
-- **Credit control.** A £500 receipt lands between preparing a £1,200 chaser and calling the customer. I block the old draft and put £700 back to finance for review. [See the call list and both drafts](demos/credit-control/README.md).
-- **Xero to Business Central.** Every project total agrees, but split postings have moved cost between labour and materials. I trace the postings back to their source lines before signing off. [Try the migration sign-off in your browser](https://mitchell-finance.github.io/finance-ai-portfolio/demos/migration/) or [inspect the reconciliation](demos/migration/lineage.md).
-- **Payment reconciliation.** The bank file contains 18 payments totalling £42,600, exactly as approved. I hold it because one £2,400 invoice appears twice and another is missing. [Compare the payment file](demos/payment-run/README.md) or [trace split payments by beneficiary](demos/payment-run/allocations.md).
+## Find a worked example
+
+| Finance question | Worked examples |
+| --- | --- |
+| Can I sign off a systems change? | [Project-cost migration](demos/migration/README.md) · [First bill after migration](demos/first-bill/README.md) |
+| Can I trust the records I’m importing? | [Clean the supplier master](demos/data-cleaning/README.md) · [Recover a missed invoice import](demos/import-recovery/README.md) |
+| What did the customer agree to buy? | [Proposal amendments](demos/proposal-review/README.md) · [CRM order evidence](demos/crm-review/README.md) · [Contract rate review](demos/contract-review/README.md) |
+| What can I bill and collect? | [Unbilled jobs](demos/billing/README.md) · [Construction valuations](demos/variation-review/README.md) · [Credit-control call list](demos/credit-control/README.md) |
+| Can I approve this purchase or payment? | [Aperture receiving and invoice matching](demos/aperture/README.md) · [Payment-run reconciliation](demos/payment-run/README.md) |
+| What should I report or forecast? | [Cash available for Friday’s supplier run](demos/cash-reporting/README.md) · [Project cost to complete](demos/cost-to-complete/README.md) · [Month-end profit movement](demos/month-end/README.md) |
+
+For school trusts, I keep the interactive trip settlement and science purchase workflows together in the [School Finance Lab](https://mitchell-finance.github.io/school-finance-lab/).
 
 ## Where I use AI
 
@@ -28,22 +39,6 @@ I built a Claude workflow to prepare credit-control call lists from Xero and dra
 For a utilities contractor, I ran an in-person workshop with four office staff and managers using a completed job. A colleague went on to cost jobs independently and I checked their figures.
 
 For a credit-control pilot, I’d agree with finance which invoices can be chased, then test a call list against a recent ledger extract. I’d hand over the call list, draft reminders and a guide to the exceptions. To check the handover, a colleague would run a fresh extract and explain which invoices they’d hold and why. [Discuss a project with me](https://mitchellfinance.co.uk/).
-
-## Find a problem your team recognises
-
-| If you need to… | Start here |
-| --- | --- |
-| Switch finance systems and trust the opening balances | [Migration sign-off](demos/migration/README.md) · [Trace split postings](demos/migration/lineage.md) |
-| Clean supplier data before migration or integration | [Duplicate names, conflicting identifiers and bank changes](demos/data-cleaning/README.md) |
-| Reconcile finance and operational records | [Unbilled jobs](demos/billing/README.md) · [Split payment allocations](demos/payment-run/allocations.md) |
-| Automate routine work with human review | [Credit-control call list](demos/credit-control/README.md) · [AI extraction for month-end variations](demos/variation-review/README.md) |
-| Recover a missed import and confirm the records agree | [Find the missing £825 invoice and replay it safely](demos/import-recovery/README.md) |
-| Connect purchasing, receiving and accounts payable | [Aperture: approval revisions and corrected receipts](demos/aperture/README.md) |
-| Replace a period-end report with a decision about cash | [Can Friday’s supplier run be funded?](demos/cash-reporting/README.md) |
-| Explain a change to an issued board pack | [Trace an £8,400 late invoice to a £2,400 profit movement](demos/month-end/README.md) |
-| Forecast the cost of completing a job | [Programme delays, revised rates and accruals](demos/cost-to-complete/README.md) |
-| Review a commercial proposal or update a sales forecast | [Partial quote amendments](demos/proposal-review/amendments.md) · [Partial orders and repeated CRM events](demos/crm-review/order-events.md) |
-| Check a contract rate before billing | [Eight cases covering signed amendments, scope, dates and referral](demos/contract-review/README.md) |
 
 ## Run the examples
 
