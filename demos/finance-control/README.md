@@ -62,14 +62,13 @@ The first two scenarios both finish at £35,180. Their week-eight balances diffe
 
 ## Reproduce the review
 
-<details>
-<summary>Check the recommendation with your own AI tool</summary>
+### Check the recommendation with your own AI tool
 
 Give your tool this README and the [source figures](november.json), then copy this prompt:
 
 > Using only the supplied records, independently calculate November operating profit and week-four closing cash if customers pay in week nine and the software is bought upfront. Show your workings, flag any discrepancy with the README, and identify one assumption you would verify before advising the founder. If an input is missing, name it.
 
-</details>
+### Run the checks locally
 
 To reproduce the figures and check both payment files locally, run these commands from the repository root with Python 3.10 or later.
 
