@@ -12,6 +12,8 @@ I help teams collect the right debts, find unbilled work and check systems befor
 
 I use sample records and figures throughout the walkthroughs so you can follow the decisions I describe.
 
+**Independent financial control demonstration — [Can we commit £18,000 when the bank shows £77,900?](demos/finance-control/README.md)** I rebuild a subscription business’s close, check a foreign-currency payment and show the founder how a late collection affects the cash available for payroll.
+
 ## Try a decision in your browser
 
 - **Migration sign-off.** Every project total agrees, but two postings have moved costs between labour and materials. Decide whether to authorise cutover. [Review the migration](https://mitchell-finance.github.io/finance-ai-portfolio/demos/migration/).
@@ -27,6 +29,7 @@ I use sample records and figures throughout the walkthroughs so you can follow t
 | What can I bill and collect? | [Unbilled jobs](demos/billing/README.md) · [Construction valuations](demos/variation-review/README.md) · [Credit-control call list](demos/credit-control/README.md) |
 | Can I approve this purchase or payment? | [Aperture receiving and invoice matching](demos/aperture/README.md) · [Payment-run reconciliation](demos/payment-run/README.md) |
 | What should I report or forecast? | [Cash available for Friday’s supplier run](demos/cash-reporting/README.md) · [Project cost to complete](demos/cost-to-complete/README.md) · [Month-end profit movement](demos/month-end/README.md) |
+| How do I take control of a growing finance function? | [Founder’s decision, management figures and 13-week forecast](demos/finance-control/README.md) · [Operating handover](demos/finance-control/handover.md) |
 
 For school trusts, I keep the interactive trip settlement and science purchase workflows together in the [School Finance Lab](https://mitchell-finance.github.io/school-finance-lab/).
 
@@ -42,7 +45,7 @@ For a credit-control pilot, I’d agree with finance which invoices can be chase
 
 ## Run the examples
 
-On 8 December 2026 I ran all 114 tests across 15 demos on Windows using Python 3.13.14. [Run the same checks](run_tests.py).
+On 8 December 2026 I ran all 123 tests across 16 demos on Windows using Python 3.13.14. [Run the same checks](run_tests.py).
 
 From the repository folder, use Python 3.10 or later. The checks run offline with the standard library.
 

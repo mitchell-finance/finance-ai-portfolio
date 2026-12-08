@@ -1,0 +1,83 @@
+{
+  "month": "November 2026",
+  "ledger": {
+    "bank": 78000,
+    "receivables": 18000,
+    "prepayments": 6000,
+    "payables": -12000,
+    "deferred": -24000,
+    "capital": -63000,
+    "revenue": -36000,
+    "payroll": 24000,
+    "operating_cost": 9000
+  },
+  "bank_statement": {
+    "closing": 77900,
+    "unposted_fee": 100
+  },
+  "annual_subscription": {
+    "invoice": "INV-041",
+    "value": 12000,
+    "months": 12,
+    "months_delivered": 1
+  },
+  "contractor": {
+    "invoice": "US-019",
+    "usd": 5000,
+    "gbp_per_usd": "0.80",
+    "transfer_fee_gbp": 20
+  },
+  "schedules": {
+    "unpaid_customer_invoices": {
+      "INV-041": 12000,
+      "INV-033": 6000
+    },
+    "prepaid_hosting_remaining": 6000,
+    "suppliers": {
+      "UK-071": 7000,
+      "UK-076": 5000
+    },
+    "other_unearned_contracts": 24000,
+    "one_off_services_delivered": 13000
+  },
+  "subscriptions": [
+    [
+      "Aster",
+      6000,
+      6500
+    ],
+    [
+      "Birch",
+      4500,
+      4500
+    ],
+    [
+      "Cedar",
+      1500,
+      0
+    ],
+    [
+      "Elm",
+      0,
+      1000
+    ]
+  ],
+  "forecast": {
+    "floor": 30000,
+    "weekly_new_collections": 4500,
+    "weekly_overheads": 2400,
+    "payroll_weeks": [
+      4,
+      8,
+      13
+    ],
+    "collection_week": 2,
+    "late_week": 9,
+    "annual_tool_offer": 18000
+  },
+  "approved_payees": {
+    "UK-071": "DATA-04",
+    "UK-076": "HOST-09",
+    "US-019": "DEV-18"
+  }
+}

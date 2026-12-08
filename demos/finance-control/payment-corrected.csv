@@ -1,0 +1,4 @@
+invoice,currency,native_amount,bank_file_payee
+UK-071,GBP,7000,DATA-04
+UK-076,GBP,5000,HOST-09
+US-019,USD,5000,DEV-18
