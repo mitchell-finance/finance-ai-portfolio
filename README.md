@@ -5,7 +5,9 @@ Practical AI implementation · Finance transformation · Systems migration
 
 I help teams collect the right debts, find unbilled work and check systems before switching. I build the integrations and work with your staff, retaining human review for decisions affecting money or a customer.
 
-For a £30m construction business, I led the client-side finance migration from Xero to Business Central with 4PS as implementation partner. I reconciled costs by project and authorised finance cutover. Finance went live in the planned quarter, with around 50 system users across the business. [Read the migration case](demos/migration/README.md).
+**Client delivery.** For a £30m construction business, I led the client-side finance migration from Xero to Business Central with 4PS as implementation partner. I reconciled costs by project and authorised finance cutover. Finance went live in the planned quarter, with around 50 system users across the business. My delivery work also includes a utilities billing changeover. [Read the migration case](demos/migration/README.md).
+
+**Independent portfolio demonstration — [Checking the first bill after a systems change](demos/first-bill/README.md).** I use fictional telecoms data to trace a £450 trial bill back to the contract and find a further £150 waiting in the old billing system.
 
 I use sample records and figures throughout the walkthroughs so you can follow the decisions I describe.
 
@@ -45,7 +47,7 @@ For a credit-control pilot, I’d agree with finance which invoices can be chase
 
 ## Run the examples
 
-On 8 December 2026 I ran all 99 tests across 14 demos on Windows using Python 3.13.14. [Run the same checks](run_tests.py).
+On 8 December 2026 I ran all 104 tests across 15 demos on Windows using Python 3.13.14. [Run the same checks](run_tests.py).
 
 From the repository folder, use Python 3.10 or later. The checks run offline with the standard library.
 
