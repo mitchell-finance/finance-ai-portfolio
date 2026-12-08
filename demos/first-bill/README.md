@@ -10,9 +10,9 @@ I built this example using a fictional customer, contract and billing records.
 | Second circuit | Ordered 10 June. Systems switched 15 June. Activated 16 June. Charging starts on activation, so 16–30 June gives 15 days at £300 ÷ 30 days. | £150 |
 | **June bill** | | **£450** |
 
-I would ask Billing Operations to remove the second circuit’s June charge from the old system and supply a fresh queue extract. Finance can release the trial bill once the rerun shows £300 and £150 on the correct services and nothing outstanding in the queue.
+In this example, the UK business owns the customer invoice and Group prepares the trial bill on its behalf. I’d ask UK Billing Operations to clear the queued £150 and supply a fresh extract. Group Billing Operations would rerun the trial using the same cut-off as that extract. UK Finance would authorise release once the £300 and £150 charges agree to the contract on the correct circuits and the UK extract shows zero pending instructions.
 
-[Read my migration options paper](migration-options.md) for the UK and Group ownership decisions, the reason I would move one billing account at a time, and the evidence I would ask for before releasing its first bill.
+I’d pilot one complete billing account only if the UK system can block release for that account alone. Otherwise, I’d keep Group running trial bills while the UK retains release authority. [Read my migration options paper](migration-options.md).
 
 ## Evidence for sign-off
 
@@ -20,14 +20,15 @@ The first reconciliation uses common service names. The second check starts with
 
 I calculate each expected charge from the [contract and activation dates](contract.csv). I then match the [trial bill](trial.csv) and the [old system’s pending queue](queue-before.csv) by account, service and billing month. The difference is the amount that could be released from both systems, less the expected charge. A positive figure is a potential overcharge.
 
-| Check for FH01, June 2026 | Service | Expected | Trial | Queued | Difference | Decision |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| First check | Main circuit | £300 | £300 | £0 | £0 | Pass |
-| First check | Second circuit | £150 | £150 | £150 | +£150 | Hold |
-| After clearance | Main circuit | £300 | £300 | £0 | £0 | Pass |
-| After clearance | Second circuit | £150 | £150 | £0 | £0 | Pass |
-| Wrong service | Main circuit | £300 | £450 | £0 | +£150 | Hold |
-| Wrong service | Second circuit | £150 | £0 | £0 | −£150 | Hold |
+| Check for FH01, June 2026 | Service | Expected | Trial | Net queued | Pending items | Difference | Decision |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| First check | Main circuit | £300 | £300 | £0 | 0 | £0 | Pass |
+| First check | Second circuit | £150 | £150 | £150 | 1 | +£150 | Hold |
+| £150 charge and £150 credit pending | Second circuit | £150 | £150 | £0 | 2 | £0 | **Hold** |
+| Fresh extract after clearance | Second circuit | £150 | £150 | £0 | 0 | £0 | **Pass** |
+| Fresh extract after clearance | Main circuit | £300 | £300 | £0 | 0 | £0 | Pass |
+| Wrong service | Main circuit | £300 | £450 | £0 | 0 | +£150 | Hold |
+| Wrong service | Second circuit | £150 | £0 | £0 | 0 | −£150 | Hold |
 
 The first trial passes even a service-by-service check if I look only at the new system. The [fresh queue extract](queue-after.csv) shows when the hold can be lifted. In the [wrong-service trial](trial-wrong-service.csv), the account total still comes to £450 and the queue is clear. I would ask Billing Operations to move the £150 charge onto the second circuit, regenerate the trial and return it to Finance for another check.
 
