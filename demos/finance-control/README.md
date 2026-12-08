@@ -70,12 +70,12 @@ Give your tool this README and the [source figures](november.json), then copy th
 
 ### Run the checks locally
 
-To reproduce the figures and check both payment files locally, run these commands from the repository root with Python 3.10 or later.
+[Download just this example (ZIP)](https://github.com/mitchell-finance/finance-ai-portfolio/releases/download/finance-control-v1/finance-control.zip). Extract it, open the `finance-control` folder and run these commands there with Python 3.10 or later.
 
 ```sh
-python demos/finance-control/review.py
-python demos/finance-control/payments.py
-python -m unittest discover -s demos/finance-control
+python review.py
+python payments.py
+python -m unittest discover
 ```
 
 [Read the operating handover](handover.md) · [Back to the finance portfolio](../../README.md)
