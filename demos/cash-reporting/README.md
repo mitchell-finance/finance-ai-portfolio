@@ -25,3 +25,9 @@ With £12,000 available on Friday and no overdraft, I’d need £2,000 of confir
 I start with £1,000 and expect another £1,000 today. Run `python cash.py --same-day unconfirmed`. Paying first would require £500 of extra funding. Once finance confirms the receipt has cleared, run `python cash.py --same-day cleared`. The funding requirement falls to zero. Both scenarios close at £500. A reference number supplies no evidence of settlement time.
 
 [Back to my portfolio](../../README.md)
+
+## Review it yourself
+
+Give your AI tool this page and the [case evidence](cash.py). Include any comparison files linked above.
+
+> Rebuild the daily cash position from the sample inputs. Identify the tightest day and the receipt assumption most likely to change the payment decision. If evidence is missing, say what you would request.

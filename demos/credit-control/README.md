@@ -92,3 +92,9 @@ The repeat check works against the latest snapshot supplied to it. It cannot dis
 A Teams and Copilot Studio version could give sales this view before a customer call. That is a **proposed implementation**, not something built or tested in this repository.
 
 A live version would need authorised connectors, current payment and dispute data, appropriate customer access, and a recheck immediately before finance approves the message. The human review and responsibility for sending would remain explicit.
+
+## Review it yourself
+
+Give your AI tool this page and the [case evidence](data/unapplied-receipt.json). Include any comparison files linked above.
+
+> Show open invoices, unapplied cash and the net customer balance. Can you safely name an invoice to chase before remittance arrives? Explain what changes after allocation. If evidence is missing, say what you would request.

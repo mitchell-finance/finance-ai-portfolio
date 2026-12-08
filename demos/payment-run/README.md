@@ -43,3 +43,9 @@ I ran this case and got `HOLD | Duplicate supplier/invoice in approved run; revi
 **Possible extensions.** Compare beneficiary identifiers against a separately approved supplier master before release.
 
 [Back to the portfolio](../../README.md)
+
+## Review it yourself
+
+Give your AI tool this page and the [case evidence](approved.csv). Include any comparison files linked above.
+
+> Compare the approved instructions with the linked bank export by supplier, invoice and amount. List the missing and duplicate instructions even if the totals agree. If evidence is missing, say what you would request.

@@ -31,3 +31,9 @@ The Python replay checks citations, source types, missing records and the cut-of
 I also check the extracted certified quantity against the signed V17 certificate wording used in this pack. Changing October from 100 to 110 metres leaves the quotation intact but blocks the £850 overstatement. Unrecognised certificate wording requires manual review.
 
 [Back to the portfolio](../../README.md)
+
+## Review it yourself
+
+Give your AI tool this page and the [case evidence](evidence.json). Include any comparison files linked above.
+
+> Trace the measured work through the supporting evidence. Which quantity can be put forward, what remains disputed, and which records support your decision? If evidence is missing, say what you would request.

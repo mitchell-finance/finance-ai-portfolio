@@ -20,3 +20,9 @@ Run `python order_events.py --cancel-one-order` from this folder. The replay giv
 | PO8 cancelled and its old confirmation replayed | £9,000 | £39,000 |
 
 [Back to CRM review](README.md)
+
+## Review it yourself
+
+Give your AI tool this page and the [case evidence](order_events.py). Include any comparison files linked above.
+
+> Trace the sample order events by reference and revision. Explain how a partial order and a repeated event affect the supported CRM update. If evidence is missing, say what you would request.

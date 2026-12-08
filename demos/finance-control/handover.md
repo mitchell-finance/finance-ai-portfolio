@@ -18,3 +18,9 @@ I would agree the decisions and owners with the founder before changing the soft
 **My handover test.** I’d ask the bookkeeper to rebuild the close from the source file, identify the wrong beneficiary, and explain why the late collection changes the week-eight decision. The founder should be able to find the approval evidence and identify who acts if I am away.
 
 [Return to the founder’s decision and worked figures](README.md)
+
+## Review it yourself
+
+Give your AI tool this page and the [case evidence](november.json). Include any comparison files linked above.
+
+> Use the source case and this handover to trace the foreign contractor payment from preparation to reconciliation. Identify the preparer, authoriser and evidence required to resolve a beneficiary mismatch. If evidence is missing, say what you would request.

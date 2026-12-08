@@ -50,3 +50,9 @@ The [boundary checks](boundary.py) also hold a £450 trial when the second subsc
 The [usage check](usage.py) holds a £450.03 trial and releases the £450.02 rerun under the fictional tariff. Three half-penny events reveal whether Group rounds at the service-month level agreed in the contract. The queue check also counts pending instructions so an offsetting charge and credit keep the bill on hold. Before expanding the pilot I would ask for acceptance tests covering late usage, production interface recovery and internal settlement.
 
 [Return to the worked bill](README.md) · [Browse the finance portfolio](../../README.md)
+
+## Review it yourself
+
+Give your AI tool this page and the [case evidence](contract.csv). Include any comparison files linked above.
+
+> Compare the three options against the dated service events. What must the UK system be able to suppress for the preferred pilot to work, and who retains release authority if it cannot? If evidence is missing, say what you would request.

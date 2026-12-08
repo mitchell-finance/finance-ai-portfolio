@@ -24,3 +24,9 @@ I trace S13 back to the original job reference. Once the office confirms it, the
 If a £750 job has a £1 authorised invoice, I hold the £749 difference for finance. An overbill or a draft alongside the posted invoice also needs investigation before another invoice is prepared.
 
 [Back to the portfolio](../../README.md)
+
+## Review it yourself
+
+Give your AI tool this page and the [case evidence](jobs.json). Include any comparison files linked above.
+
+> Reconcile completed jobs to billing evidence. Which jobs need action and what would you check before raising another invoice? Identify any amount you cannot substantiate. If evidence is missing, say what you would request.

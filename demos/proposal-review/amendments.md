@@ -9,3 +9,9 @@ I carry forward each term with the reference that authorised it. Sales can draft
 Run `python amendments.py` and `python -m unittest -v test_amendments` here. The [code and sample terms](amendments.py) start from human-reviewed amendments in order. A buyer email still needs interpretation and approval before it enters this chain. Pricing the extra four units is a separate commercial decision.
 
 [Back to proposal review](README.md)
+
+## Review it yourself
+
+Give your AI tool this page and the [case evidence](amendments.py). Include any comparison files linked above.
+
+> Trace each sample amendment to its reference and scope. Which quantities or terms change, and which original commitments still apply? If evidence is missing, say what you would request.

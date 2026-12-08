@@ -26,3 +26,9 @@ I prepared a second [six-case exercise](paired-prompt.txt) and a separate [answe
 Give only the second prompt to a fresh model session. Save its response and run `python evaluate.py --paired response.json`. The report separates incorrect proposed prices from unnecessary referrals. For each pair I would also check the written reason against the clause: does it identify the date boundary, the covered phase or the dated handover? Record unsupported explanations separately even when the price is correct. This exercise awaits an independent model run and human scoring of the reasons.
 
 [Back to the portfolio](../../README.md)
+
+## Review it yourself
+
+Give your AI tool this page and the [case evidence](reference.json). Include any comparison files linked above.
+
+> Read the linked case materials on this page. Compare the observed decisions with the reference decisions. Which rate exceptions require human referral, and what evidence is missing? If evidence is missing, say what you would request.
