@@ -29,6 +29,8 @@ Give only the second prompt to a fresh model session. Save its response and run 
 
 ## Review it yourself
 
-Give your AI tool this page and the [case evidence](reference.json). Include any comparison files linked above.
+For an independent attempt, give your AI tool only the [policy and eight case files](prompt.txt) in a fresh chat. Save its response before opening the [reference decisions](reference.json).
 
-> Read the linked case materials on this page. Compare the observed decisions with the reference decisions. Which rate exceptions require human referral, and what evidence is missing? If evidence is missing, say what you would request.
+> Apply the supplied policy to each file and return the requested JSON. Which rates can you support from the evidence? Refer unresolved cases and identify the evidence needed to decide them.
+
+Then compare the response with the reference decisions using the evaluator linked above.
