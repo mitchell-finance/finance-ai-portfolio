@@ -27,7 +27,7 @@ I use sample records and figures throughout the walkthroughs so you can follow t
 | --- | --- |
 | Can I sign off a systems change? | [Project-cost migration](demos/migration/README.md) · [First bill after migration](demos/first-bill/README.md) |
 | Can I trust the records I’m importing? | [Clean the supplier master](demos/data-cleaning/README.md) · [Recover a missed invoice import](demos/import-recovery/README.md) |
-| Which qualified leads need follow-up? | [Reconcile 12 handoffs and review the two draft tasks](demos/lead-handoff/README.md) |
+| Which qualified leads need follow-up? | [Reconcile 12 handoffs and review the two draft tasks](demos/lead-handoff/README.md) · [See Playwright catch a wrong-owner assignment](demos/lead-handoff/browser/README.md) |
 | What did the customer agree to buy? | [Proposal amendments](demos/proposal-review/README.md) · [CRM order evidence](demos/crm-review/README.md) · [Contract rate review](demos/contract-review/README.md) |
 | What can I bill and collect? | [Unbilled jobs](demos/billing/README.md) · [Construction valuations](demos/variation-review/README.md) · [Credit-control call list](demos/credit-control/README.md) |
 | Can I approve this purchase or payment? | [Aperture receiving and invoice matching](demos/aperture/README.md) · [Payment-run reconciliation](demos/payment-run/README.md) |
@@ -54,7 +54,10 @@ For a credit-control pilot, I’d agree with finance which invoices can be chase
 
 ## Run the examples
 
-On 8 December 2026 I ran all 131 tests across 17 demos on Windows using Python 3.13.14. [Run the same checks](run_tests.py).
+On 8 December 2026 I ran both suites locally on Windows.
+
+- **Python:** 132 tests passed across 17 demos using Python 3.13.14. [Portfolio test runner](run_tests.py).
+- **TypeScript and Playwright:** All four Salesforce handoff tests passed in Chromium. [Run the handoff tests and open the report](demos/lead-handoff/browser/README.md#test-it-yourself).
 
 From the repository folder, use Python 3.10 or later. The checks run offline with the standard library.
 
