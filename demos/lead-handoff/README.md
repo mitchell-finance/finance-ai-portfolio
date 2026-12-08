@@ -12,6 +12,8 @@ I built this example using fictional marketing and CRM records. **At 15:00 UTC, 
 
 **What I would report.** Four of twelve records fall outside the ordinary on-time route. Two are explained by duplicate and existing-account rules. Of the ten unique new-business leads, two have an open handoff breach (20%). This measures missed handoffs at the cut-off. Estimating lost revenue would also require opportunity values and evidence of conversion.
 
+**After sales approves the draft, who gets the task?** [See the Playwright handoff test and the wrong-owner failure it caught](browser/README.md).
+
 ## From qualification to acceptance
 
 ```mermaid
