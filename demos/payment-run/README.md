@@ -26,6 +26,18 @@ SUP-01,   ,240000
 
 I expect a hold before the comparison starts. The checker prints `HOLD | Invalid payment at line 2` and exits with status 2. I would recover the invoice reference from the approved schedule before regenerating the export.
 
+**What if the bank file matches an approval that lists the same invoice twice?** In this fictional run, I have two instructions for SUP-03 against INV-103. One is £1,400 and the other is £1,000. Even an exact copy of the approval in the bank file should trigger a hold. I would check the underlying invoice and approval history before releasing either amount.
+
+Save the following as `repeat-invoice.csv` and run `python check.py --approved repeat-invoice.csv --export repeat-invoice.csv` in this directory.
+
+```csv
+supplier,invoice,pence
+SUP-03,INV-103,140000
+SUP-03,INV-103,100000
+```
+
+I ran this case and got `HOLD | Duplicate supplier/invoice in approved run; review the authority file` (exit status 2). The two amounts differ, but the supplier and invoice reference identify the same obligation. For a genuine staged settlement I would reconcile each instalment against the invoice balance. [See the split-payment example](allocations.md).
+
 **Try the more complex case.** Three transfers settle three invoices, but one invoice is split and another transfer combines invoices. Every invoice and bank transfer adds up, yet two remittance lines identify the wrong supplier. [Trace the £5,000 allocation schedule](allocations.md).
 
 **Possible extensions.** Compare beneficiary identifiers against a separately approved supplier master before release.
