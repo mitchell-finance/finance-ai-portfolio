@@ -14,8 +14,8 @@ class UsageTests(unittest.TestCase):
     def test_rounding_groups_are_independent(self):
         rows = read_csv("usage-events.csv")
         event = rows[0]
-        rows.extend([dict(event, account="FH02"), dict(event, service="Main circuit"),
-                     dict(event, date="2026-07-01")])
+        rows.extend([dict(event, event="U-04", account="FH02"), dict(event, event="U-05", service="Main circuit"),
+                     dict(event, event="U-06", date="2026-07-01")])
         result = rate_events(rows)
         self.assertEqual(len(result), 4)
         self.assertEqual(sum(due for due, _ in result.values()), Decimal("0.05"))
@@ -33,3 +33,13 @@ class UsageTests(unittest.TestCase):
             with self.subTest(trial=trial, queue=queue, actual=actual):
                 lines = reconcile(read_csv("contract.csv"), read_csv(trial), read_csv(queue))
                 self.assertEqual(check_bill(lines, expected, actual), result)
+
+    def test_replaying_usage_export_does_not_double_the_charge(self):
+        rows = read_csv("usage-events.csv")
+        expected = (Decimal("0.02"), Decimal("0.03"))
+        self.assertEqual(rate_events(rows + list(reversed(rows)))[("FH01", "Second circuit", "2026-06")], expected)
+
+    def test_reused_id_with_changed_units_stops_rating(self):
+        rows = read_csv("usage-events.csv")
+        with self.assertRaisesRegex(ValueError, "Conflicting usage event U-01"):
+            rate_events(rows + [dict(rows[0], units="2")])

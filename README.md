@@ -54,10 +54,10 @@ For a credit-control pilot, I’d agree with finance which invoices can be chase
 
 ## Run the examples
 
-On 8 December 2026 I ran both suites locally on Windows.
+Local test results on Windows:
 
-- **Python:** 132 tests passed across 17 demos using Python 3.13.14. [Portfolio test runner](run_tests.py).
-- **TypeScript and Playwright:** All four Salesforce handoff tests passed in Chromium. [Run the handoff tests and open the report](demos/lead-handoff/browser/README.md#test-it-yourself).
+- **Python:** On 9 December 2026, 134 tests passed across 17 demos using Python 3.13.14. [Portfolio test runner](run_tests.py).
+- **TypeScript and Playwright:** On 8 December 2026, all four Salesforce handoff tests passed in Chromium. [Run the handoff tests and open the report](demos/lead-handoff/browser/README.md#test-it-yourself).
 
 From the repository folder, use Python 3.10 or later. The checks run offline with the standard library.
 

@@ -14,9 +14,19 @@ def penny(amount):
 def rate_events(events):
     unrounded = defaultdict(Decimal)
     event_rounded = defaultdict(Decimal)
+    seen = {}
     for event in events:
+        event_id = event["event"].strip()
+        if not event_id:
+            raise ValueError("Missing usage event ID")
+        details = (event["account"], event["service"], event["date"], Decimal(event["units"]))
+        if event_id in seen:
+            if seen[event_id] != details:
+                raise ValueError(f"Conflicting usage event {event_id}: hold for review")
+            continue
+        seen[event_id] = details
         key = event["account"], event["service"], event["date"][:7]
-        charge = Decimal(event["units"]) * UNIT_RATE
+        charge = details[3] * UNIT_RATE
         unrounded[key] += charge
         event_rounded[key] += penny(charge)
     return {key: (penny(total), event_rounded[key]) for key, total in unrounded.items()}
