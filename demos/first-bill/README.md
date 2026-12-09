@@ -56,6 +56,8 @@ The £150 is still an instruction in the old system. It sits outside the £450.0
 
 I would ask Group Billing Operations to correct the rounding rule and rerate the service. Finance can then compare the [two trial extracts](usage-trials.csv) with the amount due from the events. Run `python demos/first-bill/usage.py` from the repository folder to see the penny difference and the rerun.
 
+**What if the usage export arrives twice?** I count each event ID once across this fictional feed. Replaying all three records in reverse order still gives £0.02 of usage. Counting six rows would give £0.03. If U-01 returns with two units instead of one, I stop rating and ask Billing Operations to confirm the source record before release. Run both replay cases from the repository root with `python -m unittest discover -s demos/first-bill -p test_usage.py`.
+
 ## Can I trace the second circuit across the boundary?
 
 | UK order | UK activation | UK service | Group subscription | June invoice line |
