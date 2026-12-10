@@ -32,3 +32,15 @@ class ForecastChecks(unittest.TestCase):
                          [{"ref":ref,"amount":-1100,"reverses":"AC-31"} for ref in ("RV1","RV2")] ]:
             with self.subTest(entries=entries), self.assertRaises(ValueError):
                 bridge({**self.case, "ledger": self.case["ledger"] + entries})
+
+    def test_invoice_cannot_replace_an_open_accrual(self):
+        invoice = {"ref": "PI-92", "amount": 1100, "replaces_accrual": "AC-31"}
+        self.case["ledger"].append(invoice)
+        with self.assertRaisesRegex(ValueError, "Review invoice replacement"):
+            bridge(self.case)
+
+    def test_two_invoices_cannot_replace_the_same_accrual(self):
+        case = json.loads(Path(__file__).with_name("accrual-reversal.json").read_text())
+        case["ledger"].append(dict(case["ledger"][-1], ref="PI-93"))
+        with self.assertRaisesRegex(ValueError, "Review invoice replacement"):
+            bridge(case)

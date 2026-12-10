@@ -21,6 +21,8 @@ I’d put £6,600 against the whole hire period. Of that, £1,100 is already in 
 
 **What happens when the invoice replaces an accrual?** In my [month-end example](accrual-reversal.json), finance accrues £1,100 for week one, reverses that posting in full, then books the supplier invoice for £1,100. I expect the three ledger lines to recognise one week of hire. Running `python forecast.py accrual-reversal.json` gives £5,500 still to recognise, £52,600 forecast final cost and £7,400 margin. The reversal names its original posting so the check also works when the export arrives in a different order. Partial or repeated reversals need review.
 
+**What if the invoice arrives before the reversal?** I’d hold the remaining-cost figure for review. In this fictional one-invoice replacement, PI-92 identifies AC-31 as the accrual it replaces. Without RV-31, the ledger shows £2,200 for one £1,100 week and would understate the remaining hire by £1,100. The check flags the open accrual. Once the full reversal is present, the remaining hire reconciles to £5,500. A second invoice claiming the same accrual also goes to review. Run `python -m unittest -v test_demo.ForecastChecks` from this folder to reproduce both exceptions.
+
 [Back to my portfolio](../../README.md)
 
 ## Review it yourself
