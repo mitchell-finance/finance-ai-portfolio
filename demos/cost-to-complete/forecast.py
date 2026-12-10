@@ -25,6 +25,13 @@ def bridge(case):
             reversed_refs.add(ref)
         elif row["amount"] < 0:
             raise ValueError("Identify the posting reversed by the negative ledger amount")
+    replaced = set()
+    for row in rows:
+        if "replaces_accrual" in row:
+            ref = row["replaces_accrual"]
+            if row["amount"] <= 0 or ref not in reversed_refs or ref in replaced:
+                raise ValueError("Review invoice replacement: expected one invoice against a fully reversed accrual")
+            replaced.add(ref)
     allowance = old["weeks"] * old["weekly_rate"]
     hire = revised["weeks"] * revised["weekly_rate"]
     accrued = sum(row["amount"] for row in rows)

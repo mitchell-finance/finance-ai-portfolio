@@ -6,6 +6,6 @@
   "ledger": [
     {"ref": "AC-31", "description": "Week one accrual", "amount": 1100},
     {"ref": "RV-31", "reverses": "AC-31", "amount": -1100},
-    {"ref": "PI-92", "description": "Supplier invoice for week one", "amount": 1100}
+    {"ref": "PI-92", "replaces_accrual": "AC-31", "description": "Supplier invoice for week one", "amount": 1100}
   ]
 }
