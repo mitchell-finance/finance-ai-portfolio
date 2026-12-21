@@ -1,11 +1,5 @@
 name: Portfolio checks
-on:
-  push:
-    paths-ignore:
-      - '**/README.md'
-  pull_request:
-    paths-ignore:
-      - '**/README.md'
+on: [push, pull_request]
 permissions:
   contents: read
 jobs:
