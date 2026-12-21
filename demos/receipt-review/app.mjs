@@ -29,8 +29,8 @@ const balance = () =>
   sum(items.filter((x) => ![...closed, ...used()].includes(x.id))) -
   (ledger.length ? 0 : receipt.pence);
 const record = (text) => events.push(text);
-function reset() {
-  $("phrase").value = validation.at(-1)[0];
+function reset(initial = false) {
+  if (!initial) $("phrase").value = validation.at(-1)[0];
   predict();
   $("notice").textContent = "";
   document.querySelector("textarea").hidden = true;
@@ -44,8 +44,11 @@ function reset() {
   events = [];
   reason = "";
   record("BR-8041 received. Two combinations match to the penny.");
-  $("prompts").open = false;
-  for (const d of document.querySelectorAll(".evidence details")) d.open = false;
+  // Preserve any panel the visitor opened while the records were loading.
+  if (!initial) {
+    $("prompts").open = false;
+    for (const d of document.querySelectorAll(".evidence details")) d.open = false;
+  }
   render();
 }
 function diagram() {
@@ -510,4 +513,4 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") $("prompts").open = false;
 });
-reset();
+reset(true);

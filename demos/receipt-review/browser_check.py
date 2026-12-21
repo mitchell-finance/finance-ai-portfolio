@@ -9,8 +9,18 @@ from verify import verify
 
 
 def run(page, url):
-    page.goto(url)
-    page.locator("#lab summary").click()
+    if url.startswith("http"):
+        # Reproduce opening the model panel before the case data arrives.
+        page.route("**/case.json", lambda route: (
+            page.locator("#lab summary").click(), route.continue_()
+        ))
+        page.goto(url, wait_until="domcontentloaded")
+        expect(page.locator("#read")).to_be_visible()
+        page.unroute("**/case.json")
+    else:
+        page.goto(url)
+        page.locator("#lab summary").click()
+    expect(page.locator("#phrase")).to_be_visible()
     expect(page.locator("#prediction")).to_contain_text("wrong")
     page.locator("#phrase").fill("Is INV-9010 correct?")
     expect(page.locator("#prediction")).to_contain_text("Query")
