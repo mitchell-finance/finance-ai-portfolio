@@ -1,3 +1,5 @@
+[![Mitchell Finance](assets/masthead.svg)](https://mitchell-finance.github.io/finance-ai-portfolio/)
+
 # Finance systems and AI portfolio
 
 Stephen Mitchell · Finance Director and software developer
@@ -11,6 +13,10 @@ My work spans finance leadership, systems migration and software development. I 
 [Browse all examples](#find-a-worked-example) · [Review with AI](#review-it-yourself) · [School Finance Lab](https://mitchell-finance.github.io/school-finance-lab/)
 
 ## Try a decision in your browser
+
+**[Sales rose. Why did margin fall?](https://mitchell-finance.github.io/finance-ai-portfolio/demos/margin-review/)** Investigate the £40,000 fall in gross profit and generate a board paper. [Read the workings](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/margin-review/README.md).
+
+[![Gross profit bridge](assets/bridge.png)](https://mitchell-finance.github.io/finance-ai-portfolio/demos/margin-review/)
 
 These exercises use fictional records. No sign-in or installation is needed.
 
@@ -30,6 +36,7 @@ These exercises use fictional records. No sign-in or installation is needed.
 | How do I allocate a customer receipt? | [One receipt, two matches](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/receipt-review/README.md) · [Try the AI and approval controls](https://mitchell-finance.github.io/finance-ai-portfolio/demos/receipt-review/) |
 | What can I bill and collect? | [Unbilled jobs](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/billing/README.md) · [Construction valuations](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/variation-review/README.md) · [Credit-control call list](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/credit-control/README.md) |
 | Can I approve this purchase or payment? | [Aperture receiving and invoice matching](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/aperture/README.md) · [Payment-run reconciliation](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/payment-run/README.md) |
+| Why did margin fall? | [Financial controller review and board paper](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/margin-review/README.md) |
 | What should I report or forecast? | [Cash available for Friday’s supplier run](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/cash-reporting/README.md) · [Project cost to complete](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/cost-to-complete/README.md) · [Month-end profit movement](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/month-end/README.md) |
 | How do I take control of a growing finance function? | [Founder’s decision, management figures and 13-week forecast](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/finance-control/README.md) · [Operating handover](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/finance-control/handover.md) |
 
@@ -95,7 +102,7 @@ For a credit-control pilot, I’d agree with finance which invoices can be chase
 
 Local test results on Windows:
 
-- **Python:** On 21 December 2026, 145 tests passed across 18 demos using Python 3.13.14. [Portfolio test runner](run_tests.py).
+- **Python:** On 21 December 2026, 151 tests passed across 19 demos using Python 3.13.14. [Portfolio test runner](run_tests.py).
 
 From the repository folder, use Python 3.10 or later. The checks run offline with the standard library.
 

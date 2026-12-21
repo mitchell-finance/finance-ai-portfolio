@@ -1,10 +1,12 @@
+[![Mitchell Finance](../../assets/masthead.svg)](https://mitchell-finance.github.io/finance-ai-portfolio/)
+
 # A PO arrives twice. How much of the deal is actually covered?
 
 I built this example with sample verified order events for a £48,000 opportunity. The feed first delivers a £16,000 revision, then the superseded £12,000 original, then a duplicate of the revision. A £32,000 order also arrives for another opportunity.
 
 [All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
 
-Choose a prompt and copy it into your AI assistant. The sample records are included.
+Optional AI review · Expand a prompt and copy it with the sample records.
 
 <details>
 <summary>Explain this in plain English</summary>

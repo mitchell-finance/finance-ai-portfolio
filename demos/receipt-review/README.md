@@ -1,3 +1,5 @@
+[![Mitchell Finance](../../assets/masthead.svg)](https://mitchell-finance.github.io/finance-ai-portfolio/)
+
 # Which invoices did the customer actually pay?
 
 I built this independent simulation with fictional records. **One £18,450 receipt balances two ways.** Choose the wrong one and the team could chase a paid invoice while clearing a disputed one.

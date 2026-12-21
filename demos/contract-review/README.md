@@ -1,10 +1,12 @@
+[![Mitchell Finance](../../assets/masthead.svg)](https://mitchell-finance.github.io/finance-ai-portfolio/)
+
 # Which hourly rate can finance use?
 
 A signed amendment puts installation up to £83. A surveyor works on the same project on the same day. Does their rate change too? I built this small pilot to see whether a model could find the applicable clause, respect the phase and work date, and refer an unresolved file to a colleague.
 
 [All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
 
-Choose a prompt and copy it into your AI assistant. The sample records are included.
+Optional AI review · Expand a prompt and copy it with the sample records.
 
 <details>
 <summary>Explain this in plain English</summary>

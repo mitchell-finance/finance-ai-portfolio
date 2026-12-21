@@ -1,10 +1,12 @@
+[![Mitchell Finance](../../assets/masthead.svg)](https://mitchell-finance.github.io/finance-ai-portfolio/)
+
 # Can we commit £18,000 when the bank shows £77,900?
 
 I built this example using fictional financial records.
 
 [Try the cash decision in your browser](https://mitchell-finance.github.io/finance-ai-portfolio/demos/finance-control/) · [All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
 
-Choose a prompt and copy it into your AI assistant. The sample records are included.
+Optional AI review · Expand a prompt and copy it with the sample records.
 
 <details>
 <summary>Explain this in plain English</summary>

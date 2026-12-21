@@ -1,0 +1,154 @@
+{
+  "months": [
+    {
+      "id": "SL-10",
+      "period": "October",
+      "standard": 8000,
+      "express": 2000,
+      "price": 5000,
+      "standardCost": 3400,
+      "expressCost": 3900,
+      "hours": 0,
+      "premium": 2500,
+      "accrual": 0,
+      "control": 15000000
+    },
+    {
+      "id": "SL-11",
+      "period": "November",
+      "standard": 7800,
+      "express": 3200,
+      "price": 5000,
+      "standardCost": 3650,
+      "expressCost": 3900,
+      "hours": 740,
+      "premium": 2500,
+      "accrual": 1200000,
+      "control": 11000000
+    }
+  ],
+  "history": [
+    [
+      20,
+      3400,
+      0
+    ],
+    [
+      21,
+      3420,
+      60
+    ],
+    [
+      19,
+      3370,
+      120
+    ],
+    [
+      23,
+      3420,
+      30
+    ],
+    [
+      20,
+      3410,
+      90
+    ],
+    [
+      22,
+      3440,
+      180
+    ],
+    [
+      21,
+      3410,
+      100
+    ],
+    [
+      18,
+      3390,
+      40
+    ],
+    [
+      20,
+      3380,
+      60
+    ],
+    [
+      22,
+      3430,
+      100
+    ],
+    [
+      21,
+      3400,
+      140
+    ],
+    [
+      20,
+      3400,
+      0
+    ]
+  ],
+  "costs": {
+    "supplier": "Marden Components",
+    "account": "V-407",
+    "job": "J-782",
+    "work": "WO-887",
+    "period": "2026-11",
+    "pence": 1200000,
+    "currency": "GBP",
+    "open": true
+  },
+  "documents": [
+    [
+      "SL-10",
+      "October sales ledger",
+      "8,000 standard and 2,000 express units invoiced at £50 each. No returns or rebates."
+    ],
+    [
+      "SL-11",
+      "November sales ledger",
+      "7,800 standard and 3,200 express units invoiced at £50 each. Prices unchanged."
+    ],
+    [
+      "PC-11",
+      "Cost schedule",
+      "Standard unit cost rose from £34 to £36.50 for all November units. Express stayed at £39. These costs exclude overtime premiums and the separate accrual."
+    ],
+    [
+      "AP-381",
+      "Posted supplier invoice",
+      "£12,000 of November component work is already included in standard cost. The £12,000 forms part of £284,700. No additional charge is due for this invoice."
+    ],
+    [
+      "OT-11",
+      "Approved time sheets",
+      "740 hours at £25 incremental premium. October had none. Shift logs confirm the hours but do not establish why they were needed."
+    ],
+    [
+      "AC-77",
+      "Open accrual",
+      "£12,000 was provided for November component work while the invoice was awaited. No release has been posted."
+    ],
+    [
+      "GL-11",
+      "Trial balance extract",
+      "Gross profit control totals are £150,000 in October and £110,000 in November. The November ledger includes AC-77 and AP-381."
+    ],
+    [
+      "OP-12",
+      "Operations email",
+      "The express orders probably caused the extra shifts. I have not matched timesheets to orders yet."
+    ]
+  ],
+  "invoice": {
+    "supplier": "Marden Components",
+    "account": "V-407",
+    "job": "J-782",
+    "work": "WO-887",
+    "period": "2026-11",
+    "pence": 1200000,
+    "currency": "GBP",
+    "inUnitCost": true
+  }
+}

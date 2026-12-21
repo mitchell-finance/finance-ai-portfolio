@@ -1,10 +1,12 @@
+[![Mitchell Finance](../../assets/masthead.svg)](https://mitchell-finance.github.io/finance-ai-portfolio/)
+
 # The first close and the next one
 
 I would agree the decisions and owners with the founder before changing the software. In this fictional business, the bookkeeper prepares the books, the payroll bureau processes the approved payroll, I review the controls as controller, and the founder authorises money leaving the bank.
 
 [All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
 
-Choose a prompt and copy it into your AI assistant. The sample records are included.
+Optional AI review · Expand a prompt and copy it with the sample records.
 
 <details>
 <summary>Explain this in plain English</summary>

@@ -1,10 +1,12 @@
+[![Mitchell Finance](../../assets/masthead.svg)](https://mitchell-finance.github.io/finance-ai-portfolio/)
+
 # Credit control before a customer call
 
 **“I’m calling this customer in ten minutes. Which invoices should I raise?”**
 
 [Try a separate £18,450 receipt example](https://mitchell-finance.github.io/finance-ai-portfolio/demos/receipt-review/) · [All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
 
-Choose a prompt and copy it into your AI assistant. The sample records are included.
+Optional AI review · Expand a prompt and copy it with the sample records.
 
 <details>
 <summary>Explain this in plain English</summary>

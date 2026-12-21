@@ -22,6 +22,19 @@ function render(c) {
     weeks.push({week, receipts, payments, cash});
   }
 
+  const base = 215;
+  const y = value => base - value / 380;
+  const x = index => 51 + index * 54;
+  const points = weeks.map((w,i)=>x(i)+','+y(w.cash)).join(' ');
+  const dots = weeks.map((w,i)=>
+    '<circle cx="'+x(i)+'" cy="'+y(w.cash)+'" r="5" fill="'+(w.cash<plan.floor?'#bd4429':'#174cc2')+'"><title>Week '+w.week+' · '+gbp(w.cash)+'</title></circle>'+
+    '<text x="'+x(i)+'" y="244" text-anchor="middle">'+w.week+'</text>').join('');
+  el('trend').innerHTML='<figcaption>Closing cash by week · Red dots fall below the £30,000 minimum</figcaption>'+
+    '<svg viewBox="0 0 735 255" aria-hidden="true" fill="#53647b" font-size="17">'+
+    '<path d="M40 '+base+'H716" stroke="#aebed2"/><path d="M40 '+y(plan.floor)+'H716" stroke="#ad3a23" stroke-dasharray="6 4"/>'+
+    '<text x="0" y="'+(y(plan.floor)-7)+'">30k</text><text x="0" y="'+base+'">£0</text>'+
+    '<polyline points="'+points+'" stroke="#174cc2" stroke-width="3" fill="none"/>'+dots+'</svg>';
+
   const breach = weeks.find(w => w.cash < plan.floor);
   const low = weeks.reduce((a, b) => a.cash <= b.cash ? a : b);
   el('result').classList.toggle('breach', Boolean(breach));

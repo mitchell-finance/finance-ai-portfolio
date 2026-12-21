@@ -1,10 +1,12 @@
+[![Mitchell Finance](../../assets/masthead.svg)](https://mitchell-finance.github.io/finance-ai-portfolio/)
+
 # Aperture: can I still match this invoice after an inspection correction?
 
 I built and directed Aperture for procurement and accounts payable. In the recorded development walkthrough I demonstrated approval against a specific order version and a receiving history that retains the original inspection when someone corrects the accepted quantity.
 
 [All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
 
-Choose a prompt and copy it into your AI assistant. The sample records are included.
+Optional AI review · Expand a prompt and copy it with the sample records.
 
 <details>
 <summary>Explain this in plain English</summary>

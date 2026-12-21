@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Finance systems and AI · Stephen Mitchell</title>
+    <link rel="stylesheet" href="assets/portfolio.css" />
+    <style>
+      main {
+        max-width: 1100px;
+      }
+      h1 {
+        font-size: clamp(36px, 4.8vw, 60px);
+        max-width: 21ch;
+        line-height: 1.03;
+        margin-bottom: 18px;
+      }
+      .lead {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5%;
+        align-items: center;
+        border-bottom: 1px solid #abb9cd;
+        padding: 25px 0 40px;
+      }
+      .lead p {
+        color: #415574;
+        font-size: 17px;
+        margin-bottom: 24px;
+      }
+      .lead img {
+        width: 100%;
+        display: block;
+      }
+      .lead small,
+      .sub {
+        color: #174cc2;
+        text-transform: uppercase;
+        letter-spacing: 1.3px;
+        font-weight: 710;
+        font-size: 11px;
+      }
+      .start {
+        display: inline-block;
+        background: #174cc2;
+        color: white;
+        border-radius: 3px;
+        padding: 11px 18px;
+        font-size: 15px;
+      }
+      h2 {
+        margin: 28px 0 17px;
+      }
+      .list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1px;
+        background: #d4dce7;
+        border: 1px solid #d4dce7;
+      }
+      .list a {
+        padding: 20px 24px;
+        background: white;
+        color: #10223d;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 5px;
+        text-decoration: none;
+      }
+      .list b {
+        font-size: 20px;
+        letter-spacing: -0.6px;
+        line-height: 1.2;
+      }
+      .list a:hover {
+        background: #eaf0ff;
+      }
+      .list span {
+        grid-column: 1;
+      }
+      .list i {
+        grid-column: 2;
+        grid-row: 1/3;
+        color: #174cc2;
+        font-size: 24px;
+        font-style: normal;
+      }
+      .end {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 25px;
+      }
+      @media (max-width: 720px) {
+        .lead,
+        .list {
+          grid-template-columns: 1fr;
+          gap: 1px;
+        }
+        .lead {
+          padding: 0 0 18px;
+        }
+        .lead img {
+          margin-top: 24px;
+        }
+        .list a {
+          padding: 14px;
+        }
+        .list b {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="identity" href="./">Mitchell Finance</a><span>Stephen Mitchell</span
+      ><a class="home" href="https://github.com/mitchell-finance">GitHub profile ↗</a>
+    </header>
+    <main>
+      <section class="lead">
+        <div>
+          <small>Financial controller · November review</small>
+          <h1>Sales rose. Why did margin fall?</h1>
+          <p>
+            Trace a £40,000 fall in gross profit, check whether a supplier cost appears twice and
+            prepare a board paper with the figures behind it.
+          </p>
+          <a class="start" href="demos/margin-review/">Investigate the margin →</a>
+        </div>
+        <a href="demos/margin-review/"
+          ><img src="assets/bridge.png" alt="Gross profit bridge from £150,000 to £110,000"
+        /></a>
+      </section>
+      <h2 id="find-a-worked-example">Try another decision</h2>
+      <p>
+        I built these exercises with fictional records. Each includes two prompts you can use with
+        your own AI assistant.
+      </p>
+      <div class="list">
+        <a href="demos/receipt-review/"
+          ><span class="sub">Cash allocation</span><b>Which invoices did the customer pay?</b
+          ><i>→</i></a
+        >
+        <a href="demos/finance-control/"
+          ><span class="sub">Cash planning</span><b>Can we spend £18,000 before payroll?</b
+          ><i>→</i></a
+        >
+        <a href="demos/migration/"
+          ><span class="sub">Systems migration</span><b>Is it safe to switch systems?</b><i>→</i></a
+        >
+        <a href="demos/variation-review/"
+          ><span class="sub">Construction billing</span><b>What can we invoice this month?</b
+          ><i>→</i></a
+        >
+        <a href="https://mitchell-finance.github.io/school-finance-lab/"
+          ><span class="sub">School finance</span><b>What happens when two kits fail inspection?</b
+          ><i>→</i></a
+        >
+        <a
+          href="https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/first-bill/README.md"
+          ><span class="sub">Billing migration</span><b>Why hold a correct £450 bill?</b><i>→</i></a
+        >
+      </div>
+      <div class="end">
+        <a href="https://github.com/mitchell-finance/finance-ai-portfolio#find-a-worked-example"
+          >All examples, evidence and tests ↗</a
+        ><a href="https://mitchellfinance.co.uk/">Work with me ↗</a>
+      </div>
+    </main>
+  </body>
+</html>

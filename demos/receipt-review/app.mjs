@@ -53,7 +53,7 @@ function reset(initial = false) {
 }
 function diagram() {
   const colour = (i) =>
-    step < 2 || selection < 0 ? "#9fc8bd" : i === selection ? "#b4fad1" : "#73968c";
+    step < 2 || selection < 0 ? "#a4bce4" : i === selection ? "#d0e1ff" : "#7690b7";
   const routes = options
     .map((ids, i) => {
       const rows = items.filter((x) => ids.includes(x.id));

@@ -1,10 +1,12 @@
+[![Mitchell Finance](../../assets/masthead.svg)](https://mitchell-finance.github.io/finance-ai-portfolio/)
+
 # Yesterday’s import finished. Where is the £825 invoice?
 
 I built this offline support exercise with fictional invoices. The staging ledger contains S101 and S103. Looking only at the latest invoice would suggest the import had caught up. Before releasing the batch to finance, I compare every source invoice with the records that arrived.
 
 [All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
 
-Choose a prompt and copy it into your AI assistant. The sample records are included.
+Optional AI review · Expand a prompt and copy it with the sample records.
 
 <details>
 <summary>Explain this in plain English</summary>

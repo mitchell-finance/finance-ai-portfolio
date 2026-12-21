@@ -1,10 +1,12 @@
+[![Mitchell Finance](../../assets/masthead.svg)](https://mitchell-finance.github.io/finance-ai-portfolio/)
+
 # The trial balance agrees. Are we ready to switch?
 
 I reconciled balances by account and project before go-live. Here I’ve used sample figures to show how a £300 posting can land on the wrong project even when the trial balance agrees.
 
 [Try a related case with split postings](https://mitchell-finance.github.io/finance-ai-portfolio/demos/migration/) · [All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
 
-Choose a prompt and copy it into your AI assistant. The sample records are included.
+Optional AI review · Expand a prompt and copy it with the sample records.
 
 <details>
 <summary>Explain this in plain English</summary>

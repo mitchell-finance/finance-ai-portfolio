@@ -1,10 +1,12 @@
+[![Mitchell Finance](../../assets/masthead.svg)](https://mitchell-finance.github.io/finance-ai-portfolio/)
+
 # Both project margins agree. Can I trust the labour and materials figures?
 
 I built this example with sample closing and opening entries to show why I check costs by **account within each project** before signing off. The company trial balance agrees. North and South each have the right total cost. Even the company-wide labour and materials totals agree. Yet two errors would send a project manager looking for the wrong cause of an overspend.
 
 [Try the sign-off decision in your browser](https://mitchell-finance.github.io/finance-ai-portfolio/demos/migration/) · [All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
 
-Choose a prompt and copy it into your AI assistant. The sample records are included.
+Optional AI review · Expand a prompt and copy it with the sample records.
 
 <details>
 <summary>Explain this in plain English</summary>

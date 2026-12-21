@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Margin review · Mitchell Finance</title>
+    <link rel="icon" href="../../assets/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="review.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="../../"
+          ><img src="../../assets/mark.svg" width="34" height="32" alt="" />Mitchell Finance</a
+        ><span>Financial controller</span> <a class="home" href="../../">Portfolio</a>
+        <details id="ai">
+          <summary>Review with AI</summary>
+          <div>
+            <strong>Ask your own AI assistant</strong>
+            <p>Copy the evidence for the selected case. Nothing is sent automatically.</p>
+            <button id="plain">Copy explanation prompt</button
+            ><button id="check">Copy independent check</button
+            ><small id="feedback" role="status"></small
+            ><textarea hidden readonly aria-label="Prompt to copy"></textarea>
+          </div>
+        </details>
+      </nav>
+    </header>
+    <main>
+      <section id="intro">
+        <div>
+          <div class="label">November 2026 &nbsp; / &nbsp; Fictional management accounts</div>
+          <h1>Sales rose. Why did margin fall?</h1>
+          <p>Follow the figures from the ledger to the board paper.</p>
+        </div>
+        <label
+          >Evidence for the £12,000 accrual<select id="scenario">
+            <option value="same">Matching work order</option>
+            <option value="other">Different work order</option>
+            <option value="pending">Missing work reference</option>
+          </select></label
+        >
+      </section>
+      <section id="metrics" aria-label="Reported results"></section>
+      <div class="split">
+        <section id="analysis">
+          <div class="row">
+            <h2>Gross profit movement</h2>
+            <span>£ thousands</span>
+          </div>
+          <div id="chart"></div>
+          <div id="tie"></div>
+        </section>
+        <aside id="review"></aside>
+      </div>
+      <details id="signals">
+        <summary>What the model flagged <span id="flagCount"></span></summary>
+        <div id="model"></div>
+      </details>
+      <details id="sources">
+        <summary>Source records <span>8 documents</span></summary>
+        <div id="docs"></div>
+      </details>
+      <div id="report" hidden></div>
+      <footer>
+        Independent simulation · No live ledger or external AI service
+        <a
+          href="https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/margin-review/README.md"
+          >Method and tests ↗</a
+        >
+      </footer>
+      <noscript>Enable JavaScript to investigate the figures.</noscript>
+    </main>
+  </body>
+</html>

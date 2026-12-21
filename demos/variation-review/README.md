@@ -1,10 +1,12 @@
+[![Mitchell Finance](../../assets/masthead.svg)](https://mitchell-finance.github.io/finance-ai-portfolio/)
+
 # The site says 110 metres are finished. How much can I put forward this month?
 
 I use fictional site records to show how the same work leads to a different invoice depending on what’s already been posted.
 
 [Follow the job from site evidence to cash](https://mitchell-finance.github.io/finance-ai-portfolio/demos/variation-review/) · [All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
 
-Choose a prompt and copy it into your AI assistant. The sample records are included.
+Optional AI review · Expand a prompt and copy it with the sample records.
 
 <details>
 <summary>Explain this in plain English</summary>

@@ -1,10 +1,12 @@
+[![Mitchell Finance](../../assets/masthead.svg)](https://mitchell-finance.github.io/finance-ai-portfolio/)
+
 # The programme slips two weeks. What does that actually cost?
 
 I worked with a quantity surveyor and directors to reconcile project costs. I built this example using sample programme, quote and ledger figures to show the question I’d ask before changing a forecast: **which costs are already in it?**
 
 [All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
 
-Choose a prompt and copy it into your AI assistant. The sample records are included.
+Optional AI review · Expand a prompt and copy it with the sample records.
 
 <details>
 <summary>Explain this in plain English</summary>

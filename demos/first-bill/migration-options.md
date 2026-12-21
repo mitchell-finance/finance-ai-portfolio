@@ -1,10 +1,12 @@
+[![Mitchell Finance](../../assets/masthead.svg)](https://mitchell-finance.github.io/finance-ai-portfolio/)
+
 # Who should bill the first account after separation?
 
 **My recommendation for the fictional FH01 account is to move both circuits together.** The order for the second circuit crosses the switch date. Moving only new orders would leave the UK and Group teams with different answers to a basic question: who can charge for the activation on 16 June?
 
 [All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
 
-Choose a prompt and copy it into your AI assistant. The sample records are included.
+Optional AI review · Expand a prompt and copy it with the sample records.
 
 <details>
 <summary>Explain this in plain English</summary>
