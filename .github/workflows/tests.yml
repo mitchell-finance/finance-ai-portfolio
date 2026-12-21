@@ -14,3 +14,9 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python run_tests.py
+      - uses: actions/setup-node@v4
+        if: matrix.python == '3.13'
+        with:
+          node-version: 22
+      - if: matrix.python == '3.13'
+        run: node --test

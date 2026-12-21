@@ -27,9 +27,9 @@
     span{display:block;margin-top:5px;font-size:13px}
     textarea{width:100%;box-sizing:border-box;height:10rem}
   </style>
-  <div><button type="button">Copy explanation prompt</button>
+  <strong>Review with AI</strong><div><button type="button">Copy explanation prompt</button>
   <button type="button">Copy independent check</button>
-  <a href="${school?'../':'https://github.com/mitchell-finance/finance-ai-portfolio#find-a-worked-example'}">${school?'School Finance Lab':'All finance examples'}</a></div>
+  <a href="${school?'../':'https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example'}">${school?'School Finance Lab':'All finance examples'}</a></div>
   <span aria-live="polite">Paste into your AI assistant. Includes the original sample records.</span>
   <textarea readonly hidden aria-label="Prompt to copy"></textarea>`;
   const field = panel.querySelector('textarea');
@@ -48,6 +48,12 @@
   panel.querySelectorAll('button').forEach((button, index) => {
     button.onclick = async () => {
       let text = cases[id][index];
+      if (id === 18) {
+        text += '\n\nApproved bank instructions P01 £2,400, P02 £2,400 and P03 £570. Initial file repeats P01 instead of P02. Cutover also requires user acceptance and a tested restore. After switching, pause writes and roll back if the seven opening postings cannot be verified.';
+        text += '\nCurrent controls: ' + document.getElementById('gates').textContent;
+        text += '\nCurrent file: ' + document.getElementById('bank').textContent;
+        text += '\nDecision history: ' + [...document.querySelectorAll('#record li')].map(li => li.textContent).join(' / ');
+      }
       if (id === 1) {
         const timing = document.getElementById('collection');
         const week = timing.disabled ? 9 : Number(timing.value);

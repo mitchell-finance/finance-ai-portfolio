@@ -2,9 +2,11 @@
 
 # Marketing qualified 12 leads. Which ones need chasing?
 
+[Try the interactive exercise](https://mitchell-finance.github.io/finance-ai-portfolio/demos/lead-handoff/)
+
 I built this example using fictional marketing and CRM records. **At 15:00 UTC, two handoffs need action.** L11 has no assignment to its expected queue. L12 was assigned, but its only subsequent activity is an automated email. I would give the first to Marketing Operations and the second to the sales development team. Neither has evidence of a sales-accepted opportunity.
 
-[All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
+[All finance examples](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)
 
 Optional AI review · Expand a prompt and copy it with the sample records.
 

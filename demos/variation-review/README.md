@@ -4,7 +4,7 @@
 
 I use fictional site records to show how the same work leads to a different invoice depending on what’s already been posted.
 
-[Follow the job from site evidence to cash](https://mitchell-finance.github.io/finance-ai-portfolio/demos/variation-review/) · [All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
+[Follow the job from site evidence to cash](https://mitchell-finance.github.io/finance-ai-portfolio/demos/variation-review/) · [All finance examples](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)
 
 Optional AI review · Expand a prompt and copy it with the sample records.
 

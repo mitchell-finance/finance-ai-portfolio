@@ -2,9 +2,11 @@
 
 # The price agrees. What have we promised?
 
+[Try the interactive exercise](https://mitchell-finance.github.io/finance-ai-portfolio/demos/proposal-review/)
+
 I built this example with a sample manufacturing enquiry. A buyer has requested 12 assemblies. Sales has quoted the £48,000 price in the approved costing. I’d still hold the proposal.
 
-[All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
+[All finance examples](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)
 
 Optional AI review · Expand a prompt and copy it with the sample records.
 

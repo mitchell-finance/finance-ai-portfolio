@@ -2,9 +2,11 @@
 
 # Would you release this payment run?
 
+[Try the interactive exercise](https://mitchell-finance.github.io/finance-ai-portfolio/demos/payment-run/)
+
 I built this example with a sample payment run to show how I’d spot two errors that cancel each other out.
 
-[All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
+[All finance examples](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)
 
 Optional AI review · Expand a prompt and copy it with the sample records.
 

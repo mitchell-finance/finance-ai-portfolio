@@ -2,9 +2,11 @@
 
 # We finish Monday £4,500 in credit. Can we fund Friday’s supplier run?
 
+[Try the interactive exercise](https://mitchell-finance.github.io/finance-ai-portfolio/demos/cash-reporting/)
+
 I’ve used sample remittance and payment dates. Thursday opens at £12,000, including an advance already received from the factor. On a £10,000 settlement the factor retains £8,500, leaving £1,500 coming into the bank. Friday’s £14,000 supplier run takes available cash to **minus £500**. A £5,000 receipt on Monday restores the balance to £4,500.
 
-[All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
+[All finance examples](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)
 
 Optional AI review · Expand a prompt and copy it with the sample records.
 

@@ -2,9 +2,11 @@
 
 # The programme slips two weeks. What does that actually cost?
 
+[Try the interactive exercise](https://mitchell-finance.github.io/finance-ai-portfolio/demos/cost-to-complete/)
+
 I worked with a quantity surveyor and directors to reconcile project costs. I built this example using sample programme, quote and ledger figures to show the question I’d ask before changing a forecast: **which costs are already in it?**
 
-[All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
+[All finance examples](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)
 
 Optional AI review · Expand a prompt and copy it with the sample records.
 

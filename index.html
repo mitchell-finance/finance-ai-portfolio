@@ -3,172 +3,161 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Finance systems and AI · Stephen Mitchell</title>
+    <title>Stephen Mitchell · Finance Director and software developer</title>
+    <link rel="icon" href="assets/mark.svg" />
     <link rel="stylesheet" href="assets/portfolio.css" />
-    <style>
-      main {
-        max-width: 1100px;
-      }
-      h1 {
-        font-size: clamp(36px, 4.8vw, 60px);
-        max-width: 21ch;
-        line-height: 1.03;
-        margin-bottom: 18px;
-      }
-      .lead {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 5%;
-        align-items: center;
-        border-bottom: 1px solid #abb9cd;
-        padding: 25px 0 40px;
-      }
-      .lead p {
-        color: #415574;
-        font-size: 17px;
-        margin-bottom: 24px;
-      }
-      .lead img {
-        width: 100%;
-        display: block;
-      }
-      .lead small,
-      .sub {
-        color: #174cc2;
-        text-transform: uppercase;
-        letter-spacing: 1.3px;
-        font-weight: 710;
-        font-size: 11px;
-      }
-      .start {
-        display: inline-block;
-        background: #174cc2;
-        color: white;
-        border-radius: 3px;
-        padding: 11px 18px;
-        font-size: 15px;
-      }
-      h2 {
-        margin: 28px 0 17px;
-      }
-      .list {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1px;
-        background: #d4dce7;
-        border: 1px solid #d4dce7;
-      }
-      .list a {
-        padding: 20px 24px;
-        background: white;
-        color: #10223d;
-        display: grid;
-        grid-template-columns: 1fr auto;
-        align-items: center;
-        gap: 5px;
-        text-decoration: none;
-      }
-      .list b {
-        font-size: 20px;
-        letter-spacing: -0.6px;
-        line-height: 1.2;
-      }
-      .list a:hover {
-        background: #eaf0ff;
-      }
-      .list span {
-        grid-column: 1;
-      }
-      .list i {
-        grid-column: 2;
-        grid-row: 1/3;
-        color: #174cc2;
-        font-size: 24px;
-        font-style: normal;
-      }
-      .end {
-        display: flex;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 14px;
-        margin-top: 25px;
-      }
-      @media (max-width: 720px) {
-        .lead,
-        .list {
-          grid-template-columns: 1fr;
-          gap: 1px;
-        }
-        .lead {
-          padding: 0 0 18px;
-        }
-        .lead img {
-          margin-top: 24px;
-        }
-        .list a {
-          padding: 14px;
-        }
-        .list b {
-          font-size: 18px;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="assets/home.css" />
+    <script type="module" src="assets/home.mjs"></script>
   </head>
   <body>
     <header>
-      <a class="identity" href="./">Mitchell Finance</a><span>Stephen Mitchell</span
-      ><a class="home" href="https://github.com/mitchell-finance">GitHub profile ↗</a>
+      <a class="identity" href="./">Mitchell Finance</a
+      ><a class="home" href="#work">Client work</a
+      ><a href="#find-a-worked-example">Examples</a
+      ><a href="https://github.com/mitchell-finance">GitHub ↗</a>
     </header>
     <main>
-      <section class="lead">
+      <section class="bio">
         <div>
-          <small>Financial controller · November review</small>
-          <h1>Sales rose. Why did margin fall?</h1>
+          <small>Stephen Mitchell &nbsp; / &nbsp; Liverpool · UK-wide</small>
+          <h1>Finance Director and<br />software developer</h1>
           <p>
-            Trace a £40,000 fall in gross profit, check whether a supplier cost appears twice and
-            prepare a board paper with the figures behind it.
+            I work with business owners and finance teams on financial planning,
+            systems migrations and automation. I build the software and
+            integrations myself, including AI tools that help staff review the
+            exceptions.
           </p>
-          <a class="start" href="demos/margin-review/">Investigate the margin →</a>
+          <nav>
+            <a class="button" href="#find-a-worked-example">Explore my work ↓</a
+            ><a
+              href="mailto:stephen@mitchellfinance.co.uk?subject=Discuss%20a%20project"
+              >Discuss a project</a
+            >
+          </nav>
         </div>
-        <a href="demos/margin-review/"
-          ><img src="assets/bridge.png" alt="Gross profit bridge from £150,000 to £110,000"
-        /></a>
+        <aside>
+          <small>How I work</small>
+          <p>
+            Available for fractional FD work, contract roles and finance systems
+            projects.
+          </p>
+          <hr />
+          <p>
+            I’m also developing a finance platform. Bring a report your team
+            rebuilds each month and I’ll show you where it could help.
+          </p>
+          <a
+            id="private"
+            href="mailto:stephen@mitchellfinance.co.uk?subject=Finance%20platform%20demo&amp;body=Hi%20Stephen%2C%0D%0A%0D%0AI%E2%80%99d%20like%20a%20private%20walkthrough%20of%20your%20finance%20platform.%20Could%20you%20suggest%20a%20couple%20of%20times%20that%20would%20work%3F%0D%0A%0D%0AMany%20thanks."
+            >Request a private demo ↗</a
+          >
+        </aside>
       </section>
-      <h2 id="find-a-worked-example">Try another decision</h2>
-      <p>
-        I built these exercises with fictional records. Each includes two prompts you can use with
-        your own AI assistant.
-      </p>
-      <div class="list">
-        <a href="demos/receipt-review/"
-          ><span class="sub">Cash allocation</span><b>Which invoices did the customer pay?</b
-          ><i>→</i></a
-        >
-        <a href="demos/finance-control/"
-          ><span class="sub">Cash planning</span><b>Can we spend £18,000 before payroll?</b
-          ><i>→</i></a
-        >
-        <a href="demos/migration/"
-          ><span class="sub">Systems migration</span><b>Is it safe to switch systems?</b><i>→</i></a
-        >
-        <a href="demos/variation-review/"
-          ><span class="sub">Construction billing</span><b>What can we invoice this month?</b
-          ><i>→</i></a
-        >
-        <a href="https://mitchell-finance.github.io/school-finance-lab/"
-          ><span class="sub">School finance</span><b>What happens when two kits fail inspection?</b
-          ><i>→</i></a
-        >
+      <section class="feature">
+        <div>
+          <small
+            >Featured exercise &nbsp; / &nbsp; Fictional accounts · 3 min</small
+          >
+          <h2>Sales rose. Why did margin fall?</h2>
+          <p>
+            Trace a £40,000 fall in gross profit, investigate a possible
+            duplicate cost and produce a board paper.
+          </p>
+          <a href="demos/margin-review/">Investigate the margin →</a>
+        </div>
         <a
-          href="https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/first-bill/README.md"
-          ><span class="sub">Billing migration</span><b>Why hold a correct £450 bill?</b><i>→</i></a
+          href="demos/margin-review/"
+          aria-label="Open the interactive gross profit analysis"
         >
-      </div>
-      <div class="end">
-        <a href="https://github.com/mitchell-finance/finance-ai-portfolio#find-a-worked-example"
-          >All examples, evidence and tests ↗</a
-        ><a href="https://mitchellfinance.co.uk/">Work with me ↗</a>
-      </div>
+          <svg
+            viewBox="0 0 510 204"
+            role="img"
+            aria-label="Gross profit falls from £150,000 to £110,000. Higher unit costs and overtime account for £38,000 of the decrease."
+          >
+            <text x="8" y="18" font-weight="700">
+              Gross profit movement · £000
+            </text>
+            <path
+              stroke="#a8b5c9"
+              stroke-dasharray="3 3"
+              fill="none"
+              d="M46 64H84 M122 44H157 M195 51H230 M268 77H303 M341 102H376 M414 118H449"
+            />
+            <path fill="#10223d" d="M8 64h38v94H8z M449 118h38v40h-38z" />
+            <path fill="#174cc2" d="M84 44h38v20H84z" />
+            <path
+              fill="#b84425"
+              d="M157 44h38v7h-38z M230 51h38v26h-38z M303 77h38v25h-38z M376 102h38v16h-38z"
+            />
+            <g text-anchor="middle" font-weight="650">
+              <text x="27" y="57">150</text>
+              <text x="103" y="37">+15</text>
+              <text x="176" y="37">−5</text>
+              <text x="249" y="44">−19.5</text>
+              <text x="322" y="70">−18.5</text>
+              <text x="395" y="95">−12</text>
+              <text x="468" y="111">110</text>
+            </g>
+            <g text-anchor="middle" transform="translate(0 176)">
+              <text x="27">Oct</text>
+              <text x="103">Volume</text>
+              <text x="176">Mix</text>
+              <text x="249">Unit cost</text>
+              <text x="322">Overtime</text>
+              <text x="395">Accrual</text>
+              <text x="468">Nov</text>
+            </g>
+            <text x="8" y="200" fill="#53647b">Scale starts at £80k</text>
+          </svg></a
+        >
+      </section>
+      <section id="work">
+        <small>Selected client delivery</small>
+        <div class="columns">
+          <div>
+            <h3>Xero to Business Central</h3>
+            I led the client-side migration, reconciled project costs, tested
+            the payment export and authorised finance cutover. We went live in
+            the planned quarter with around 50 system users.
+          </div>
+          <div>
+            <h3>Credit control with AI</h3>
+            I built a workflow using Xero data and Claude to prepare call lists
+            and draft Outlook reminders. Finance reviewed what to send.
+          </div>
+          <div>
+            <h3>Finance operations and training</h3>
+            I ran a job-costing workshop for four staff and managers at a
+            utilities contractor. A colleague then costed jobs independently and
+            I checked their figures.
+          </div>
+        </div>
+      </section>
+      <section id="find-a-worked-example">
+        <small>Interactive portfolio</small>
+        <h2>Choose a business question</h2>
+        <p>
+          These exercises use fictional records. Try a decision, check the
+          evidence or copy a prompt into your own AI assistant. No login needed.
+        </p>
+        <div id="filters" role="group" aria-label="Filter by capability"></div>
+        <p id="count" role="status"></p>
+        <div id="catalogue"></div>
+        <details id="overview">
+          <summary>Review the portfolio with your own AI assistant</summary>
+        </details>
+      </section>
     </main>
+    <footer>
+      <a href="https://mitchellfinance.co.uk/">Work with me ↗</a> ·
+      <a
+        href="https://github.com/mitchell-finance/finance-ai-portfolio#find-a-worked-example"
+        >All examples, evidence and tests ↗</a
+      >
+      ·
+      <a href="https://mitchell-finance.github.io/school-finance-lab/"
+        >School Finance Lab ↗</a
+      >
+    </footer>
   </body>
 </html>

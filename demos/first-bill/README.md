@@ -2,9 +2,11 @@
 
 # Checking the first bill after a systems change
 
+[Try the interactive exercise](https://mitchell-finance.github.io/finance-ai-portfolio/demos/first-bill/)
+
 I built this example using a fictional customer, contract and billing records.
 
-[All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
+[All finance examples](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)
 
 Optional AI review · Expand a prompt and copy it with the sample records.
 

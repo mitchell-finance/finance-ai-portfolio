@@ -4,7 +4,9 @@
 
 I reconciled balances by account and project before go-live. Here I’ve used sample figures to show how a £300 posting can land on the wrong project even when the trial balance agrees.
 
-[Try a related case with split postings](https://mitchell-finance.github.io/finance-ai-portfolio/demos/migration/) · [All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
+[Try a related case with split postings](https://mitchell-finance.github.io/finance-ai-portfolio/demos/migration/) · [All finance examples](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)
+
+In the browser rehearsal, correct B02 to North and B06 to South. Replay and sign off, rebuild the duplicated bank instruction, then record user acceptance and recovery evidence. After switching, try rolling back a missing posting or confirming a complete batch. These additional controls are simulated. The prompts below cover the separate £300 mapping exercise.
 
 Optional AI review · Expand a prompt and copy it with the sample records.
 

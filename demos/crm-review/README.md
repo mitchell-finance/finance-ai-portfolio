@@ -2,9 +2,11 @@
 
 # Did the buyer place the order?
 
+[Try the interactive exercise](https://mitchell-finance.github.io/finance-ai-portfolio/demos/crm-review/)
+
 I built this example with sample meeting notes to show how I’d review a proposed CRM update before it changes the sales forecast.
 
-[All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
+[All finance examples](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)
 
 Optional AI review · Expand a prompt and copy it with the sample records.
 

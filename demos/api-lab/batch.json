@@ -1,0 +1,20 @@
+[
+  {
+    "id": "S101",
+    "customer": "North",
+    "version": 1,
+    "pence": 120000
+  },
+  {
+    "id": "S102",
+    "customer": "South",
+    "version": 2,
+    "pence": 82500
+  },
+  {
+    "id": "S103",
+    "customer": "West",
+    "version": 1,
+    "pence": 160000
+  }
+]

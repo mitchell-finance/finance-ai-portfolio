@@ -2,9 +2,11 @@
 
 # Which completed jobs are still waiting to be billed?
 
+[Try the interactive exercise](https://mitchell-finance.github.io/finance-ai-portfolio/demos/billing/)
+
 I’ve used sample job records to show how I trace completed work from the signed shift report to the invoice draft.
 
-[All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
+[All finance examples](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)
 
 Optional AI review · Expand a prompt and copy it with the sample records.
 

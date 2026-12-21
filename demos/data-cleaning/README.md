@@ -2,9 +2,11 @@
 
 # These supplier names look alike. Which records can I carry into the new system?
 
+[Try the interactive exercise](https://mitchell-finance.github.io/finance-ai-portfolio/demos/data-cleaning/)
+
 I built this example with sample supplier records and invented bank-account labels. My starting point is an awkward migration decision: a spelling difference can hide a duplicate, but a shared name can also hide two different businesses.
 
-[All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
+[All finance examples](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)
 
 Optional AI review · Expand a prompt and copy it with the sample records.
 

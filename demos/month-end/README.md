@@ -2,9 +2,11 @@
 
 # Why did October profit change after I issued the board pack?
 
+[Try the interactive exercise](https://mitchell-finance.github.io/finance-ai-portfolio/demos/month-end/)
+
 I use sample figures to show how I’d explain a late supplier invoice. The board saw October profit of **£42,000**. On 5 November, finance receives an **£8,400** invoice for work completed on 29 October. Before proposing a change I check the job *and the work reference*: £6,000 for that work was already accrued.
 
-[All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
+[All finance examples](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)
 
 Optional AI review · Expand a prompt and copy it with the sample records.
 
