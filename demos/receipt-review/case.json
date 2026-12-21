@@ -1,0 +1,148 @@
+{
+  "receipt": {
+    "id": "BR-8041",
+    "account": "C-204",
+    "customer": "Alder & Row Ltd",
+    "date": "2026-11-27",
+    "currency": "GBP",
+    "pence": 1845000
+  },
+  "items": [
+    {
+      "id": "INV-1042",
+      "pence": 1200000,
+      "account": "C-204",
+      "currency": "GBP"
+    },
+    {
+      "id": "INV-1051",
+      "pence": 645000,
+      "account": "C-204",
+      "currency": "GBP"
+    },
+    {
+      "id": "INV-1057",
+      "pence": 680000,
+      "account": "C-204",
+      "currency": "GBP"
+    },
+    {
+      "id": "CN-218",
+      "pence": -35000,
+      "account": "C-204",
+      "currency": "GBP"
+    },
+    {
+      "id": "INV-1080",
+      "pence": 235000,
+      "account": "C-204",
+      "currency": "GBP"
+    }
+  ],
+  "advice": {
+    "id": "RA-64",
+    "receipt": "BR-8041",
+    "account": "C-204",
+    "currency": "GBP",
+    "pence": 1845000,
+    "apply": [
+      "INV-1042",
+      "INV-1057",
+      "CN-218"
+    ],
+    "hold": [
+      "INV-1051"
+    ]
+  },
+  "notes": [
+    "We have settled INV-1042 and INV-1057.",
+    "Please deduct CN-218 from our payment.",
+    "Keep INV-1051 on hold until we confirm delivery."
+  ],
+  "training": {
+    "apply": [
+      "We have paid REF",
+      "We settled REF today",
+      "Payment covers REF and REF",
+      "We have settled both REF and REF",
+      "Please allocate against REF",
+      "Please deduct REF",
+      "Deduct the credit from our transfer",
+      "Take REF off the payment",
+      "The transfer includes REF",
+      "Apply REF to this payment",
+      "We paid REF in full",
+      "Use credit REF against this transfer"
+    ],
+    "hold": [
+      "Keep REF on hold",
+      "Please leave REF unpaid",
+      "Do not allocate REF",
+      "We have not paid REF",
+      "We dispute REF",
+      "Wait for confirmation of delivery for REF",
+      "Please exclude REF from payment",
+      "REF remains in dispute",
+      "Hold REF until we confirm",
+      "Do not chase REF",
+      "The goods for REF are disputed",
+      "Leave REF open until delivery"
+    ],
+    "query": [
+      "Can you send a copy of REF",
+      "Is REF correct",
+      "We need details of REF",
+      "Could you check the value of REF",
+      "Which account is REF for",
+      "Can you confirm REF",
+      "What is the balance of REF",
+      "Please resend REF",
+      "When is REF due",
+      "Please explain REF",
+      "Send the paperwork for REF",
+      "Is there a copy of REF"
+    ]
+  },
+  "validation": [
+    [
+      "Our payment covers INV-3030",
+      "apply"
+    ],
+    [
+      "We paid INV-2007 yesterday",
+      "apply"
+    ],
+    [
+      "Deduct CN-987 from the transfer",
+      "apply"
+    ],
+    [
+      "Leave INV-1030 open",
+      "hold"
+    ],
+    [
+      "Do not chase INV-2020 yet",
+      "hold"
+    ],
+    [
+      "We dispute INV-2040 today",
+      "hold"
+    ],
+    [
+      "Could you send INV-4050 again",
+      "query"
+    ],
+    [
+      "Please explain the value of INV-5060",
+      "query"
+    ],
+    [
+      "When is INV-7090 due please",
+      "query"
+    ],
+    [
+      "We never settled INV-9010",
+      "hold"
+    ]
+  ]
+}

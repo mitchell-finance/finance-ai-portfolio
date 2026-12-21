@@ -2,7 +2,7 @@
 
 **“I’m calling this customer in ten minutes. Which invoices should I raise?”**
 
-[All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
+[Try a separate £18,450 receipt example](https://mitchell-finance.github.io/finance-ai-portfolio/demos/receipt-review/) · [All finance examples](https://github.com/mitchell-finance/finance-ai-portfolio/#find-a-worked-example)
 
 Choose a prompt and copy it into your AI assistant. The sample records are included.
 

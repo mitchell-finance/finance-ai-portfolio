@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>One receipt, two matches · Mitchell Finance</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="https://github.com/mitchell-finance/finance-ai-portfolio#readme">
+          <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#123e38" />
+            <path fill="none" stroke="#bff3d7" stroke-width="3.5" d="M8 26V11l10 10 10-10v15" />
+          </svg>
+          Mitchell Finance</a
+        >
+        <div class="tools">
+          <a href="https://github.com/mitchell-finance/finance-ai-portfolio#find-a-worked-example"
+            >All examples ↗</a
+          >
+          <button id="reset" class="outline">↺ &nbsp;Restart</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <div class="kicker"><i></i> Cash allocation &nbsp; / &nbsp; Fictional records</div>
+          <h1>One receipt. <em>Two matches.</em></h1>
+          <p>Both add up to £18,450. Which invoices did the customer actually pay?</p>
+        </div>
+        <details id="prompts">
+          <summary>Review with AI</summary>
+          <div class="popover">
+            <strong>Use your own AI assistant</strong>
+            <p>Copy a prompt with the fictional records included. Nothing is sent automatically.</p>
+            <button id="explain" class="outline">Copy explanation prompt</button
+            ><button id="verify" class="outline">Copy independent check</button>
+            <span id="notice" aria-live="polite"></span
+            ><textarea aria-label="Prompt to copy" readonly hidden></textarea>
+          </div>
+        </details>
+      </div>
+      <ol id="steps" aria-label="Review progress"></ol>
+      <div class="workspace">
+        <section id="map" aria-label="Receipt and possible allocations"></section>
+        <section id="decision" aria-label="Finance decision"></section>
+      </div>
+      <div id="status" role="status"></div>
+      <section class="evidence">
+        <details id="records">
+          <summary>Account ledger <small>Open items and balances</small></summary>
+          <div id="ledger"></div>
+        </details>
+        <details id="lab">
+          <summary>Test the AI <small>Try a sentence it gets wrong</small></summary>
+          <div class="pad">
+            <h2>Does “never settled” mean paid?</h2>
+            <p>
+              I trained a small text classifier on 36 fictional sentences. It learns which words
+              tend to mean apply, hold or query. A separate rule extracts document references.
+            </p>
+            <label for="phrase">Try a fictional sentence. Keep real customer details out.</label>
+            <div class="field">
+              <input id="phrase" maxlength="200" value="We never settled INV-9010" /><button
+                class="primary"
+                id="predict"
+              >
+                Classify
+              </button>
+            </div>
+            <p id="prediction" aria-live="polite"></p>
+            <div id="validation"></div>
+            <p>
+              This sandbox cannot change the ledger. The score describes these ten examples only.
+            </p>
+          </div>
+        </details>
+        <details id="log">
+          <summary>Decision history <small>Download your review</small></summary>
+          <div class="pad">
+            <ol id="events"></ol>
+            <button class="outline" id="export">Download evidence (.json)</button>
+          </div>
+        </details>
+      </section>
+      <footer>
+        <span
+          >Independent simulation · No live bank or accounting connection · Refresh to reset</span
+        >
+        <a
+          href="https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/receipt-review/README.md"
+          >Read the workings ↗</a
+        >
+      </footer>
+      <noscript>Enable JavaScript to work through the receipt.</noscript>
+    </main>
+  </body>
+</html>

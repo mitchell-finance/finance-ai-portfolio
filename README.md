@@ -14,7 +14,8 @@ My work spans finance leadership, systems migration and software development. I 
 
 These exercises use fictional records. No sign-in or installation is needed.
 
-- [Can we spend £18,000 before payroll?](https://mitchell-finance.github.io/finance-ai-portfolio/demos/finance-control/) Start here. Change the collection date from week nine to week two and see whether cash stays above £30,000.
+- [Which invoices did the customer pay?](https://mitchell-finance.github.io/finance-ai-portfolio/demos/receipt-review/) Follow £18,450 through two exact matches, challenge the AI and try posting the receipt twice.
+- [Can we spend £18,000 before payroll?](https://mitchell-finance.github.io/finance-ai-portfolio/demos/finance-control/) Change the collection date from week nine to week two and see whether cash stays above £30,000.
 - [Can we switch systems?](https://mitchell-finance.github.io/finance-ai-portfolio/demos/migration/) Try signing off before correcting two postings that cancel out in the totals.
 - [What can we bill?](https://mitchell-finance.github.io/finance-ai-portfolio/demos/variation-review/) Compare posting the October invoice with leaving it in draft. Follow the money through to the bank.
 
@@ -26,6 +27,7 @@ These exercises use fictional records. No sign-in or installation is needed.
 | Can I trust the records I’m importing? | [Clean the supplier master](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/data-cleaning/README.md) · [Recover a missed invoice import](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/import-recovery/README.md) |
 | Which qualified leads need follow-up? | [Reconcile 12 handoffs and review the two draft tasks](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/lead-handoff/README.md) |
 | What did the customer agree to buy? | [Proposal amendments](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/proposal-review/README.md) · [CRM order evidence](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/crm-review/README.md) · [Contract rate review](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/contract-review/README.md) |
+| How do I allocate a customer receipt? | [One receipt, two matches](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/receipt-review/README.md) · [Try the AI and approval controls](https://mitchell-finance.github.io/finance-ai-portfolio/demos/receipt-review/) |
 | What can I bill and collect? | [Unbilled jobs](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/billing/README.md) · [Construction valuations](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/variation-review/README.md) · [Credit-control call list](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/credit-control/README.md) |
 | Can I approve this purchase or payment? | [Aperture receiving and invoice matching](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/aperture/README.md) · [Payment-run reconciliation](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/payment-run/README.md) |
 | What should I report or forecast? | [Cash available for Friday’s supplier run](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/cash-reporting/README.md) · [Project cost to complete](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/cost-to-complete/README.md) · [Month-end profit movement](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/month-end/README.md) |
@@ -93,7 +95,7 @@ For a credit-control pilot, I’d agree with finance which invoices can be chase
 
 Local test results on Windows:
 
-- **Python:** On 21 December 2026, 136 tests passed across 17 demos using Python 3.13.14. [Portfolio test runner](run_tests.py).
+- **Python:** On 21 December 2026, 145 tests passed across 18 demos using Python 3.13.14. [Portfolio test runner](run_tests.py).
 
 From the repository folder, use Python 3.10 or later. The checks run offline with the standard library.
 
