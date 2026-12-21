@@ -6,38 +6,36 @@ Stephen Mitchell · Finance Director and software developer
 
 My work spans finance leadership, systems migration and software development. I work with management teams on financial planning and control, build integrations and use AI to automate processes. That work is shaping the finance platform I’m developing. [Request a private demo](mailto:stephen@mitchellfinance.co.uk?subject=Finance%20platform%20demo&body=Hi%20Stephen%2C%0D%0A%0D%0AI%E2%80%99d%20like%20a%20private%20walkthrough%20of%20your%20finance%20platform.%20Could%20you%20suggest%20a%20couple%20of%20times%20that%20would%20work%3F%0D%0A%0D%0AMany%20thanks.).
 
-**Client delivery.** My work includes a utilities billing changeover and finance systems migration. [Read the migration case](demos/migration/README.md).
+**Client delivery.** My work includes a utilities billing changeover and finance systems migration. [Read the migration case](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/migration/README.md).
 
 [Browse all examples](#find-a-worked-example) · [Review with AI](#review-it-yourself) · [School Finance Lab](https://mitchell-finance.github.io/school-finance-lab/)
 
 ## Try a decision in your browser
 
-I use fictional records for these exercises. Choose a question to try it without signing in.
+These exercises use fictional records. No sign-in or installation is needed.
 
-- [Can we spend £18,000 before payroll?](https://mitchell-finance.github.io/finance-ai-portfolio/demos/finance-control/) Move a receipt and see when cash runs short.
-- [Can we switch systems?](https://mitchell-finance.github.io/finance-ai-portfolio/demos/migration/) Find two errors that cancel out in the totals.
-- [What can we bill?](https://mitchell-finance.github.io/finance-ai-portfolio/demos/variation-review/) Follow site evidence through to payment.
+- [Can we spend £18,000 before payroll?](https://mitchell-finance.github.io/finance-ai-portfolio/demos/finance-control/) Start here. Change the collection date from week nine to week two and see whether cash stays above £30,000.
+- [Can we switch systems?](https://mitchell-finance.github.io/finance-ai-portfolio/demos/migration/) Try signing off before correcting two postings that cancel out in the totals.
+- [What can we bill?](https://mitchell-finance.github.io/finance-ai-portfolio/demos/variation-review/) Compare posting the October invoice with leaving it in draft. Follow the money through to the bank.
 
 ## Find a worked example
 
 | Finance question | Worked examples |
 | --- | --- |
-| Can I sign off a systems change? | [Project-cost migration](demos/migration/README.md) · [First bill after migration](demos/first-bill/README.md) |
-| Can I trust the records I’m importing? | [Clean the supplier master](demos/data-cleaning/README.md) · [Recover a missed invoice import](demos/import-recovery/README.md) |
-| Which qualified leads need follow-up? | [Reconcile 12 handoffs and review the two draft tasks](demos/lead-handoff/README.md) |
-| What did the customer agree to buy? | [Proposal amendments](demos/proposal-review/README.md) · [CRM order evidence](demos/crm-review/README.md) · [Contract rate review](demos/contract-review/README.md) |
-| What can I bill and collect? | [Unbilled jobs](demos/billing/README.md) · [Construction valuations](demos/variation-review/README.md) · [Credit-control call list](demos/credit-control/README.md) |
-| Can I approve this purchase or payment? | [Aperture receiving and invoice matching](demos/aperture/README.md) · [Payment-run reconciliation](demos/payment-run/README.md) |
-| What should I report or forecast? | [Cash available for Friday’s supplier run](demos/cash-reporting/README.md) · [Project cost to complete](demos/cost-to-complete/README.md) · [Month-end profit movement](demos/month-end/README.md) |
-| How do I take control of a growing finance function? | [Founder’s decision, management figures and 13-week forecast](demos/finance-control/README.md) · [Operating handover](demos/finance-control/handover.md) |
+| Can I sign off a systems change? | [Project-cost migration](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/migration/README.md) · [First bill after migration](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/first-bill/README.md) |
+| Can I trust the records I’m importing? | [Clean the supplier master](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/data-cleaning/README.md) · [Recover a missed invoice import](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/import-recovery/README.md) |
+| Which qualified leads need follow-up? | [Reconcile 12 handoffs and review the two draft tasks](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/lead-handoff/README.md) |
+| What did the customer agree to buy? | [Proposal amendments](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/proposal-review/README.md) · [CRM order evidence](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/crm-review/README.md) · [Contract rate review](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/contract-review/README.md) |
+| What can I bill and collect? | [Unbilled jobs](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/billing/README.md) · [Construction valuations](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/variation-review/README.md) · [Credit-control call list](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/credit-control/README.md) |
+| Can I approve this purchase or payment? | [Aperture receiving and invoice matching](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/aperture/README.md) · [Payment-run reconciliation](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/payment-run/README.md) |
+| What should I report or forecast? | [Cash available for Friday’s supplier run](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/cash-reporting/README.md) · [Project cost to complete](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/cost-to-complete/README.md) · [Month-end profit movement](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/month-end/README.md) |
+| How do I take control of a growing finance function? | [Founder’s decision, management figures and 13-week forecast](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/finance-control/README.md) · [Operating handover](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/finance-control/handover.md) |
 
 For school trusts, I keep the interactive trip settlement and science purchase workflows together in the [School Finance Lab](https://mitchell-finance.github.io/school-finance-lab/).
 
 ## Review it yourself
 
-Choose **Explain this in plain English** or **Check the evidence independently** at the top of an example. Copy the text into your own AI assistant. The sample evidence is included. Compare the response with my workings below the prompts.
-
-Choose a prompt and copy it into your AI assistant. The sample records are included.
+Expand either prompt below and copy the text into your own AI assistant. These two cover the portfolio. For a specific decision, use the prompts at the top of that example. Each includes the records you need.
 
 <details>
 <summary>Explain this in plain English</summary>
@@ -81,13 +79,13 @@ Contract £60,000. Previous forecast £50,000 includes four weeks of plant at £
 
 ## Where I use AI
 
-I built a Claude workflow to prepare credit-control call lists from Xero and draft Outlook chasers for finance to review. In the public [contract review pilot](demos/contract-review/README.md), you can inspect the actual model response: it selected five supported rates and referred three unresolved files in one eight-case exercise. For commercial teams, the [proposal](demos/proposal-review/README.md) and [CRM](demos/crm-review/README.md) examples show the checks I would apply before a suggested change reaches a customer or a sales forecast.
+I built a Claude workflow to prepare credit-control call lists from Xero and draft Outlook chasers for finance to review. In the public [contract review pilot](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/contract-review/README.md), you can inspect the actual model response: it selected five supported rates and referred three unresolved files in one eight-case exercise. For commercial teams, the [proposal](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/proposal-review/README.md) and [CRM](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/crm-review/README.md) examples show the checks I would apply before a suggested change reaches a customer or a sales forecast.
 
 ## Working with a team
 
 For a utilities contractor, I ran an in-person workshop with four office staff and managers using a completed job. A colleague went on to cost jobs independently and I checked their figures.
 
-For a billing changeover, I’d use the same handover test: give a colleague the contract, the activation record, the trial invoice and the old system’s queue. Ask them to explain the customer’s first bill and decide whether to release it. I’d review their reasoning against the evidence. [Try that decision with fictional records](demos/first-bill/README.md).
+For a billing changeover, I’d use the same handover test: give a colleague the contract, the activation record, the trial invoice and the old system’s queue. Ask them to explain the customer’s first bill and decide whether to release it. I’d review their reasoning against the evidence. [Try that decision with fictional records](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/first-bill/README.md).
 
 For a credit-control pilot, I’d agree with finance which invoices can be chased, then test a call list against a recent ledger extract. I’d hand over the call list, draft reminders and a guide to the exceptions. To check the handover, a colleague would run a fresh extract and explain which invoices they’d hold and why. [Discuss a project with me](https://mitchellfinance.co.uk/).
 

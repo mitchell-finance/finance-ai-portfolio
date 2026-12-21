@@ -24,6 +24,22 @@ def click(page, label):
     page.get_by_role("button", name=label, exact=True).click()
 
 
+def check_cash_prompts(page, timing, buy):
+    # Exercise manual copying without touching the user's clipboard.
+    field = page.get_by_label("Prompt to copy")
+    expect(field).to_be_hidden()
+    for label, instruction in [("Copy explanation prompt", "under 120 words"),
+                               ("Copy independent check", "Assess this independently")]:
+        click(page, label)
+        expect(field).to_be_visible()
+        text = field.input_value()
+        assert instruction in text
+        assert "late_week" not in text and "collection_week" not in text
+        when = f"collected once in week {timing}." if timing else "remain unpaid throughout the forecast."
+        assert "Opening debtors £18,000 " + when in text
+        assert ("Selected option is buy now." if buy else "Selected option is defer.") in text
+
+
 def finance_cases(page):
     open_case(page, FINANCE + "/demos/migration/")
     click(page, "Sign off project costs")
@@ -39,6 +55,7 @@ def finance_cases(page):
     expect(page.locator("#sources")).to_be_visible()
 
     open_case(page, FINANCE + "/demos/finance-control/")
+    page.evaluate("Object.defineProperty(navigator, 'clipboard', {value: null, configurable: true})")
     case = load_case()
     ledger, _ = close_month(case)
     page.get_by_text("Inspect all 13 weekly balances").click()
@@ -46,6 +63,7 @@ def finance_cases(page):
         for buy in [False, True]:
             page.locator("#collection").select_option(str(timing))
             page.locator("#buy").set_checked(buy)
+            check_cash_prompts(page, timing, buy)
             rows = forecast(case, ledger, timing or None, buy)
             balances = [("-" if cash < 0 else "") + f"£{abs(cash):,.0f}" for _, _, _, cash in rows]
             expect(page.locator("#rows tr td:last-child")).to_have_text(balances)
