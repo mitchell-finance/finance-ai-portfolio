@@ -36,12 +36,19 @@ def check(p,width):
             p.wait_for_function("async()=> (await navigator.clipboard.readText()).length>100")
         if p.locator("#ai summary,#prompts summary").count():
             p.locator("#ai summary,#prompts summary").click()
-        if p.locator("#hold").count() and p.locator("#field0").count():
-            p.locator("#hold").click()
+        panel=p.locator(".evidence-panel").filter(has_text="Copy technical assessment")
+        panel.locator('summary').click()
+        expect(panel.locator('a[download]')).to_have_count(1)
+        panel.get_by_text("Copy technical assessment",exact=True).click()
+        p.wait_for_function("async()=> (await navigator.clipboard.readText()).includes('Review the attached evidence pack')")
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),url
+        panel.locator('summary').click()
+        if p.locator('script[src$="/exercise.mjs"]').count():
+            p.locator("#run").click()
             expect(p.locator("#answer strong")).to_be_visible()
-            p.locator("#field0").select_option(index=1)
+            p.locator('[data-field="0"][data-index="1"]').click()
             expect(p.locator("#answer")).to_be_empty()
-            p.locator("#pass").click()
+            p.locator("#run").click()
             expect(p.locator("#answer strong")).to_be_visible()
             expect(p.locator("#log li")).to_have_count(2)
             p.locator("#reset").click()

@@ -2,12 +2,26 @@ import { cases, groups, brief } from "./catalogue.mjs";
 import { prompts } from "./tools.mjs";
 const filters = document.querySelector("#filters"),
   grid = document.querySelector("#catalogue");
+const search = document.querySelector("#search");
+let current = -1;
+search.oninput = () => show(current);
 function show(i) {
-  const visible = cases.filter((c) => i < 0 || c.group === i);
+  current = i;
+  const term = search.value.toLowerCase().trim();
+  const visible = cases.filter(
+    (c) =>
+      (i < 0 || c.group === i) &&
+      [c.title, c.topic, c.description, groups[c.group]]
+        .join(" ")
+        .toLowerCase()
+        .includes(term),
+  );
   for (const b of filters.children)
     b.setAttribute("aria-pressed", Number(b.value) === i);
   document.querySelector("#count").textContent =
-    visible.length + " of " + cases.length + " examples · Estimated times";
+    visible.length === 0
+      ? "No matches. Try another term or choose All."
+      : visible.length + " of " + cases.length + " examples · Estimated times";
   grid.replaceChildren(
     ...visible.map((c) => {
       const link = document.createElement("a");
@@ -45,3 +59,16 @@ function restore() {
 window.addEventListener("hashchange", restore);
 restore();
 prompts(document.querySelector("#overview"), brief);
+
+import { assessment } from "./evidence.mjs";
+assessment(
+  document.querySelector("#assess"),
+  "portfolio",
+  "the finance portfolio",
+  "https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/",
+  "packs/finance.zip",
+  "Sample at least one example from each capability in the attached pack. State which files you could not inspect.",
+);
+
+import { calculator } from "./benefit.mjs";
+calculator(document.querySelector("#business"));

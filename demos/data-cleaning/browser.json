@@ -1,0 +1,42 @@
+[
+  [
+    {
+      "id": "M1",
+      "name": "Fen Works",
+      "entity": "E1",
+      "account": "BANK-A"
+    },
+    {
+      "id": "M2",
+      "name": "Fen Hire",
+      "entity": "E2",
+      "account": "BANK-B"
+    }
+  ],
+  [
+    {
+      "id": "L1",
+      "name": " FEN  Works ",
+      "entity": "E1",
+      "account": "BANK-A"
+    },
+    {
+      "id": "L2",
+      "name": "Fen Works",
+      "entity": "E2",
+      "account": "BANK-B"
+    },
+    {
+      "id": "L3",
+      "name": "Fen Hire",
+      "entity": "E2",
+      "account": "BANK-C"
+    },
+    {
+      "id": "L4",
+      "name": "New Supply",
+      "entity": "",
+      "account": ""
+    }
+  ]
+]

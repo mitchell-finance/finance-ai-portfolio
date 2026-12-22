@@ -1,3 +1,6 @@
+import { attach } from "./scan.mjs";
+attach();
+import { read, save } from "../../assets/company.mjs";
 import { mail, order, classify, extract, checks, post } from "./model.mjs";
 import { el, draw, init, gbp, rows, trail } from "../../assets/desk.mjs";
 let selected = 0,
@@ -102,6 +105,23 @@ function render() {
       trail(log) +
       '<button class="secondary" id="reset">Restart case</button><details><summary>How I built this</summary><p>A small Naive Bayes classifier trained on six fictional messages suggests a category. The PDF reader handles only the supplied text layout. Rules check the figures, a person approves and an in-memory ledger simulates losing the first reply. Changing case clears the ledger. No real email, posting or bank transfer takes place.</p></details>',
   );
+  if (
+    stage === 4 &&
+    doc.ref === "INV-71" &&
+    doc.total === 45000 &&
+    ledger.size === 1
+  ) {
+    const transfer = document.createElement("button");
+    transfer.id = "transfer";
+    transfer.textContent = read().length
+      ? "View existing company posting"
+      : "Transfer INV-71 to the company ledger";
+    transfer.onclick = () => {
+      if (!read().length) save(["import"]);
+      location.href = "../../company/";
+    };
+    el("next").after(transfer);
+  }
   function reset(i) {
     selected = i;
     stage = 0;

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-GB">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Commercial and finance · Local integration</title>
+  <style>
+    body {
+      margin: 4% auto;
+      max-width: 940px;
+      width: 92%;
+      font: 16px/1.6 system-ui;
+      color: #10223d;
+      background: #f3f5f8;
+    }
+    nav {
+      border-bottom: 3px solid #164db8;
+      padding: 15px 0;
+    }
+    a {
+      color: #174cc2;
+    }
+    article {
+      background: white;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
+    button,
+    select {
+      padding: 10px;
+      margin: 4px 0;
+      font: inherit;
+    }
+    button {
+      background: #174cc2;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    table {
+      width: 100%;
+      text-align: left;
+    }
+    td {
+      padding: 8px 0;
+      border-top: 1px solid #ccd6e4;
+    }
+    button:disabled {
+      opacity: 0.6;
+    }
+  </style>
+  <nav>
+    Mitchell Finance · Fictional company &nbsp; <a href="/">Commercial</a> /
+    <a href="/accounts">Accounts</a>
+  </nav>
+  <h1></h1>
+  <p id="hint"></p>
+  <div id="send">
+    <select aria-label="Delivery scenario">
+      <option value="mapping">Wrong customer</option>
+      <option value="missing">Missing invoice</option>
+      <option value="lost">Lost reply</option>
+      <option value="duplicate">Duplicate</option>
+      <option value="old">Late version</option>
+      <option value="unavailable">Unavailable</option>
+      <option value="normal">Normal batch</option>
+    </select>
+    <button id="go">Send batch</button>
+  </div>
+  <article>
+    <div id="records"></div>
+    <h2 id="result" role="status"></h2>
+    <button id="retry">Approve source and reconcile</button>
+    <button id="refresh">Refresh</button>
+  </article>
+  <h2>Request history</h2>
+  <pre id="history"></pre>
+  <script>
+    const accounts = location.pathname === "/accounts",
+      q = (s) => document.querySelector(s),
+      money = (p) =>
+        new Intl.NumberFormat("en-GB", {
+          style: "currency",
+          currency: "GBP",
+        }).format(p / 100);
+    q("h1").textContent = accounts ? "Finance ledger" : "Commercial invoices";
+    q("#hint").textContent = accounts
+      ? "Compare the invoices received with Commercial. A repair uses the authoritative source and advances a conflicting version."
+      : "Try a fault on a fresh batch and inspect Accounts. Reusing the same folder preserves earlier postings, even if a later delivery fails.";
+    q("#send").hidden = accounts;
+    q("#retry").hidden = !accounts;
+    async function run(mode) {
+      document.querySelectorAll("button").forEach((b) => (b.disabled = true));
+      try {
+        const r = await fetch(
+          mode ? "/send/" + mode : "/state",
+          mode ? { method: "POST", headers: { "X-Sample": "1" } } : {},
+        );
+        if (!r.ok) throw Error();
+        const data = await r.json(),
+          list = accounts ? data.accounts : data.sales;
+        q("#records").innerHTML =
+          "<table><tr><th>ID</th><th>Customer</th><th>Version</th><th>Value</th></tr>" +
+          list
+            .map(
+              (x) =>
+                "<tr><td>" +
+                x.id +
+                "</td><td>" +
+                x.customer +
+                "</td><td>" +
+                x.version +
+                "</td><td>" +
+                money(x.pence) +
+                "</td></tr>",
+            )
+            .join("") +
+          "</table><b>Total " +
+          money(list.reduce((n, x) => n + x.pence, 0)) +
+          "</b>";
+        q("#result").textContent = data.unmatched.length
+          ? "Hold · check " + data.unmatched.join(", ")
+          : "Reconciled · three matching invoices";
+        q("#history").textContent = data.events.join("\n");
+      } catch {
+        q("#result").textContent =
+          "Unable to confirm. Check the local server and refresh before retrying.";
+      } finally {
+        document
+          .querySelectorAll("button")
+          .forEach((b) => (b.disabled = false));
+      }
+    }
+    q("#go").onclick = () => run(q("select").value);
+    q("#retry").onclick = () => run("repair");
+    q("#refresh").onclick = () => run();
+    run();
+  </script>
+</html>

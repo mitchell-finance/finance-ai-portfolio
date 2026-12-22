@@ -106,3 +106,7 @@ function reset() {
   render();
 }
 render();
+const local = document.createElement("p");
+local.innerHTML =
+  '<a href="../../packs/api-lab.zip" download>Download the two-system API lab</a> · Extract it and run <code>python demos/api-lab/local.py</code> with Python 3.11+. Open the printed address to try the persistent Commercial and Accounts views.';
+document.querySelector("#workspace").after(local);

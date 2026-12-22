@@ -28,7 +28,7 @@
             exceptions.
           </p>
           <nav>
-            <a class="button" href="#find-a-worked-example">Explore my work ↓</a
+            <a class="button" href="#featured">Explore my work ↓</a
             ><a
               href="mailto:stephen@mitchellfinance.co.uk?subject=Discuss%20a%20project"
               >Discuss a project</a
@@ -53,64 +53,6 @@
           >
         </aside>
       </section>
-      <section class="feature">
-        <div>
-          <small
-            >Featured exercise &nbsp; / &nbsp; Fictional accounts · 3 min</small
-          >
-          <h2>Sales rose. Why did margin fall?</h2>
-          <p>
-            Trace a £40,000 fall in gross profit, investigate a possible
-            duplicate cost and produce a board paper.
-          </p>
-          <a href="demos/margin-review/">Investigate the margin →</a>
-        </div>
-        <a
-          href="demos/margin-review/"
-          aria-label="Open the interactive gross profit analysis"
-        >
-          <svg
-            viewBox="0 0 510 204"
-            role="img"
-            aria-label="Gross profit falls from £150,000 to £110,000. Higher unit costs and overtime account for £38,000 of the decrease."
-          >
-            <text x="8" y="18" font-weight="700">
-              Gross profit movement · £000
-            </text>
-            <path
-              stroke="#a8b5c9"
-              stroke-dasharray="3 3"
-              fill="none"
-              d="M46 64H84 M122 44H157 M195 51H230 M268 77H303 M341 102H376 M414 118H449"
-            />
-            <path fill="#10223d" d="M8 64h38v94H8z M449 118h38v40h-38z" />
-            <path fill="#174cc2" d="M84 44h38v20H84z" />
-            <path
-              fill="#b84425"
-              d="M157 44h38v7h-38z M230 51h38v26h-38z M303 77h38v25h-38z M376 102h38v16h-38z"
-            />
-            <g text-anchor="middle" font-weight="650">
-              <text x="27" y="57">150</text>
-              <text x="103" y="37">+15</text>
-              <text x="176" y="37">−5</text>
-              <text x="249" y="44">−19.5</text>
-              <text x="322" y="70">−18.5</text>
-              <text x="395" y="95">−12</text>
-              <text x="468" y="111">110</text>
-            </g>
-            <g text-anchor="middle" transform="translate(0 176)">
-              <text x="27">Oct</text>
-              <text x="103">Volume</text>
-              <text x="176">Mix</text>
-              <text x="249">Unit cost</text>
-              <text x="322">Overtime</text>
-              <text x="395">Accrual</text>
-              <text x="468">Nov</text>
-            </g>
-            <text x="8" y="200" fill="#53647b">Scale starts at £80k</text>
-          </svg></a
-        >
-      </section>
       <section id="work">
         <small>Selected client delivery</small>
         <div class="columns">
@@ -133,6 +75,81 @@
           </div>
         </div>
       </section>
+      <section
+        id="company"
+        style="background: #10223d; color: white; padding: 28px 5%"
+      >
+        <small style="color: #afc9ff"
+          >Connected exercise · Fictional company</small
+        >
+        <h2 style="color: white">
+          What happens if we post the same invoice twice?
+        </h2>
+        <p>
+          Follow £450 from the supplier’s email to the board report. Catch a
+          duplicate, reverse the cost and see what changes in profit and cash.
+        </p>
+        <a href="company/" style="color: white">Open the company ledger →</a>
+      </section>
+      <section id="featured">
+        <small>Inside the software · fictional records</small>
+        <h2>Four places to start</h2>
+        <div class="showcase">
+          <a href="demos/margin-review/"
+            ><img
+              src="assets/previews/margin-review.jpg"
+              alt="Preview of explain a £40,000 fall in profit"
+              width="1220"
+              height="780"
+              loading="lazy"
+            />
+            <div>
+              <small>01 / Open exercise →</small>
+              <h3>Explain a £40,000 fall in profit</h3>
+              <span>Investigate the ledger and draft a board paper.</span>
+            </div></a
+          ><a href="demos/invoice-desk/"
+            ><img
+              src="assets/previews/invoice-desk.jpg"
+              alt="Preview of check a supplier invoice"
+              width="1220"
+              height="780"
+              loading="lazy"
+            />
+            <div>
+              <small>02 / Open exercise →</small>
+              <h3>Check a supplier invoice</h3>
+              <span>Read the PDF and catch a change of bank details.</span>
+            </div></a
+          ><a href="demos/migration/"
+            ><img
+              src="assets/previews/migration.jpg"
+              alt="Preview of rehearse a systems change"
+              width="1220"
+              height="780"
+              loading="lazy"
+            />
+            <div>
+              <small>03 / Open exercise →</small>
+              <h3>Rehearse a systems change</h3>
+              <span>Reconcile project costs and test a rollback.</span>
+            </div></a
+          ><a href="demos/api-lab/"
+            ><img
+              src="assets/previews/api-lab.jpg"
+              alt="Preview of recover a failed integration"
+              width="1220"
+              height="780"
+              loading="lazy"
+            />
+            <div>
+              <small>04 / Open exercise →</small>
+              <h3>Recover a failed integration</h3>
+              <span>Follow an invoice through six different faults.</span>
+            </div></a
+          >
+        </div>
+      </section>
       <section id="find-a-worked-example">
         <small>Interactive portfolio</small>
         <h2>Choose a business question</h2>
@@ -140,12 +157,43 @@
           These exercises use fictional records. Try a decision, check the
           evidence or copy a prompt into your own AI assistant. No login needed.
         </p>
+        <label class="search"
+          >Search by business problem
+          <input
+            id="search"
+            type="search"
+            placeholder="Try payroll, invoice or migration"
+        /></label>
         <div id="filters" role="group" aria-label="Filter by capability"></div>
         <p id="count" role="status"></p>
         <div id="catalogue"></div>
         <details id="overview">
           <summary>Review the portfolio with your own AI assistant</summary>
         </details>
+      </section>
+      <section id="business">
+        <small>Build a business case</small>
+        <h2>What would the time saved be worth?</h2>
+        <p>
+          Compare the time your team could release with the cash you could
+          actually save.
+        </p>
+      </section>
+      <section id="assess">
+        <small>Independent review</small>
+        <h2>Assess my work against your brief</h2>
+        <p>
+          Download the finance evidence pack and attach it to your own AI
+          assistant. Each example also has its own smaller pack.
+        </p>
+        <a download href="packs/finance.zip"
+          >Download the finance portfolio ZIP</a
+        >
+        ·
+        <a
+          href="https://mitchell-finance.github.io/school-finance-lab/school-evidence.zip"
+          >School evidence ZIP</a
+        >
       </section>
     </main>
     <footer>

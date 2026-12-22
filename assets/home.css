@@ -199,3 +199,57 @@ footer {
     font-size: 14px;
   }
 }
+
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 22px;
+}
+.showcase a {
+  background: white;
+  border: 1px solid var(--rule);
+  display: block;
+  text-decoration: none;
+  color: var(--navy);
+}
+.showcase img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-bottom: 1px solid var(--rule);
+}
+.showcase a:hover {
+  outline: 2px solid var(--action);
+}
+.showcase a div {
+  padding: 18px 22px;
+}
+.showcase h3 {
+  font-size: 24px;
+  margin-top: 6px;
+}
+.showcase span {
+  font-size: 15px;
+  font-weight: 400;
+}
+.search {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  margin: 18px 0;
+}
+.search input {
+  display: block;
+  margin-top: 6px;
+  width: min(100%, 500px);
+  padding: 11px 14px;
+  font: inherit;
+  background: white;
+  border: 1px solid #8797ae;
+}
+@media (max-width: 670px) {
+  .showcase {
+    grid-template-columns: 1fr;
+  }
+}

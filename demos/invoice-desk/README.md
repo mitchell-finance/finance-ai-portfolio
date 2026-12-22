@@ -7,3 +7,11 @@ Read the attachment and check it against PO-804. A changed bank label needs inde
 I use a six-message Naive Bayes training set for routing, a reader limited to the four supplied PDF layouts and separate matching rules. Each case starts afresh. The inbox and ledger run locally in memory. A live system would need authenticated approvals, persistent uniqueness, cumulative receipt checks, secure document processing and a verified supplier register. No VAT, live email or payments are involved.
 
 From the repository root run `node --test demos/invoice-desk/model.test.mjs` and `python run_tests.py`. [Inspect the checks](model.mjs) · [See the fictional PDF generator](create_pdf.py).
+
+## Scanned totals
+
+Open **Try reading a scanned total**. I generate four fictional raster documents in two layouts. The reader sees only three digit boxes, compares each against templates and abstains when similarity or separation is low. The screen shows a one-font baseline, a two-font result and the raw overlap scores. The known print and order values are used to check the human response. They are excluded from recognition. This small fixed-layout experiment cannot handle arbitrary scanned bills or general handwriting.
+
+## Optional language model design
+
+For a separate sandbox, I would pass only fictional extracted text and record references through a server-side adapter. Request a proposed supplier, invoice ID, amount in pence, currency, evidence spans and missing fields in a strict JSON schema. Keep credentials on the server. Treat supplier text as data and give the model no tools or posting permissions. Reject unsupported values and route conflicts, missing fields and timeouts to Finance. Compare against a held-out labelled set by supplier before any use. The public demo makes no model service calls.

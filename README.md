@@ -14,6 +14,14 @@ My work spans finance leadership, systems migration and software development. I 
 
 **[Explore all 25 interactive examples by capability](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)** · No installation or sign-in required.
 
+## Follow one invoice through the business
+
+[Open the connected company](https://mitchell-finance.github.io/finance-ai-portfolio/company/) or [start in the invoice desk](https://mitchell-finance.github.io/finance-ai-portfolio/demos/invoice-desk/). Choose INV-71, check the PDF and recover the lost response. Transfer the matched invoice once. Simulate a duplicate, inspect the payment block and reverse the excess cost before paying. The board report includes the journal. Mill Lane Engineering is fictional. Its entries stay in this tab and the original exercises remain independent.
+
+[Download the finance evidence pack](https://mitchell-finance.github.io/finance-ai-portfolio/packs/finance.zip) · [Try the persistent local API](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/api-lab/README.md#persistent-local-demonstration)
+
+Each exercise includes **How I built this** with a smaller ZIP, source, tests and two assessment prompts. Attach the ZIP to your AI assistant for a technical review or compare the work with a public project brief. The invoice, collections and cash allocation examples include editable estimates that separate capacity from cash savings.
+
 ## Try a decision in your browser
 
 **[Sales rose. Why did margin fall?](https://mitchell-finance.github.io/finance-ai-portfolio/demos/margin-review/)** Investigate the £40,000 fall in gross profit and generate a board paper. [Read the workings](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/margin-review/README.md).
@@ -139,8 +147,8 @@ For a credit-control pilot, I’d agree with finance which invoices can be chase
 
 Run the finance checks locally with Python 3.10+ and Node.js 20+.
 
-- **Python:** 153 tests passed across 21 demos using Python 3.13.14. [Portfolio test runner](run_tests.py).
-- **Node.js:** 56 tests passed for the browser logic, invoice controls, migration checks, catalogue and API. [Catalogue checks](checks/exercises.test.mjs).
+- **Python:** 155 tests passed across 21 demos using Python 3.13.14. [Portfolio test runner](run_tests.py).
+- **Node.js:** 59 tests passed for the browser logic, invoice controls, migration checks, catalogue and API. [Catalogue checks](checks/exercises.test.mjs).
 
 From the repository folder, the checks use the standard libraries. The API test starts a temporary local server.
 
@@ -158,4 +166,6 @@ python -m pip install playwright
 python -m playwright install chromium
 python checks/browser_workflows.py
 python checks/catalogue.py
+python checks/journey.py
+python checks/local_http.py
 ```

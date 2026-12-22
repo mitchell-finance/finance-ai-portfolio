@@ -1,0 +1,346 @@
+{
+  "00": [
+    {
+      "lead_id": "L01",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L02",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L03",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L04",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L05",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L06",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L07",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L08",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L09",
+      "expected_owner": "SDR-East",
+      "assigned_at": null,
+      "contacted_at": null,
+      "outcome": "Duplicate qualification"
+    },
+    {
+      "lead_id": "L10",
+      "expected_owner": "Account-Jo",
+      "assigned_at": "2026-11-18 09:15:00",
+      "contacted_at": null,
+      "outcome": "With account owner"
+    },
+    {
+      "lead_id": "L11",
+      "expected_owner": "SDR-East",
+      "assigned_at": null,
+      "contacted_at": null,
+      "outcome": "Routing overdue"
+    },
+    {
+      "lead_id": "L12",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:10:00",
+      "contacted_at": null,
+      "outcome": "Follow-up overdue"
+    }
+  ],
+  "01": [
+    {
+      "lead_id": "L01",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L02",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L03",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L04",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L05",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L06",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L07",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L08",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L09",
+      "expected_owner": "SDR-East",
+      "assigned_at": null,
+      "contacted_at": null,
+      "outcome": "Duplicate qualification"
+    },
+    {
+      "lead_id": "L10",
+      "expected_owner": "Account-Jo",
+      "assigned_at": "2026-11-18 09:15:00",
+      "contacted_at": null,
+      "outcome": "With account owner"
+    },
+    {
+      "lead_id": "L11",
+      "expected_owner": "SDR-East",
+      "assigned_at": null,
+      "contacted_at": null,
+      "outcome": "Routing overdue"
+    },
+    {
+      "lead_id": "L12",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:10:00",
+      "contacted_at": "2026-11-18 14:30:00",
+      "outcome": "Completed late"
+    }
+  ],
+  "10": [
+    {
+      "lead_id": "L01",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L02",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L03",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L04",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L05",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L06",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L07",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L08",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L09",
+      "expected_owner": "SDR-East",
+      "assigned_at": null,
+      "contacted_at": null,
+      "outcome": "Duplicate qualification"
+    },
+    {
+      "lead_id": "L10",
+      "expected_owner": "Account-Jo",
+      "assigned_at": "2026-11-18 09:15:00",
+      "contacted_at": null,
+      "outcome": "With account owner"
+    },
+    {
+      "lead_id": "L11",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 14:00:00",
+      "contacted_at": "2026-11-18 14:00:00",
+      "outcome": "Completed late"
+    },
+    {
+      "lead_id": "L12",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:10:00",
+      "contacted_at": null,
+      "outcome": "Follow-up overdue"
+    }
+  ],
+  "11": [
+    {
+      "lead_id": "L01",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L02",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L03",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L04",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L05",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L06",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L07",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L08",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:20:00",
+      "contacted_at": "2026-11-18 10:10:00",
+      "outcome": "On time"
+    },
+    {
+      "lead_id": "L09",
+      "expected_owner": "SDR-East",
+      "assigned_at": null,
+      "contacted_at": null,
+      "outcome": "Duplicate qualification"
+    },
+    {
+      "lead_id": "L10",
+      "expected_owner": "Account-Jo",
+      "assigned_at": "2026-11-18 09:15:00",
+      "contacted_at": null,
+      "outcome": "With account owner"
+    },
+    {
+      "lead_id": "L11",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 14:00:00",
+      "contacted_at": "2026-11-18 14:00:00",
+      "outcome": "Completed late"
+    },
+    {
+      "lead_id": "L12",
+      "expected_owner": "SDR-East",
+      "assigned_at": "2026-11-18 09:10:00",
+      "contacted_at": "2026-11-18 14:30:00",
+      "outcome": "Completed late"
+    }
+  ]
+}
