@@ -12,6 +12,7 @@ def run(page, url):
     if url.startswith("http"):
         # Reproduce opening the model panel before the case data arrives.
         page.route("**/case.json", lambda route: (
+            expect(page.locator("#score")).to_be_disabled(),
             page.locator("#lab summary").click(), route.continue_()
         ))
         page.goto(url, wait_until="domcontentloaded")

@@ -6,6 +6,7 @@ const data = await fetch("case.json")
     return r.json();
   })
   .catch((error) => {
+    $("score").textContent = "Reload to retry";
     $("decision").textContent = "The sample records could not load. Refresh to try again.";
     throw error;
   });
@@ -559,3 +560,6 @@ $("score").onclick=()=>{
    return item;
  }));
 };
+
+$("score").textContent="Run 16 checks";
+$("score").disabled=false;
