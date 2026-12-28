@@ -6,7 +6,7 @@ export const gbp = (p) =>
     style: "currency",
     currency: "GBP",
     minimumFractionDigits: p % 100 ? 2 : 0,
-  }).format(p / 100);
+  }).format(p === 0 ? 0 : p / 100);
 export const rows = (items) =>
   "<dl>" +
   items
@@ -23,6 +23,7 @@ export function draw(html) {
   el("workspace").innerHTML = html;
   const ai = el("ai");
   ai.querySelector("textarea").hidden = true;
+  ai.querySelector("textarea").value = "";
   ai.querySelector("[role=status]").textContent = "";
 }
 export function trail(entries) {

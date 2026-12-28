@@ -53,19 +53,19 @@ export function train(examples) {
 }
 const equal = (a, b) =>
   a.length === b.length && a.every((x) => b.includes(x)) && new Set(a).size === a.length;
+// Only a short, explicit statement can reach the other checks. Unrecognised
+// qualifications and contradictory clauses require a person to investigate.
+export function clearInstruction(text) {
+  const row = text.trim().replace(/\s+/g, " ");
+  return /^(?:we (?:have )?(?:paid|settled) INV-\d+(?: and INV-\d+)*|payment for INV-\d+(?: and INV-\d+)* was made|please deduct CN-\d+ from our payment)(?: today| yesterday)?[.!]?$/i.test(row);
+}
 export function review(data, predictions, choice, closed = []) {
   const { receipt: r, advice: a, items } = data;
   const problems = [];
-  // Conservative veto on a payment recommendation. Never use a keyword to approve.
-  if (
-    data.notes.some(
-      (text, i) =>
-        predictions[i]?.label === "apply" &&
-        /\b(never|not|no|unpaid|dispute[ds]?|cancelled|hold|exclude[ds]?)\b|n['’]t\b/i.test(text),
-    )
-  )
+  if (data.notes.length !== predictions.length || data.notes.some((text, i) =>
+      predictions[i]?.label === "apply" && !clearInstruction(text)))
     problems.push(
-      "The customer denies or questions payment. Check the original words with the payer.",
+      "The message may contain a denial or a qualification. Check whether the payer confirms or denies settlement, and verify the bank reference.",
     );
   const list = (label) => predictions.filter((p) => p.label === label).flatMap((p) => p.ids);
   if (

@@ -53,6 +53,14 @@
           <summary>Account ledger <small>Open items and balances</small></summary>
           <div id="ledger"></div>
         </details>
+        <details id="challenge-list">
+          <summary>Can the AI mistake a failed payment for a settled one?</summary>
+          <p>The same two invoice numbers appear in 16 messages. Change the wording and compare the local classifier with the independent checks. No message can authorise a posting.</p>
+          <button id="score" type="button">Run 16 checks</button>
+          <p id="scorecard" role="status"></p><div id="examples"></div>
+          <p>These examples helped develop the rules. They test known problems and cannot predict performance on new customers. Unfamiliar wording needs a person to check it.</p>
+          <a href="https://mitchellfinance.co.uk/business-review">Try the separate live AI business review ↗</a>
+        </details>
         <details id="lab">
           <summary>Test the AI <small>Try a sentence it gets wrong</small></summary>
           <div class="pad">
@@ -71,6 +79,17 @@
               </button>
             </div>
             <p id="prediction" aria-live="polite"></p>
+            <h3>Same £18,450, different message</h3>
+            <label for="challenge">Change only the first sentence on the worked account</label>
+            <select id="challenge">
+              <option value="confirmed">Payment confirmed</option>
+              <option value="future">Promise to pay</option>
+              <option value="reversed">Bank reversed the transfer</option>
+              <option value="other">Wrong recipient</option>
+              <option value="mixed">Conflicting dates</option>
+            </select>
+            <p id="challenge-message"></p>
+            <p id="challenge-result" aria-live="polite"></p>
             <div id="validation"></div>
             <p>
               This sandbox cannot change the ledger. The score describes these ten examples only.

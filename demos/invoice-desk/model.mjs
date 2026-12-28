@@ -84,7 +84,18 @@ export function extract(pdf) {
     bank: fields.Bank,
   };
 }
-export function checks(doc) {
+// This fixture has a single receipt for PO-804. Changing the invoice number
+// does not create new goods. Read committed quantities on each approval.
+export function remaining(ledger, receipt = order) {
+  if (!Number.isSafeInteger(receipt.accepted) || receipt.accepted < 0 ||
+      receipt.accepted > order.ordered) throw Error("Invalid accepted quantity");
+  let units = receipt.accepted;
+  for (const line of ledger.values())
+    if (["supplier", "order", "item"].every(key => line[key] === order[key]))
+      units -= line.units;
+  return units;
+}
+export function checks(doc, ledger = new Map(), receipt = order) {
   const errors = [];
   if (["order", "item", "supplier"].some((k) => doc[k] !== order[k]))
     errors.push(
@@ -94,24 +105,31 @@ export function checks(doc) {
     errors.push(
       "Bank label differs. Verify independently using a trusted contact.",
     );
-  if (doc.units > Math.min(order.accepted, order.ordered))
-    errors.push(
-      "Only ten units accepted. Ask for the missing delivery or a credit.",
-    );
+  const available = remaining(ledger, receipt);
+  if (!Number.isSafeInteger(doc.units) || doc.units < 1)
+    errors.push("Check the number of units claimed.");
+  else if (doc.units > available)
+    errors.push(ledger.size
+      ? available + " units remaining on this order. Check earlier invoices and request evidence for any further delivery."
+      : "Only " + available + " units accepted. Ask for the missing delivery or a credit.");
+  if (doc.currency !== undefined && doc.currency !== "GBP")
+    errors.push("Verify the invoice currency against the GBP order.");
   if (doc.unit !== order.unit || doc.unit * doc.units !== doc.total)
     errors.push("Reconcile the price and line total.");
   if (doc.supplier === "MY7" && doc.ref === "INV-70")
     errors.push("Already recorded in the invoice register. Do not post again.");
   return errors;
 }
-export function post(ledger, doc, approved) {
-  if (!approved || checks(doc).length) throw Error("Approval blocked");
+export function post(ledger, doc, approved, receipt = order) {
+  if (approved !== true) throw Error("Approval blocked");
   const key = doc.supplier + "/" + doc.ref;
   if (ledger.has(key)) {
     if (JSON.stringify(ledger.get(key)) !== JSON.stringify(doc))
       throw Error("Conflicting retry");
     return "Existing entry confirmed";
   }
+  const errors = checks(doc, ledger, receipt);
+  if (errors.length) throw Error("Approval blocked. " + errors.join(" "));
   ledger.set(key, { ...doc });
   return "Posted";
 }

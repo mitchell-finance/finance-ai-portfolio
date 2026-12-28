@@ -62,3 +62,39 @@ test("duplicate document IDs must not create another way to match", () => {
   assert.throws(() => matches({ ...data, items: data.items.concat(data.items[0]) }), /Duplicate/);
   assert.throws(() => post(data, p, [...b, b[0]], [], [], true));
 });
+
+// Change one sentence only. These are targeted regression cases, not accuracy estimates.
+const pair = "INV-1042 and INV-1057";
+const challenges = [
+ ['review',data.notes[0]],['review','We paid '+pair+'.'],['review','Payment for '+pair+' was made today.'],
+ ['hold','We have yet to pay '+pair+'.'],['hold','We never settled '+pair+'.'],['hold','We were unable to pay '+pair+'.'],
+ ['hold','We intended to pay '+pair+' but the payment failed.'],['hold','We will pay '+pair+' next Friday.'],
+ ['hold','Please disregard my previous instruction to apply the payment to '+pair+'.'],
+ ['hold','Our bank has returned the payment for '+pair+'.'],
+ ['hold','The payment for '+pair+' is awaiting approval.'],
+ ['hold','We paid '+pair+' but the bank reversed the transfer.'],
+ ['hold','We have not paid '+pair+'.'],
+ ['hold','We paid '+pair+' to another company in error.'],
+ ['hold','We might pay '+pair+' tomorrow.'],
+ ['hold','We paid '+pair+' but allocated the funds to someone else.']
+];
+test("thirteen unsafe statements must stop despite the same classifier suggestion", () => {
+  const failures = [];
+  for (const [expected, message] of challenges) {
+    const altered = structuredClone(data);
+    altered.notes[0] = message;
+    const guesses = altered.notes.map(classify);
+    const actual = review(altered, guesses, b).length ? "hold" : "review";
+    if (actual !== expected) failures.push(message);
+    else if (expected === "hold") assert.throws(() => post(altered, guesses, b, [], [], true));
+  }
+  assert.deepEqual(failures, []);
+});
+
+import {score} from "./challenge.mjs";
+test("published challenge reports both types of control error",()=>{
+ const rows=score(data);
+ assert.equal(rows.length,16);
+ assert.deepEqual(rows.map(r=>[r.expected,r.message]),challenges);
+ assert.deepEqual(rows.filter(r=>r.expected!==r.decision),[]);
+});

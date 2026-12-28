@@ -213,9 +213,29 @@ button.pick[aria-pressed="true"] {
   align-items: center;
   margin: 16px 0;
 }
-.balance meter {
-  width: 100%;
-  height: 25px;
+.balance span {
+  position: relative;
+  height: 14px;
+  background: #eaf3fc;
+}
+.balance span::after {
+  content: "";
+  position: absolute;
+  left: var(--zero);
+  top: -5px;
+  height: 24px;
+  border-left: 2px solid #0e213b;
+}
+.balance i {
+  position: absolute;
+  height: 100%;
+  background: #1757c8;
+}
+.balance.shortfall i { background: #a13314; }
+.balance.shortfall b { color: #a13314; }
+@media (max-width: 500px) {
+  .balance { grid-template-columns: 1fr auto; gap: 6px; }
+  .balance span { grid-column: 1 / -1; grid-row: 2; }
 }
 .balance b {
   text-align: right;

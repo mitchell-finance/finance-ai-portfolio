@@ -40,3 +40,33 @@ test("a retry after a lost response cannot create a second payable", () => {
   assert.equal(l.get("MY7/INV-71").total, 45000);
   assert.throws(() => post(l, { ...d, units: 1, total: 4500 }, true));
 });
+
+test("a new reference competes for the same accepted units", () => {
+  const ledger = new Map(), doc = docs[3];
+  const second = { ...doc, ref: "INV-171" };
+  post(ledger, doc, true);
+  assert.throws(() => post(ledger, second, true), /remaining/);
+  assert.equal(ledger.size, 1);
+  const receipt = { accepted: 12 };
+  assert.throws(() => post(ledger, second, true, receipt), /remaining/);
+  const rest = { ...second, units: 2, total: 9000 };
+  assert.throws(() => post(ledger, { ...rest, bank: "B" }, true, receipt));
+  assert.equal(post(ledger, rest, true, receipt), "Posted");
+  assert.equal(post(ledger, rest, true, receipt), "Existing entry confirmed");
+  assert.throws(() => post(ledger, { ...rest, ref: "INV-172" }, true, receipt));
+  assert.equal([...ledger.values()].reduce((sum, row) => sum + row.total, 0), 54000);
+});
+
+test("two claims for the last units and invalid quantities fail safely", () => {
+  const ledger = new Map(), doc = docs[3];
+  for (const units of [-1, 0, 1.5])
+    assert.throws(() => post(ledger, { ...doc, units, total: units * doc.unit }, true));
+  assert.throws(() => post(ledger, doc, "yes"));
+  post(ledger, { ...doc, units: 8, total: 36000 }, true);
+  for (const ref of ["INV-171", "INV-172"]) {
+    const candidate = { ...doc, ref, units: 2, total: 9000 };
+    if (ref === "INV-171") post(ledger, candidate, true);
+    else assert.throws(() => post(ledger, candidate, true), /remaining/);
+  }
+  assert.equal(ledger.size, 2);
+});

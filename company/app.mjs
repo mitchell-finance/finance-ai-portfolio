@@ -1,7 +1,17 @@
 import { books, menus, read, save } from "../assets/company.mjs";
 import { gbp, rows, el, draw } from "../assets/desk.mjs";
 import { prompts, question } from "../assets/tools.mjs";
+import { sequence, investigate } from "./trace.mjs";
 let events = read();
+// Seed only new tabs. An explicit reset is a valid empty journal.
+const hold = ["import","duplicate"];
+try {
+  if(sessionStorage.getItem("mf.sample.company.v1")===null){
+    save(hold);
+    events=hold;
+  }
+} catch { /* The existing storage message appears if a visitor tries to post. */ }
+
 prompts(el("ai"), (audit) =>
   question(
     audit,
@@ -19,14 +29,17 @@ function display() {
     journal,
     margin,
   } = books(events);
+  const history=sequence(events);
+  const settled=stage==="paid" || stage==="closed";
+  const trace=history.map(row=>row.ref+" · "+row.label+" · payable "+gbp(row.payable)+" · margin "+row.margin+"% · bank "+gbp(row.bank));
   const notes = {
     open: "Start with a matched invoice for ten brackets at £45 each, used in goods sold. Use the pre-checked record or start in the invoice desk.",
     posted:
       "The payable reduces forecast cash. The bank has not moved. Try a duplicate that bypasses the normal control.",
     duplicate:
-      "Payment blocked. The supplier statement shows £450, but payables show £900. Follow the second entry and reverse it.",
+      "Payment blocked. Finance must reject this run. Trace the second charge before authorising a reversal.",
     corrected:
-      "The reversal keeps both entries visible. The supplier balance agrees to the statement again.",
+      "The controller reversed the duplicate. The statement now agrees. Treasury must approve the corrected £450 before payment.",
     paid: "The bank has fallen by £450. Paying a recorded liability leaves gross profit unchanged.",
     closed:
       "The month is ready for the board. Download the report with its journal references.",
@@ -47,6 +60,8 @@ function display() {
     ". Outstanding supplier balance " +
     gbp(-b.Payables) +
     ".\nAction for Finance: reconcile invoice references and supplier statements before the next run.\n\n" +
+    "PO-804 · MY7 · 12 ordered, 10 received at £45. Original statement £450. Now settled.\n" +
+    trace.join("\n")+"\n\nJournal entries\n"+
     journal
       .map(
         (r) =>
@@ -75,18 +90,27 @@ function display() {
         )
         .join("") +
       "</ol>" +
+      '<div class="snapshot"><div><small>'+(settled?'Statement · settled':stage==='open'?'Supplier invoice':'Supplier statement')+'</small><strong>'+gbp(settled?0:45000)+'</strong></div>'+
+      '<div><small>Ledger payable</small><strong>'+gbp(-b.Payables)+'</strong></div>'+
+      '<div><small>Duplicate exposure</small><strong>'+gbp(exposure)+'</strong></div></div>'+
       '<div class="outcome ' +
       (exposure ? "warn" : "") +
       '" role="status">' +
       notes[stage] +
       "</div>" +
+      '<details id="trace"'+(stage==="duplicate"?"":" open")+'><summary>'+(stage==="duplicate"?"Trace the second charge":"Follow the evidence")+'</summary>'+
+      '<p><a target="_blank" rel="noopener" href="../demos/invoice-desk/INV-71.pdf">MY7 · INV-71 ↗</a> · PO-804 covers 12 brackets. Ten received at £45 support £450. The other two have no receipt.</p>'+
+      '<ol>'+history.map(row=>'<li><b>'+row.ref+'</b> · '+row.label+'<br>Payable '+gbp(row.payable)+' · margin '+row.margin+'% · bank '+gbp(row.bank)+'</li>').join("")+'</ol>'+
+      (events.includes("duplicate")?'<p>The same receipt was counted twice. On £5,000 of sales the extra £450 cost took nine percentage points off gross margin. No extra money left the bank.</p>':'')+'</details>'+
       menus[stage]
         .map(
           ([key, label]) =>
             '<button data-event="' + key + '">' + label + "</button>",
         )
         .join("") +
+      (stage==='open'?'<button id="held" class="secondary">Open the £900 hold</button>':'')+
       '<button class="secondary" id="clear">Reset company</button>' +
+      (stage==='open'?'<p><a href="../demos/invoice-desk/?company=1">Start from the PDF in the invoice desk</a> and transfer the approved invoice back here.</p>':'')+
       '<div class="split"><article><small>Management accounts</small><strong class="metric">' +
       margin.toFixed(1) +
       "% gross margin</strong>" +
@@ -132,6 +156,8 @@ function display() {
       save(next);
       events = next;
       display();
+      el("workspace").querySelector(".outcome").tabIndex=-1;
+      el("workspace").querySelector(".outcome").focus();
     } catch {
       alert("Enable session storage for this exercise.");
     }
@@ -141,6 +167,7 @@ function display() {
     .forEach(
       (btn) => (btn.onclick = () => update([...events, btn.dataset.event])),
     );
+  if(el("held"))el("held").onclick=()=>update(hold);
   el("clear").onclick = () => update([]);
   if (el("download"))
     el("download").onclick = () => {
@@ -156,3 +183,25 @@ window.addEventListener("pageshow", () => {
   events = read();
   display();
 });
+async function compare(alternative){
+  const buttons=[el("retry"),el("alias")];
+  buttons.forEach(button=>button.disabled=true);
+  el("payload").textContent="";
+  el("finding").textContent="Reading INV-71…";
+  try {
+    const source=await fetch("../demos/invoice-desk/INV-71.pdf");
+    if(!source.ok)throw Error();
+    const result=investigate(await source.text(),alternative);
+    el("payload").textContent=JSON.stringify(result,null,2);
+    el("finding").textContent=result.response+" · "+(alternative?
+      "The request key changed, but INV-71 already used all ten accepted units. No quantity remains for INV-171.":
+      "The identical request returned the existing MY7/INV-71 posting.")+
+      " One entry for "+gbp(result.postedPence)+". No reversal needed.";
+  }catch{
+    el("finding").textContent="Unable to verify the supplier PDF. Hold the invoice and try again over HTTP.";
+  }finally{
+    buttons.forEach(button=>button.disabled=false);
+  }
+}
+el("retry").onclick=()=>compare(false);
+el("alias").onclick=()=>compare(true);

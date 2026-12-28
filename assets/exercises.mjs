@@ -51,23 +51,35 @@ export const exercises = {
       "Approved file and bank file each contain 18 payments worth £42,600. Sixteen agree. The other two approvals are SUP-01 / INV-101 and SUP-02 / INV-102 for £2,400 each.",
     controls: [
       [
-        "Last two bank instructions",
+        "Choose the bank export",
         "INV-101 twice",
         "INV-101 only",
         "INV-101 and INV-102",
+          "Corrected file plus £100",
       ],
     ],
-    review(i) {
-      const refs = [["101", "101"], ["101"], ["101", "102"]][i];
-      const missing = ["101", "102"].filter((x) => !refs.includes(x));
+    review(i, comparison) {
+      // The browser supplies the independently counted lines. The fixed
+      // snapshots also let a reader run each exercise without loading a file.
+      const { total, issues, lines, diff } = comparison ?? {
+        total: [4260000, 4020000, 4260000, 4270000][i],
+        issues: [2, 1, 0, 1][i],
+        lines: [18, 17, 18, 19][i],
+      };
+      const held = issues !== 0;
+      const details = diff
+        ? diff.filter(row => row[3] !== row[4]).map(row =>
+            row[1] + " has " + row[3] + " in the file and " + row[4] + " approved.",
+          ).join(" ")
+        : ["Duplicate INV-101 and missing INV-102.", "INV-102 is missing.", "", "INV-999 has no authority."][i];
       return result(
-        money(37800 + refs.length * 2400),
-        missing.length ? "Hold the file" : "Ready for authorisation",
-        missing.length
-          ? (i === 0 ? "Duplicate INV-101. " : "") +
-              "INV-102 is missing. Rebuild from approvals and compare every reference."
-          : "18 distinct instructions agree to the approved list.",
-        !!missing.length,
+        money(total / 100),
+        held ? "Hold the file" : "Ready for authorisation",
+        held
+          ? (details || "Check the authority file for duplicates.") +
+            " Rebuild from approvals and compare every reference."
+          : lines + " distinct instructions agree to the approved list.",
+        held,
       );
     },
   },

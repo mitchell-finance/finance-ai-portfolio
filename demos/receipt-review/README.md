@@ -48,19 +48,23 @@ The standard account starts with £27,250 of open documents less £18,450 of una
 
 I trained a small naïve Bayes classifier in the browser using 36 fictional sentences. It uses words and adjacent word pairs. A separate rule extracts document references. The classifier got **9 of 10** separate test sentences right. It treated “We never settled INV-9010” as confirmation. I kept that failure visible.
 
-I use the same wording in a second test against the worked account. A limited wording check blocks the proposed allocation even though the arithmetic and remittance agree. It can miss other wording. In a live process I’d also need authenticated advice, user permissions, a database transaction with a unique receipt key and a much larger independent evaluation.
+I use the same wording in a second test against the worked account. Under **Test the AI**, change only the first sentence. The model can suggest Apply even after a bank reversal. My control accepts only a narrow set of explicit settlement and credit instructions for further checks. Unfamiliar wording goes on hold, even when the customer may have paid. It cannot establish whether a statement is true.
+
+I challenged the same receipt with 13 unsafe messages and three clear confirmations. Before the change, 11 unsafe messages reached the approval step. The revised check held all 13 and let all three confirmations reach Finance. These are targeted regression cases, separate from the ten classifier tests. They do not estimate performance on real correspondence.
+
+In a live process I’d also need authenticated advice, user permissions, a database transaction with a unique receipt key and a much larger independent evaluation.
 
 ## Reproduce the checks
 
-From this folder, run the following with Python 3.10+ and Node.js 20+. The first two suites use only their standard libraries.
+From this folder, run the following with Python 3.11+ and Node.js 22+. The first two suites use only their standard libraries.
 
 ```sh
 python -m unittest -v
 node --test engine.test.mjs
-python -m http.server 8000 --bind 127.0.0.1
+python -m http.server 8000 --bind 127.0.0.1 --directory ../..
 ```
 
-Open [the local example](http://127.0.0.1:8000/). Complete a route and use **Decision history → Download evidence**. Save the file in this folder. In another terminal run the matching command.
+Open [the local example](http://127.0.0.1:8000/demos/receipt-review/). Complete a route and use **Decision history → Download evidence**. Save the file in this folder. In another terminal run the matching command.
 
 ```sh
 python verify.py standard BR-8041-standard.json

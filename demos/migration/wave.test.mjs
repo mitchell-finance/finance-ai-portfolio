@@ -1,0 +1,66 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {Wave, roles, batch, reconcile} from "./wave.mjs";
+function approve(w) {
+  roles.forEach(role => w.sign(role));
+  w.decide();
+}
+test("Matched totals do not preserve approval after an account remap",()=>{
+  const w = new Wave("Projects");
+  approve(w);
+  assert.equal(w.released,false);
+  w.setCutover("complete");
+  approve(w);
+  assert.ok(w.released);
+  const totals = w.inspect().evidence[0];
+  w.changeMapping();
+  assert.equal(w.inspect().evidence[0],totals);
+  assert.match(w.handover(),/Release withdrawn/);
+  assert.equal(w.released,false);
+  assert.equal(w.signatures.size,0);
+  w.changeMapping();
+  w.decide();
+  assert.equal(w.released,false);
+  approve(w);
+  assert.ok(w.released);
+});
+test("A billing hold remains in the handover while the independent entity proceeds",()=>{
+  const a = new Wave("Projects"), b = new Wave("Subscriptions");
+  a.setCutover("complete");
+  approve(a);
+  approve(b);
+  assert.ok(a.released && !b.released);
+  b.recoverImport();
+  b.decide();
+  assert.equal(b.released,false);
+  b.clearQueue();
+  b.sign("Group controller");
+  assert.equal(b.signatures.size,0);
+  approve(b);
+  assert.ok(b.released);
+  assert.match(b.handover(),/Hold · .*pending entries/);
+  b.outage();
+  assert.ok(a.released && !b.released);
+  b.replay();
+  const v=b.version;
+  b.replay();
+  b.recoverImport();
+  assert.equal(b.version,v);
+  assert.equal(b.target.size,1000);
+  assert.equal(b.released,false);
+  b.rollback();
+  assert.equal(b.target.size,0);
+  b.replay();
+  assert.deepEqual(b.inspect().issues,[]);
+  assert.equal(b.signatures.size,0);
+});
+test("Per-record checks catch substitution and cross-entity rows",()=>{
+  const rows = batch("Projects");
+  const copy = rows.map(row => ({...row}));
+  copy[0].entity = "Subscriptions";
+  copy[1].pence++;
+  copy[2].pence--;
+  copy[3] = copy[4];
+  copy.push({...copy[5],id:"OUTSIDE"});
+  assert.deepEqual(reconcile(rows,copy).errors,["Pro-1001","Pro-1002","Pro-1003","Pro-1005","OUTSIDE","Pro-1004"]);
+});

@@ -26,48 +26,62 @@ export async function source(id) {
   if (id === "contract-review")
     return [
       await json("observed.json"),
-      (await (await fetch("prompt.txt")).text()).trim().split(/\r?\n/).slice(2),
+      (await (await fetch("prompt.txt").then(r=>{if(!r.ok)throw Error("Missing contract");return r})).text()).trim().split(/\r?\n/).slice(2),
     ];
   if (id === "crm-review") return json("meeting.json");
   return null;
 }
 export function compareBank(data, i) {
   const [approved, raw] = data,
-    bank = [raw, raw.slice(1), approved][i];
-  const key = (r) => [r.supplier, r.invoice, r.pence].join("/");
-  const counts = new Map();
-  for (const r of bank) counts.set(key(r), (counts.get(key(r)) || 0) + 1);
-  const diff = approved.map((r) => [
-    r.supplier,
-    r.invoice,
-    gbp(+r.pence),
-    counts.get(key(r)) || 0,
-  ]);
-  return {
-    diff,
-    lines: bank.length,
-    total: bank.reduce((s, r) => s + Number(r.pence), 0),
-    issues: diff.filter((r) => r[3] !== 1).length,
-  };
+    extra = { supplier: "SUP-99", invoice: "INV-999", pence: "10000" },
+    bank = [raw, raw.slice(1), approved, [...approved, extra]][i];
+  // Compare multiplicities across the union. A bank-only key has zero authority.
+  const authority = new Set(), lines = new Map();
+  let issues = approved.length ? 0 : 1, total = 0;
+  function add({ supplier, invoice, pence }, side) {
+    const amount = Number(pence);
+    if (!supplier?.trim() || !invoice?.trim() || !/^[0-9]+$/.test(pence) ||
+        !Number.isSafeInteger(amount) || amount <= 0)
+      throw Error("Invalid payment instruction");
+    if (side === "approved") {
+      const ref = JSON.stringify([supplier, invoice]);
+      if (authority.has(ref)) issues++;
+      authority.add(ref);
+    } else total += amount;
+    const key = JSON.stringify([supplier, invoice, amount]);
+    if (!lines.has(key))
+      lines.set(key, { supplier, invoice, amount, approved: 0, exported: 0 });
+    lines.get(key)[side]++;
+  }
+  approved.forEach(row => add(row, "approved"));
+  bank.forEach(row => add(row, "exported"));
+  if (!Number.isSafeInteger(total)) throw Error("Check bank total");
+  const diff = [...lines.values()].map(row => {
+    issues += Math.abs(row.approved - row.exported);
+    return [row.supplier, row.invoice, gbp(row.amount), row.exported, row.approved];
+  });
+  return { diff, lines: bank.length, total, issues };
 }
 export function view(id, [i, j], data) {
   switch (id) {
     case "payment-run": {
       const { diff, lines, total, issues } = compareBank(data, i);
+      // Show discrepancies before clean lines, including new bank references.
+      diff.sort((a, b) => Number(a[3] === a[4]) - Number(b[3] === b[4]));
       return box(
         "Bank export · " + lines + " instructions",
         "<h2>" +
           gbp(total) +
           " · " +
           issues +
-          " exceptions</h2>" +
+          (issues === 1 ? " exception</h2>" : " exceptions</h2>") +
           table(
-            ["Supplier", "Reference", "Approved", "Bank lines"],
+            ["Supplier", "Reference", "Amount", "Bank lines", "Approved lines"],
             diff.slice(0, 2),
           ) +
-          "<details><summary>Inspect the remaining 16 instructions</summary>" +
+          "<details><summary>Inspect the remaining " + (diff.length - 2) + " instructions</summary>" +
           table(
-            ["Supplier", "Reference", "Approved", "Bank lines"],
+            ["Supplier", "Reference", "Amount", "Bank lines", "Approved lines"],
             diff.slice(2),
           ) +
           "</details>",
@@ -234,25 +248,27 @@ export function view(id, [i, j], data) {
       const fri = 12000 + (i ? 0 : 1500) - (j ? 12000 : 14000);
       return box(
         "Bank balance · no overdraft",
+        "<p>The line marks £0. A shortfall extends to the left.</p>" +
         [
           ["Thursday", 12000 + (i ? 0 : 1500)],
           ["Friday", fri],
           ["Monday", fri + 5000],
           ["Tuesday", 4500],
-        ]
-          .map(
-            ([label, v]) =>
-              '<div class="balance"><strong>' +
-              label +
-              '</strong><meter min="0" max="13500" value="' +
-              Math.abs(v) +
-              '"></meter><b style="color:' +
-              (v < 0 ? "#a13314" : "#123857") +
-              '">' +
-              money(v) +
-              "</b></div>",
-          )
-          .join(""),
+        ].map(([label, value]) => {
+          // Shared range −£2,500 to £13,500, including the zero baseline.
+          const zero = 2500 / 160;
+          const start = zero + Math.min(0, value) / 160;
+          return `<div class="balance${value < 0 ? " shortfall" : ""}">
+            <strong>${label}</strong>
+            <span aria-hidden="true" style="--zero:${zero}%">
+              <i style="left:${start}%;width:${Math.abs(value) / 160}%"></i>
+            </span>
+            <b>${money(value)}</b>
+          </div>`;
+        }).join("") +
+        `<p>Thursday includes £12,000 cleared. The remaining £1,500 clears ${i ? "on Tuesday" : "on Thursday"}.
+        Friday’s run pays ${j ? "£12,000, with £2,000 deferred to Tuesday" : "£14,000 in full"}.
+        Monday brings in £5,000.</p>`,
       );
     }
     case "cost-to-complete": {

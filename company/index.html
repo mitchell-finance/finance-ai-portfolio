@@ -3,9 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>From invoice to board report · Mitchell Finance</title>
+    <title>From invoice to board report Â· Mitchell Finance</title>
     <link rel="stylesheet" href="../assets/portfolio.css" />
     <link rel="stylesheet" href="../assets/desk.css" />
+    <link rel="stylesheet" href="trace.css" />
     <script type="module" src="app.mjs"></script>
   </head>
   <body>
@@ -15,22 +16,31 @@
       ><a class="home" href="../#find-a-worked-example">All examples</a>
     </header>
     <main>
-      <small>Mill Lane Engineering · Fictional company · 4 minutes</small>
-      <h1>One invoice, three financial decisions</h1>
-      <p>
-        See how a duplicate cost changes supplier debt, forecast cash and the
-        figures going to the board. The entries stay in this tab until you reset
-        or close it.
-      </p>
+      <small>Mill Lane Engineering Â· Fictional company Â· 4 minutes</small>
+      <h1>Why pay £900 for £450 of goods?</h1>
+      <p>Ten brackets arrived. The supplier billed once. Follow the extra cost from the purchase order to the board report. Your fictional journal stays in this tab.</p>
       <details id="ai"><summary>Review with AI</summary></details>
       <section id="workspace"></section>
+      <section id="engineer">
+        <h2>Would a second request get through today?</h2>
+        <p>Try either check in a separate register. Each starts with one posting from the <a href="../demos/invoice-desk/INV-71.pdf" target="_blank" rel="noopener">supplier PDF ↗</a>. Your company journal stays unchanged.</p>
+        <button id="retry">Retry after a lost reply</button>
+        <button class="secondary" id="alias">Try another reference · INV-171</button>
+        <p role="status" id="finding"></p>
+        <details id="technical"><summary>Inspect the request, response and controls</summary>
+          <p>This browser reads the known PDF layout, checks the order and runs the posting rules in memory. INV-171 is a hypothetical claim. Roles are simulated. No live accounting system, AI service or bank is connected.</p>
+          <pre id="payload">Choose either check to see the evidence in pence.</pre>
+          <p><a href="https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/invoice-desk/model.mjs">Matching rules</a> · <a href="https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/assets/company.mjs">Journal code</a> · <a href="https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/company/trace.test.mjs">Regression tests</a></p>
+          <code>node --test company/trace.test.mjs</code>
+        </details>
+      </section>
     </main>
     <footer>
       <a
         href="mailto:stephen@mitchellfinance.co.uk?subject=Connected%20finance%20workflow"
         >Discuss a finance workflow</a
       >
-      ·
+      Â·
       <a download href="../packs/finance.zip"
         >Download the full evidence pack</a
       >

@@ -166,6 +166,8 @@ I ran this case and got `HOLD | Duplicate supplier/invoice in approved run; revi
 
 **Try the more complex case.** Three transfers settle three invoices, but one invoice is split and another transfer combines invoices. Every invoice and bank transfer adds up, yet two remittance lines identify the wrong supplier. [Trace the £5,000 allocation schedule](allocations.md).
 
+**What if the bank file contains an unexpected payment?** Add SUP-99 / INV-999 for £100 to the corrected export. All 18 approved lines still match, but there are 19 instructions totalling £42,700. Hold the whole file. I count missing and excess occurrences in both directions, so even a new reference with no corresponding approval is visible. From this folder, run `python -m unittest test_payment` and `node --test bank.test.mjs` to check both implementations.
+
 **Possible extensions.** Compare beneficiary identifiers against a separately approved supplier master before release.
 
 [Back to the portfolio](../../README.md)

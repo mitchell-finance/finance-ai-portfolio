@@ -1,7 +1,7 @@
 import { attach } from "./scan.mjs";
 attach();
 import { read, save } from "../../assets/company.mjs";
-import { mail, order, classify, extract, checks, post } from "./model.mjs";
+import { mail, order, classify, extract, checks, post, remaining } from "./model.mjs";
 import { el, draw, init, gbp, rows, trail } from "../../assets/desk.mjs";
 let selected = 0,
   doc,
@@ -121,6 +121,33 @@ function render() {
       location.href = "../../company/";
     };
     el("next").after(transfer);
+    const challenge = document.createElement("section");
+    challenge.innerHTML =
+      '<h3>What if the supplier changes the reference?</h3>' +
+      '<p>INV-171 claims another ten brackets against PO-804. Try it against the same delivery, then test a further delivery of two units.</p>' +
+      '<button class="secondary" id="claim">Check INV-171</button>' +
+      '<p role="status" id="balance"></p>';
+    transfer.after(challenge);
+    el("claim").onclick = () => {
+      const second = { ...doc, ref: "INV-171" };
+      const failure = checks(second, ledger);
+      log.push("INV-171 · " + failure.join(" "));
+      el("balance").textContent = "Hold INV-171. " + failure.join(" ") +
+        " The ledger still shows " + gbp(ledger.get("MY7/INV-71").total) + " payable.";
+      el("claim").textContent = "Try two more accepted units";
+      el("claim").onclick = () => {
+        const receipt = { accepted: 12 };
+        const left = remaining(ledger, receipt);
+        const corrected = { ...second, units: left, total: left * order.unit };
+        if (checks(second, ledger, receipt).length && !checks(corrected, ledger, receipt).length) {
+          el("balance").textContent = "12 accepted less 10 invoiced leaves " + left +
+            " units. The £450 claim is still on hold. Request a corrected invoice for " +
+            gbp(corrected.total) + " and fresh approval. No extra posting made.";
+          log.push("Further delivery simulated · " + gbp(corrected.total) + " eligible for review.");
+          el("claim").disabled = true;
+        }
+      };
+    };
   }
   function reset(i) {
     selected = i;

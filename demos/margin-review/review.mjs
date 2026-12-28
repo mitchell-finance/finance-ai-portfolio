@@ -67,16 +67,8 @@ function waterfall() {
       height = y(lo) - top;
     const colour = total ? "#10223d" : amount > 0 ? "#174cc2" : i === 5 ? "#bd562e" : "#be442b";
     const value = (total ? "" : amount > 0 ? "+" : "−") + fmt(Math.abs(amount) / 100000);
-    const attr =
-      'data-doc="' +
-      links[i] +
-      '" aria-label="' +
-      labels[i] +
-      " " +
-      value +
-      " thousand pounds. View " +
-      links[i] +
-      '"';
+    // Use each control’s own text in reading order on desktop and mobile.
+    const attr = `data-doc="${links[i]}" aria-description="Thousands of pounds. View ${links[i]}."`;
     svg +=
       '<g role="button" tabindex="0" ' +
       attr +
@@ -123,7 +115,7 @@ function waterfall() {
       attr +
       ">" +
       labels[i] +
-      '<span><i style="background:' +
+      ' <span><i style="background:' +
       colour +
       ";left:" +
       (lo - floor) / 80000 +

@@ -2,25 +2,29 @@
 
 # Finance systems and AI portfolio
 
-Stephen Mitchell · Finance Director and software developer
+I’m Stephen Mitchell, a Finance Director and software developer. I lead finance teams, manage systems changes and build applications, APIs and AI tools.
 
-**Mitchell Finance & Technology Ltd · Liverpool · Available for fractional FD work, contract roles and finance systems projects across the UK**
-
-My work spans finance leadership, systems migration and software development. I work with management teams on financial planning and control, build integrations and use AI to automate processes. That work is shaping the finance platform I’m developing. [Request a private demo](mailto:stephen@mitchellfinance.co.uk?subject=Finance%20platform%20demo&body=Hi%20Stephen%2C%0D%0A%0D%0AI%E2%80%99d%20like%20a%20private%20walkthrough%20of%20your%20finance%20platform.%20Could%20you%20suggest%20a%20couple%20of%20times%20that%20would%20work%3F%0D%0A%0D%0AMany%20thanks.).
-
-**Client delivery.** My work includes a utilities billing changeover and finance systems migration. [Read the migration case](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/migration/README.md).
-
-[Browse all examples](#find-a-worked-example) · [Review with AI](#review-it-yourself) · [School Finance Lab](https://mitchell-finance.github.io/school-finance-lab/)
-
-**[Explore all 25 interactive examples by capability](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)** · No installation or sign-in required.
+**[Try the portfolio](https://mitchell-finance.github.io/finance-ai-portfolio/) · [Search 25 exercises](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example) · [Review with AI](#review-it-yourself)**
 
 ## Follow one invoice through the business
 
-[Open the connected company](https://mitchell-finance.github.io/finance-ai-portfolio/company/) or [start in the invoice desk](https://mitchell-finance.github.io/finance-ai-portfolio/demos/invoice-desk/). Choose INV-71, check the PDF and recover the lost response. Transfer the matched invoice once. Simulate a duplicate, inspect the payment block and reverse the excess cost before paying. The board report includes the journal. Mill Lane Engineering is fictional. Its entries stay in this tab and the original exercises remain independent.
+**[The supplier is owed £450. Why does the ledger say £900?](https://mitchell-finance.github.io/finance-ai-portfolio/company/)**
+
+In this fictional company, a duplicate posting has blocked payment and cut reported gross margin from 31% to 22%. Reverse the duplicate, pay £450 once and check the board report against the journal. Allow four minutes. The entries stay in this tab.
+
+To trace the original document, [start in the invoice desk](https://mitchell-finance.github.io/finance-ai-portfolio/demos/invoice-desk/), choose INV-71 and recover the lost response before transferring it.
 
 [Download the finance evidence pack](https://mitchell-finance.github.io/finance-ai-portfolio/packs/finance.zip) · [Try the persistent local API](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/api-lab/README.md#persistent-local-demonstration)
 
 Each exercise includes **How I built this** with a smaller ZIP, source, tests and two assessment prompts. Attach the ZIP to your AI assistant for a technical review or compare the work with a public project brief. The invoice, collections and cash allocation examples include editable estimates that separate capacity from cash savings.
+
+## Project experience
+
+I led the finance side of a [Xero to Business Central migration](https://mitchellfinance.co.uk/business-central), tested the payment file and authorised finance cutover. My other projects include a utilities billing changeover and [AI-assisted credit control](https://mitchellfinance.co.uk/credit-control). The exercises below use fictional records.
+
+I’m available for fractional FD work, contract roles and finance systems projects across the UK. I’m also developing a finance platform. [Request a private demo](mailto:stephen@mitchellfinance.co.uk?subject=Finance%20platform%20demo&body=Hi%20Stephen%2C%0D%0A%0D%0AI%E2%80%99d%20like%20a%20private%20walkthrough%20of%20your%20finance%20platform.%20Could%20you%20suggest%20a%20couple%20of%20times%20that%20would%20work%3F%0D%0A%0D%0AMany%20thanks.).
+
+[Discuss a project](https://mitchellfinance.co.uk/contact) · [Browse the evidence](#find-a-worked-example) · [School Finance Lab](https://mitchell-finance.github.io/school-finance-lab/)
 
 ## Try a decision in your browser
 
@@ -55,7 +59,7 @@ For school trusts, I keep the interactive trip settlement and science purchase w
 
 ## Review it yourself
 
-Expand either prompt below and copy the text into your own AI assistant. These two summarise the full catalogue and reported client work. For a specific decision, use the prompts at the top of that example. Each includes the records you need.
+Expand either prompt below and copy the text into your own AI assistant. These two summarise the full catalogue and project experience. For a specific decision, use the prompts at the top of that example. Each includes the records you need.
 
 <details>
 <summary>Explain this in plain English</summary>
@@ -147,8 +151,8 @@ For a credit-control pilot, I’d agree with finance which invoices can be chase
 
 Run the finance checks locally with Python 3.10+ and Node.js 20+.
 
-- **Python:** 155 tests passed across 21 demos using Python 3.13.14. [Portfolio test runner](run_tests.py).
-- **Node.js:** 59 tests passed for the browser logic, invoice controls, migration checks, catalogue and API. [Catalogue checks](checks/exercises.test.mjs).
+- **Python:** 156 tests passed across 21 demos using Python 3.13.14. [Portfolio test runner](run_tests.py).
+- **Node.js:** 75 tests passed for the browser logic, invoice controls, migration checks, catalogue and API. [Catalogue checks](checks/exercises.test.mjs).
 
 From the repository folder, the checks use the standard libraries. The API test starts a temporary local server.
 

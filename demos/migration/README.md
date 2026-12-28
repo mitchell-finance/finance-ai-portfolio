@@ -98,3 +98,16 @@ For this cutover I expect three closing rows and four opening rows from the samp
 Inspect the [case evidence](xero.csv). The prompts at the top include the sample inputs.
 
 > Compare the closing and opening exports linked on this page by account and project. Which total conceals a mismatch, and what mapping evidence would allow cutover? If evidence is missing, say what you would request.
+
+## Can one business switch while the other waits?
+
+[Open the board decision](https://mitchell-finance.github.io/finance-ai-portfolio/demos/migration/#programme). I generated 1,000 fictional postings for each of two independent businesses. Their systems have separate release windows. The illustrative postings test the transfer itself. The opening entries, trial bill and invoice import are separate acceptance checks, so their amounts do not enter those batch totals.
+
+1. Record a hold for Subscriptions. Clear both legacy queue entries and recover S102. The register runs the same rules as the [first bill](../first-bill/) and [import recovery](../import-recovery/) examples. It does not read other tabs.
+2. Record three operational reviews, then the group controller’s sign-off. Record the board decision. Projects stays on hold until the opening rehearsal above is complete and that business has its own approvals.
+3. Change a mapping under **Challenge an approval**. The total still agrees but the account differs. The register withdraws the release and requires fresh approvals even after correction. Compare that with an interface outage, replay and rollback.
+4. Download both decisions to keep the reasons, versions, responsibilities and outstanding checks before reloading.
+
+The [register](wave.mjs) compares entity, posting ID, account and integer pence. Its simulated roles share a browser session. Production use would require authenticated reviewers, separate permissions, persistent evidence and a tested restore process.
+
+From the repository root, run `node --test demos/migration/gates.test.mjs demos/migration/wave.test.mjs`.

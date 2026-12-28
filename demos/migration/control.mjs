@@ -1,5 +1,7 @@
+import { register } from "./register.mjs";
 import { approved, gate, paymentCheck } from "./gates.mjs";
 export function control(el, note) {
+  const updateWave = register();
   const state = {
     phase: "rehearsal",
     signed: false,
@@ -8,6 +10,7 @@ export function control(el, note) {
     file: [approved[0], approved[0], approved[2]],
   };
   function refresh() {
+    updateWave(state.phase);
     const checks = [
       ["Project costs", state.signed],
       ["Bank export", paymentCheck(state.file)],

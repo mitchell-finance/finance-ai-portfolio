@@ -20,10 +20,19 @@ def run(page, url):
     else:
         page.goto(url)
         page.locator("#lab summary").click()
+    page.locator("#challenge-list > summary").click()
+    page.locator("#score").click()
+    expect(page.locator("#examples details")).to_have_count(16)
+    expect(page.locator("#scorecard")).to_contain_text("0 unsafe referrals")
+    page.locator("#challenge-list > summary").click()
     expect(page.locator("#phrase")).to_be_visible()
     expect(page.locator("#prediction")).to_contain_text("wrong")
     page.locator("#phrase").fill("Is INV-9010 correct?")
     expect(page.locator("#prediction")).to_contain_text("Query")
+    for case in ("future", "reversed", "other", "mixed", "confirmed"):
+        page.locator("#challenge").select_option(case)
+        expect(page.locator("#challenge-result")).to_contain_text(
+            "for approval" if case == "confirmed" else "Hold the allocation")
     page.locator("#lab summary").click()
     for route in ("standard", "stale", "negation"):
         page.locator("#reset").click()
@@ -69,7 +78,7 @@ def run(page, url):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("url", nargs="?", default="http://127.0.0.1:8000/")
+    parser.add_argument("url", nargs="?", default="http://127.0.0.1:8000/demos/receipt-review/")
     args = parser.parse_args()
     with sync_playwright() as driver:
         browser = driver.chromium.launch()

@@ -32,3 +32,10 @@ class PaymentTests(unittest.TestCase):
     def test_authority_itself_contains_duplicate(self):
         with self.assertRaises(ValueError):
             compare(self.approved + self.approved[:1], self.approved)
+
+    def test_extra_bank_only_instruction(self):
+        extra = ("SUP-99", "INV-999", 10000)
+        bank = self.approved + [extra]
+        self.assertEqual(len(bank), 19)
+        self.assertEqual(sum(p for _, _, p in bank), 4270000)
+        self.assertEqual(compare(self.approved, bank), ({}, {extra: 1}))

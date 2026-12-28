@@ -1,6 +1,6 @@
 import { exercises } from "./exercises.mjs";
 import { init, el, draw, trail } from "./desk.mjs";
-import { actions, source, view } from "./workrooms.mjs";
+import { actions, source, view, compareBank } from "./workrooms.mjs";
 const id = document.body.dataset.demo,
   x = exercises[id],
   choices = x.controls.map(() => 0),
@@ -14,6 +14,10 @@ const evidence = () => ({
 });
 init(id, evidence);
 async function run() {
+  const panel=el("ai");
+  const buttons=panel.querySelectorAll(".copy-panel button");
+  buttons.forEach(b=>b.disabled=true);
+  panel.querySelector("[role=status]").textContent="Loading the records for both prompts…";
   const data = await source(id);
   function render() {
     const controls = x.controls
@@ -69,7 +73,9 @@ async function run() {
       render();
     };
     el("run").onclick = () => {
-      const r = x.review(...choices);
+      const r = id === "payment-run"
+        ? x.review(choices[0], compareBank(data, choices[0]))
+        : x.review(...choices);
       el("answer").innerHTML =
         '<div class="outcome ' +
         (r.hold ? "warn" : "ok") +
@@ -88,9 +94,14 @@ async function run() {
     };
   }
   render();
+  buttons.forEach(b=>b.disabled=false);
 }
-run().catch((err) => {
+run().catch(() => {
+  el("ai").querySelector("[role=status]").textContent="Prompts need the complete records. Reload to try again.";
   el("workspace").textContent =
     "Could not read the sample records. Reload or open the workings below.";
-  throw err;
+  const retry=document.createElement("button");
+  retry.textContent="Try again";
+  retry.onclick=()=>{retry.disabled=true;run()};
+  el("workspace").append(retry);
 });

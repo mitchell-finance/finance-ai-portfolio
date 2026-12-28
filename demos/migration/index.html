@@ -10,7 +10,7 @@
 <article><h2>Migration control centre</h2>
 <p>Start with the closing and opening exports. Correct the project mappings, then check the bank file and record the test results below.</p>
 <progress id="progress" max="4" value="0" aria-label="Controls complete" style="width:100%"></progress><p id="gates" role="status"></p>
-<a href="#preflight">Jump to payment and recovery checks ↓</a></article>
+<a href="#preflight">Jump to payment and recovery checks ↓</a> · <a href="#programme">Test a two-business cutover ↓</a></article>
 <article><h2>Reconciliation results</h2><div id="checks">Loading the closing and opening extracts…</div></article>
 <article><h2>Trace the project costs</h2><p>Compare each split posting with its closing source. Choose the project supported by the original entry, then replay the opening extract.</p><div id="lines"></div>
 <button id="replay" disabled>Replay selected corrections</button> <button id="sign" disabled>Sign off project costs</button>
@@ -29,5 +29,23 @@
 <p id="phase" role="status"></p>
 <div id="monitor" hidden><label>First batch after the switch <select id="batch"><option value="6">Only six of seven postings found</option><option value="7">Seven of seven verified by source and value</option></select></label>
 <button id="rollback">Roll back to snapshot S1</button><button id="verify" hidden>Confirm the opening batch</button></div></article>
-<h2>Finance decision record</h2><ol id="record"></ol><button id="restart">Start a fresh review</button></main>
+<h2>Finance decision record</h2><ol id="record"></ol><button id="restart">Start a fresh review</button>
+<details id="programme">
+<summary>Board decision · Can one business switch while the other waits?</summary>
+<p>Two fictional businesses have independent ledgers and separate release windows. Each has 1,000 generated postings. You can release one while holding the other.</p>
+<label>Business to review <select id="waveScope"><option>Projects</option><option selected>Subscriptions</option></select></label>
+<div role="status"><h3 id="waveStatus"></h3><p id="waveEvidence" style="white-space:pre-line"></p></div>
+<div id="exceptions">
+<p>The old system still has a £150 charge and a £150 credit queued. Neither has been invoiced. A separate import missed £825. Compare the <a href="../first-bill/">first bill</a> and <a href="../import-recovery/">import evidence</a>.</p>
+<div></div></div>
+<p>Record a decision now to keep the reason for holding. Once checks pass, record the three operational reviews and then the group controller’s approval. These are simulated roles.</p>
+<div id="approvers"></div><p id="approvalStatus"></p>
+<div id="board"></div><output id="latest" aria-live="polite"></output>
+<details><summary>Challenge an approval</summary>
+<p>Change the first posting from costs to revenue. The total stays the same. Can the previous approval stand? Restore the mapping, or interrupt the interface to test recovery. Replaying restores missing rows only.</p>
+<div id="recovery"></div></details>
+<details><summary>Inspect the handover</summary><p id="waveLog" style="white-space:pre-line"></p></details>
+<p>Each review stays on this page until reset or reload. Download both decisions first. <a href="https://mitchellfinance.co.uk/programme">Explore the wider transformation programme ↗</a></p>
+</details>
+</main>
 <footer><a href="https://github.com/mitchell-finance/finance-ai-portfolio">Back to my finance portfolio</a> &middot; <a href="https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/migration/README.md#review-it-yourself">Review it yourself</a></footer><script type="module" src="signoff.mjs"></script></body></html>

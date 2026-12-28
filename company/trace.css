@@ -1,0 +1,21 @@
+body>header{background:linear-gradient(115deg,#061a36,#093f82);border-bottom:3px solid #3fd3ff}
+main h1{max-width:34ch}
+.snapshot{display:grid;grid-template-columns:repeat(3,1fr);border-radius:9px;background:linear-gradient(115deg,#061a36,#093f82);padding:clamp(16px,3vw,26px);gap:12px;color:white}
+.snapshot small{color:#b6edff}
+.snapshot strong{display:block;font-size:clamp(25px,3vw,40px);letter-spacing:-.04em}
+#trace ol{padding-left:22px}
+#trace li{padding:8px 0;border-bottom:1px solid var(--rule)}
+#trace li::marker{color:#1257bc;font-weight:bold}
+#engineer{border-top:2px solid #0a4e97;margin-top:24px;padding-top:10px}
+#engineer pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
+#engineer button{min-height:44px}
+#finding:not(:empty){border-left:4px solid #1257bc;padding:12px;background:#e8f2ff}
+@media(max-width:550px){
+  .snapshot{grid-template-columns:1fr;gap:4px}
+  .snapshot div{display:flex;align-items:center;justify-content:space-between}
+  .snapshot strong{font-size:22px}
+}
+@media print{
+ header,footer,#ai,#engineer,button,.steps{display:none!important}
+ .snapshot{background:none;color:black}.snapshot small{color:black}
+}

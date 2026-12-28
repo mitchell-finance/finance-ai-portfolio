@@ -4,92 +4,97 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Stephen Mitchell · Finance Director and software developer</title>
+    <meta name="description" content="Explore Stephen Mitchell’s finance systems projects, test a duplicate payment control and search 25 interactive exercises in finance, software and AI." />
+    <link rel="canonical" href="https://mitchell-finance.github.io/finance-ai-portfolio/" />
+    <meta property="og:title" content="Stephen Mitchell · Finance systems, software and AI" />
+    <meta property="og:description" content="Trace a £450 invoice to the board report, test an integration or challenge an AI recommendation with fictional records." />
+    <meta property="og:url" content="https://mitchell-finance.github.io/finance-ai-portfolio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://mitchell-finance.github.io/finance-ai-portfolio/assets/previews/invoice-desk.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="stylesheet" href="assets/portfolio.css" />
     <link rel="stylesheet" href="assets/home.css" />
     <script type="module" src="assets/home.mjs"></script>
   </head>
   <body>
+    <a href="#company" class="skip">Skip to the exercise</a>
     <header>
       <a class="identity" href="./">Mitchell Finance</a
-      ><a class="home" href="#work">Client work</a
+      ><a class="home" href="#work">Experience</a
       ><a href="#find-a-worked-example">Examples</a
       ><a href="https://github.com/mitchell-finance">GitHub ↗</a>
     </header>
     <main>
       <section class="bio">
         <div>
-          <small>Stephen Mitchell &nbsp; / &nbsp; Liverpool · UK-wide</small>
+          <small>Stephen Mitchell　 /　 Liverpool · UK-wide</small>
           <h1>Finance Director and<br />software developer</h1>
-          <p>
-            I work with business owners and finance teams on financial planning,
-            systems migrations and automation. I build the software and
-            integrations myself, including AI tools that help staff review the
-            exceptions.
-          </p>
-          <nav>
-            <a class="button" href="#featured">Explore my work ↓</a
-            ><a
-              href="mailto:stephen@mitchellfinance.co.uk?subject=Discuss%20a%20project"
-              >Discuss a project</a
-            >
+          <p>I lead finance teams, manage systems changes and build software.
+          Here you can test the controls I design, follow the money through an
+          integration and challenge an AI recommendation.</p>
+          <nav aria-label="Portfolio">
+            <a class="button" href="company/">Try the £450 invoice →</a>
+            <a href="#find-a-worked-example">Search 25 exercises</a>
           </nav>
         </div>
+        <img class="signal" src="assets/signal.webp" width="1672" height="941" alt="" />
+      </section>
+      <section id="company">
+        <div>
+          <small>Fictional company　/　4 minutes</small>
+          <h2>The supplier is owed £450. Why does the ledger say £900?</h2>
+          <p>Start with <strong>payment on hold</strong>. Two entries point to one invoice.
+          Trace the extra cost, correct it and check the board report against the journal.</p>
+          <a href="company/">Open the ledger →</a>
+          <a href="demos/invoice-desk/">Start with the PDF →</a>
+        </div>
+        <div class="ledger">
+          <small>INV-71　 /　After the duplicate</small>
+          <dl>
+            <div><dt>Supplier statement</dt><dd>£450</dd></div>
+            <div><dt>Ledger balance</dt><dd>£900</dd></div>
+            <div><dt>Amount at risk</dt><dd>£450</dd></div>
+          </dl>
+          <strong>Payment on hold</strong> · Gross margin falls from 31% to 22%.
+        </div>
+      </section>
+      <section id="work">
+        <small>Project experience</small>
+        <h2>What I’ve delivered</h2>
+        <div class="columns">
+          <div>
+            <h3><a href="https://mitchellfinance.co.uk/business-central">Xero to Business Central ↗</a></h3>
+            I reconciled costs by project, tested the bank payment file,
+            trained 50 users and authorised the switch.
+          </div>
+          <div>
+            <h3><a href="https://mitchellfinance.co.uk/credit-control">AI in credit control ↗</a></h3>
+            I used Xero data and Claude to prepare call lists and draft
+            Outlook reminders. Finance decided what to send.
+          </div>
+          <div>
+            <h3><a href="https://mitchellfinance.co.uk/subcontractor-payments">Subcontractor payments ↗</a></h3>
+            The finance team estimated that preparation fell from 16 hours to one hour.
+            See which checks stayed with the team.
+          </div>
+        </div>
+      </section>
+      <section id="availability">
+        <div><small>Working together</small>
+          <h2>Discuss a project</h2>
+          <p>I’m available for fractional FD work, contract roles and finance systems projects across the UK.</p>
+          <a href="https://mitchellfinance.co.uk/contact">Contact Stephen ↗</a>
+        </div>
         <aside>
-          <small>How I work</small>
-          <p>
-            Available for fractional FD work, contract roles and finance systems
-            projects.
-          </p>
-          <hr />
-          <p>
-            I’m also developing a finance platform. Bring a report your team
-            rebuilds each month and I’ll show you where it could help.
-          </p>
+          <small>Finance platform in development</small>
+          <p>Bring a report your team rebuilds each month and I’ll show you where the platform could help.</p>
           <a
             id="private"
             href="mailto:stephen@mitchellfinance.co.uk?subject=Finance%20platform%20demo&amp;body=Hi%20Stephen%2C%0D%0A%0D%0AI%E2%80%99d%20like%20a%20private%20walkthrough%20of%20your%20finance%20platform.%20Could%20you%20suggest%20a%20couple%20of%20times%20that%20would%20work%3F%0D%0A%0D%0AMany%20thanks."
             >Request a private demo ↗</a
           >
         </aside>
-      </section>
-      <section id="work">
-        <small>Selected client delivery</small>
-        <div class="columns">
-          <div>
-            <h3>Xero to Business Central</h3>
-            I led the client-side migration, reconciled project costs, tested
-            the payment export and authorised finance cutover. We went live in
-            the planned quarter with around 50 system users.
-          </div>
-          <div>
-            <h3>Credit control with AI</h3>
-            I built a workflow using Xero data and Claude to prepare call lists
-            and draft Outlook reminders. Finance reviewed what to send.
-          </div>
-          <div>
-            <h3>Finance operations and training</h3>
-            I ran a job-costing workshop for four staff and managers at a
-            utilities contractor. A colleague then costed jobs independently and
-            I checked their figures.
-          </div>
-        </div>
-      </section>
-      <section
-        id="company"
-        style="background: #10223d; color: white; padding: 28px 5%"
-      >
-        <small style="color: #afc9ff"
-          >Connected exercise · Fictional company</small
-        >
-        <h2 style="color: white">
-          What happens if we post the same invoice twice?
-        </h2>
-        <p>
-          Follow £450 from the supplier’s email to the board report. Catch a
-          duplicate, reverse the cost and see what changes in profit and cash.
-        </p>
-        <a href="company/" style="color: white">Open the company ledger →</a>
       </section>
       <section id="featured">
         <small>Inside the software · fictional records</small>
@@ -158,14 +163,16 @@
           evidence or copy a prompt into your own AI assistant. No login needed.
         </p>
         <label class="search"
-          >Search by business problem
+          >Search by business problem, system or skill
           <input
             id="search"
             type="search"
-            placeholder="Try payroll, invoice or migration"
+            placeholder="Try Xero, cash flow, SQL or AI"
         /></label>
         <div id="filters" role="group" aria-label="Filter by capability"></div>
-        <p id="count" role="status"></p>
+        <div class="results"><p id="count" role="status"></p><button class="secondary" id="clear" hidden>Clear search and filters</button></div>
+        <div id="related"></div>
+        <noscript><a href="https://github.com/mitchell-finance/finance-ai-portfolio#find-a-worked-example">Browse the examples on GitHub</a></noscript>
         <div id="catalogue"></div>
         <details id="overview">
           <summary>Review the portfolio with your own AI assistant</summary>

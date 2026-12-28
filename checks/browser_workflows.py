@@ -82,7 +82,8 @@ def school_cases(page):
         page.locator(selector).click()
     expect(page.locator("#followOrder")).to_be_visible()
     page.locator("#followOrder").click()
-    expect(page).to_have_url(re.compile(r"order=PO-SC-18"))
+    expect(page).to_have_url(re.compile(r"run=[a-f0-9-]+"))
+    expect(page.locator("#order")).to_contain_text("PO-SC-18")
     for label in ["Receive ten kits", "Import invoice INV-208", "Raise supplier query",
                   "Supplier sends two kits", "Confirm receipt of two kits", "Post to science budget"]:
         click(page, label)

@@ -1,5 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1056" height="74" viewBox="0 0 1056 74" role="img" aria-label="Mitchell Finance · Finance systems and AI">
-<rect width="1056" height="74" fill="#10223d"/>
-<path fill="#8db1ff" d="M24 52V22h8v30zM38 52V31h8v21z"/><path fill="#fff" d="M52 52V22h12v8h-4v22z"/>
-<g font-family="Arial, sans-serif" fill="white"><text x="78" y="46" font-size="26" font-weight="700" letter-spacing="-1">Mitchell Finance</text>
-<text x="1026" y="45" text-anchor="end" font-size="21" fill="#d8e1f0">Finance systems and AI</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="142" viewBox="0 0 1120 142" role="img" aria-label="Mitchell Finance">
+  <defs>
+    <linearGradient id="night" x2="1" y2="0.12"><stop stop-color="#010b19"/><stop offset=".6" stop-color="#0e213b"/><stop offset="1" stop-color="#103776"/></linearGradient>
+    <linearGradient id="signal"><stop stop-color="#1757c8" stop-opacity="0"/><stop offset=".6" stop-color="#81d7ff"/><stop offset="1" stop-color="#1757c8"/></linearGradient>
+  </defs>
+  <rect width="1120" height="142" fill="url(#night)"/>
+  <g fill="none" stroke="url(#signal)" stroke-width="2">
+    <path d="M590 71H760l52-52H950l41 41h129M605 83h159l52-52h128l41 41h135M650 111h133l47-47h93l40 40h157M665 124h126l47-47h80l40 40h162"/>
+    <path d="M620 47H754l47-47M790 142l54-54h63l54 54M974 0l47 47h99M966 0l35 35h119" opacity=".52"/>
+  </g>
+  <g fill="#81d7ff"><circle cx="812" cy="19" r="5"/><circle cx="985" cy="72" r="5"/><circle cx="918" cy="77" r="5"/><circle cx="783" cy="111" r="4"/><path d="M44 98V44h14v54zM68 98V60h14v38z"/></g>
+  <path fill="white" d="M92 98V44h21v14h-7v40z"/>
+  <text x="140" y="91" fill="white" font-family="Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-2.5">Mitchell Finance</text>
+</svg>

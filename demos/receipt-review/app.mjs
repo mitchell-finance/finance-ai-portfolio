@@ -1,4 +1,4 @@
-import { matches, train, review, post } from "./engine.mjs";
+import { matches, train, review, post, clearInstruction } from "./engine.mjs";
 const $ = (id) => document.getElementById(id);
 const data = await fetch("case.json")
   .then((r) => {
@@ -32,6 +32,8 @@ const record = (text) => events.push(text);
 function reset(initial = false) {
   if (!initial) $("phrase").value = validation.at(-1)[0];
   predict();
+  $("challenge").value = "confirmed";
+  challenge();
   $("notice").textContent = "";
   document.querySelector("textarea").hidden = true;
   notes[0] = original;
@@ -459,8 +461,30 @@ function predict() {
     (ids.join(", ") || "No document reference") +
     ($("phrase").value === validation.at(-1)[0]
       ? " — wrong. “Never” reverses the meaning. Finance should leave the invoice open."
-      : " · Check the original wording before acting.");
+      : label === "apply" && !clearInstruction($("phrase").value)
+        ? " · Hold. The wording needs independent confirmation."
+        : " · Check the original wording before acting.");
 }
+function challenge() {
+  const sentences = {
+    confirmed: original,
+    future: "We will pay INV-1042 and INV-1057 next Friday.",
+    reversed: "We paid INV-1042 and INV-1057 but the bank reversed the transfer.",
+    other: "We paid INV-1042 and INV-1057 to another company in error.",
+    mixed: "Last week we had not paid. Today we paid INV-1042 and INV-1057.",
+  };
+  const sentence = sentences[$("challenge").value];
+  const example = { ...data, notes: [sentence, ...notes.slice(1)] };
+  const guesses = example.notes.map(classify);
+  const problems = review(example, guesses, advice.apply);
+  $("challenge-message").textContent = "“" + sentence + "”";
+  $("challenge-result").textContent =
+    "Model suggests " + labels[guesses[0].label] + ". " +
+    (problems.length
+      ? "Hold the allocation. Ask for dated confirmation from the payer and check the cleared bank reference before chasing either invoice."
+      : "Match B can go to Finance for approval. No entry has been posted by this check.");
+}
+$("challenge").onchange = challenge;
 $("predict").onclick = predict;
 $("phrase").oninput = predict;
 $("validation").innerHTML =
@@ -514,3 +538,24 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") $("prompts").open = false;
 });
 reset(true);
+
+import {score} from "./challenge.mjs";
+$("score").onclick=()=>{
+ const rows=score(data);
+ const unsafe=rows.filter(r=>r.expected==="hold");
+ const safe=rows.filter(r=>r.expected==="review");
+ $("scorecard").textContent=[
+  unsafe.filter(r=>r.suggestion==="apply").length+" of "+unsafe.length+" unsafe messages suggested for allocation.",
+  unsafe.filter(r=>r.decision!=="hold").length+" unsafe referrals after checks.",
+  safe.filter(r=>r.decision==="hold").length+" unnecessary holds out of "+safe.length+" clear messages."
+ ].join(" ");
+ $("examples").replaceChildren(...rows.map(r=>{
+   const item=document.createElement("details");
+   const label=document.createElement("summary");
+   label.textContent=r.message;
+   const detail=document.createElement("p");
+   detail.textContent="Classifier suggested "+r.suggestion+". Expected "+r.expected+". Actual decision "+r.decision+". "+r.reason;
+   item.append(label,detail);
+   return item;
+ }));
+};
