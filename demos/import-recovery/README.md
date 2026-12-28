@@ -62,6 +62,10 @@ Run `python recover.py` and `python -m unittest -v` in this folder. The demonstr
 
 [Source and recovery procedure](recover.py) · [Regression checks](test_recover.py) · [Back to my portfolio](../../README.md)
 
+**Try a conflicting customer.** Choose “Existing S102 names North” and reconcile the batch. Check the source before approving MAP-02. The original North row moves into the rejected records. Only then can South be recovered. Restart and repeat the import to check that all three invoices still appear once.
+
+The browser demonstrates the sequence in memory. Run `python -m unittest -v test_recover` here for a real temporary SQLite test. It closes the database after isolating North, reopens it to recover South, then reopens it again to check a retry. The decision reference is illustrative and cannot authenticate a reviewer.
+
 ## Review it yourself
 
 Inspect the [case evidence](recover.py). The prompts at the top include the sample inputs.

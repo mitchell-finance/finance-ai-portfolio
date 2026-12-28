@@ -20,3 +20,48 @@ jobs:
           node-version: 22
       - if: matrix.python == '3.13'
         run: node --test
+
+  browser-and-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: finance
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: finance
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: mitchell-finance/school-finance-lab
+          ref: d41ee225e6626ebd849d8d5883a412447b9313ca
+          path: school
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check the archive verifier and both public collections
+        run: |
+          python -m unittest discover -s checks -p test_evidence.py
+          cmp demos/aperture/match.mjs ../school/science-kits/match.mjs
+          python checks/verify_packs.py ../school
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright==1.58.0
+          python -m playwright install --with-deps chromium
+      - name: Check the local API and both browser widths
+        run: |
+          python checks/local_http.py
+          python checks/local_suite.py ../school
+      - name: Keep a failed fictional catalogue trace for investigation
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalogue-trace
+          path: finance/catalogue-*.zip
+          if-no-files-found: ignore
+          retention-days: 3

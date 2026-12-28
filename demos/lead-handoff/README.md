@@ -6,6 +6,8 @@
 
 I built this example using fictional marketing and CRM records. **At 15:00 UTC, two handoffs need action.** L11 has no assignment to its expected queue. L12 was assigned, but its only subsequent activity is an automated email. I would give the first to Marketing Operations and the second to the sales development team. Neither has evidence of a sales-accepted opportunity.
 
+**[Further test](https://mitchell-finance.github.io/finance-ai-portfolio/demos/lead-handoff/#challenge)** · Try the returning-contact exercise after reviewing the 12 source records. Reassign L12 to SDR-West, approve twice and challenge L09. Only one open task remains. This fictional continuation leaves the SQL untouched. [Then check what counts as an order](../crm-review/). Run `node --test challenge.test.mjs` from this folder.
+
 [All finance examples](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)
 
 Optional AI review · Expand a prompt and copy it with the sample records.

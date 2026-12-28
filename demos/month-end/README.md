@@ -76,3 +76,7 @@ invoice.json
 Inspect the [case evidence](issued.json). The prompts at the top include the sample inputs.
 
 > Compare the issued pack with the later invoice linked above. Rebuild the profit bridge and explain how you would preserve the originally issued figures. If evidence is missing, say what you would request.
+
+## Who can reopen October?
+
+Run the check, then try reopening as preparer and Finance Director. Only verified work J17 / W8 in the open review can replace version 1. Replaying INV-47 leaves version 2 unchanged. W9 and a missing reference remain on hold. Changing the inputs starts an independent rehearsal.

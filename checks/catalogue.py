@@ -26,6 +26,12 @@ def check(p,width):
         url=url.replace("https://mitchell-finance.github.io/school-finance-lab/",school)
         assert p.goto(url).ok,url
         expect(p.locator("h1")).to_be_visible()
+        if url.startswith(home):
+            next_link=p.locator(".related-exercise a")
+            expect(next_link).to_have_count(1)
+            destination=next_link.evaluate("a=>a.href")
+            assert destination in urls or destination == home+"company/",destination
+
         expect(p.locator("footer a[href^='mailto:']")).to_have_count(1)
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),url
         if p.locator("#ai summary,#prompts summary").count():
@@ -100,10 +106,13 @@ with sync_playwright() as driver:
         page=browser.new_page(viewport={"width":width,"height":850},permissions=["clipboard-read","clipboard-write"])
         page.on("pageerror",lambda exc:errors.append(str(exc)))
         page.on("console",lambda msg:print(msg.text) if msg.type=="error" else None)
+        page.context.tracing.start(screenshots=True, snapshots=True)
         try:
             check(page,width)
+            page.context.tracing.stop()
             assert not errors,errors
         except Exception:
+            page.context.tracing.stop(path=f"catalogue-{width}.zip")
             print(page.url,errors)
             raise
         finally:

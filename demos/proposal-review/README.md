@@ -6,6 +6,8 @@
 
 I built this example with a sample manufacturing enquiry. A buyer has requested 12 assemblies. Sales has quoted the £48,000 price in the approved costing. I’d still hold the proposal.
 
+**[Further test](https://mitchell-finance.github.io/finance-ai-portfolio/demos/proposal-review/#challenge)** · Start from a corrected quote in the separate version exercise. Move the first four units to week eight and reapprove. Two extra deliveries cost £700, reducing gross profit from £12,000 to £11,300. The original approval cannot authorise that scope. The capacity assumptions are illustrative. Run `node --test challenge.test.mjs` from this folder.
+
 [All finance examples](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)
 
 Optional AI review · Expand a prompt and copy it with the sample records.

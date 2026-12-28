@@ -72,3 +72,7 @@ I’d put £6,600 against the whole hire period. Of that, £1,100 is already in 
 Inspect the [case evidence](forecast.json). The prompts at the top include the sample inputs.
 
 > Recalculate the project forecast using the revised programme and cost assumptions. Separate cost incurred from cost still to come and identify one possible double count. If evidence is missing, say what you would request.
+
+## Take the delay to the board
+
+Run the forecast and check whether the quote covers the original hire. An unmatched quote cannot replace the signed forecast. In the optional sensitivity, each extra week adds £750 of labour. Two weeks add £1,500 and the revised cost becomes £54,100. If a £6,000 receipt also slips, the cash requirement rises by £10,100 against the baseline, assuming all extra costs fall due this month. These additional assumptions are fictional.

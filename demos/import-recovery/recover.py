@@ -11,6 +11,29 @@ def initialise(db):
         pence INTEGER NOT NULL, PRIMARY KEY(batch, invoice))""")
 
 
+    db.execute("""CREATE TABLE IF NOT EXISTS rejected (
+        batch TEXT NOT NULL, invoice TEXT NOT NULL, customer TEXT NOT NULL,
+        pence INTEGER NOT NULL, decision TEXT NOT NULL, PRIMARY KEY(batch, invoice))""")
+
+
+def quarantine_mapping(db, batch, source, *, approval):
+    """Remove only the reviewed North misroute from *staging*, retaining the original."""
+    if approval != "MAP-02" or batch != BATCH or source != closed_batch(ROWS, 3, 362500):
+        raise ValueError("Confirm the reviewed batch and mapping decision")
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        if inspect(db, batch, source) != ([], [], ["S102"]):
+            raise ValueError("Review this batch again")
+        row = db.execute("SELECT customer, pence FROM staged WHERE batch=? AND invoice='S102'",
+                         (batch,)).fetchone()
+        if row != ("North", 82500):
+            raise ValueError("Mapping decision only covers North at £825")
+        db.execute("INSERT INTO rejected VALUES (?, 'S102', ?, ?, ?)", (batch, *row, approval))
+        db.execute("DELETE FROM staged WHERE batch=? AND invoice='S102'", (batch,))
+    # A separate recovery is intentional. A crash here leaves a visible gap,
+    # never two invoices and never an unexplained change of customer.
+
+
 def closed_batch(rows, expected_count, expected_pence):
     source = {}
     for invoice, customer, pence in rows:

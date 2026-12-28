@@ -61,6 +61,10 @@ I require a positive whole-number revision on both the order and approval. If ei
 
 [Back to my portfolio](../../README.md)
 
+**Try the same correction after posting.** Choose 36 after reinspection and the original order, then match the invoice. In the alternative history AP-47 posted £1,620 before acceptance changed. The 12 unsupported units create a £540 claim. Credit CN-47 reduces the new spend to £1,080 once. A replay leaves it there. The previous 12 billed units stay separate.
+
+The [commercial receipt rule](match.mjs) and [school order rule](https://github.com/mitchell-finance/school-finance-lab/blob/main/science-kits/match.mjs) use identical standalone code with separate records. A current purchase order approval cannot make an old inspection valid. Run `node --test correction.test.mjs` in this folder to check both routes.
+
 ## Review it yourself
 
 Inspect the [case evidence](receipt_review.py). The prompts at the top include the sample inputs.

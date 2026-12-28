@@ -70,3 +70,12 @@ test("two claims for the last units and invalid quantities fail safely", () => {
   }
   assert.equal(ledger.size, 2);
 });
+
+test("two approvals scheduled together cannot spend the same ten units", async () => {
+  const ledger = new Map();
+  const attempts = await Promise.allSettled(["INV-71","INV-171"].map(ref =>
+    Promise.resolve().then(()=>post(ledger,{...docs[3],ref},true))));
+  assert.equal(attempts.filter(r=>r.status==="fulfilled").length,1);
+  assert.equal(ledger.size,1);
+  assert.equal([...ledger.values()][0].total,45000);
+});

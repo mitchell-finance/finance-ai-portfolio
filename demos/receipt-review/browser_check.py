@@ -55,6 +55,9 @@ def run(page, url):
         else:
             expect(page.locator("#decision")).to_contain_text(
                 "Credit already used" if route == "stale" else "model missed")
+        if route == "negation":
+            page.locator("#refer").click()
+            expect(page.locator("#decision")).to_contain_text("CN-8041")
         page.locator("#records summary").click()
         expect(page.locator("tfoot")).to_contain_text("£9,150" if route == "stale" else "£8,800")
         page.locator("#log summary").click()
@@ -64,6 +67,9 @@ def run(page, url):
             dest = Path(tmp) / "result.json"
             download.value.save_as(dest)
             report = json.loads(dest.read_text(encoding="utf-8"))
+        if route == "negation":
+            assert report["reminders"] == "paused" and not report["ledger"]
+            assert "Credit controller" in report["resolution"]
         verify(report, route)
         assert len(report["events"]) >= 5
         page.locator("#prompts summary").click()

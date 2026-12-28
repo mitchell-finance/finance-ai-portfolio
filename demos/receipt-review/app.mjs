@@ -23,6 +23,7 @@ const results = validation.map(([text, expected]) => ({
 }));
 const number = (n) => (n < 0 ? "−" : "") + "£" + (Math.abs(n) / 100).toLocaleString("en-GB");
 const sum = (rows) => rows.reduce((n, x) => n + x.pence, 0);
+let resolution;
 let step, scenario, selection, closed, ledger, events, reason;
 const choice = () => options[selection];
 const used = () => ledger.flatMap((row) => row.documents);
@@ -31,6 +32,7 @@ const balance = () =>
   (ledger.length ? 0 : receipt.pence);
 const record = (text) => events.push(text);
 function reset(initial = false) {
+  resolution=null;
   if (!initial) $("phrase").value = validation.at(-1)[0];
   predict();
   $("challenge").value = "confirmed";
@@ -265,7 +267,11 @@ function decision() {
       heading("04 / On hold", "The model missed “never”") +
       '<div class="warning"><strong>“We never settled INV-1042 and INV-1057.”</strong><br>The model suggested applying both invoices. A separate check flagged the denial.</div>' +
       '<p style="margin-top:14px">The figures and signed advice agree, but the email contradicts them. Contact the payer through a known channel before clearing anything.</p>' +
-      '<div class="note">£18,450 unallocated · No posting made</div>' +
+      '<div class="note">£18,450 unallocated · No posting made · Reminders paused</div>' +
+      (resolution
+       ? '<p role="status">'+resolution+'</p>'
+       : '<p>The payer confirms the denial via a known number. The signed advice is now disputed. Who should take this forward?</p>'+
+         action("refer", "Refer to the credit controller")) +
       gap +
       action("other", "Try the standard receipt")
     );
@@ -416,6 +422,9 @@ $("decision").onclick = (e) => {
     $("status").textContent = text;
     $("replay").textContent = "Duplicate blocked · Replay again";
     return;
+  } else if (id === "refer" && scenario==="negation" && step===3 && !resolution) {
+    resolution="Credit controller · Call note CN-8041 confirms the denial. Keep the £18,450 unallocated and reminders paused until revised signed instructions agree with the bank record.";
+    record(resolution);
   } else if (id === "other") {
     const next = ledger.length ? "stale" : "standard";
     reset();
@@ -430,6 +439,7 @@ $("reset").onclick = () => {
 };
 const snapshot = () => ({
   scenario: scenarios[scenario],
+  ...(resolution ? {resolution, reminders:"paused"} : {}),
   receipt,
   items,
   notes,

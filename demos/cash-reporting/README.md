@@ -73,3 +73,7 @@ I start with £1,000 and expect another £1,000 today. Run `python cash.py --sam
 Inspect the [case evidence](cash.py). The prompts at the top include the sample inputs.
 
 > Rebuild the daily cash position from the sample inputs. Identify the tightest day and the receipt assumption most likely to change the payment decision. If evidence is missing, say what you would request.
+
+## Give Treasury a revised schedule
+
+Run the check and read the release schedule below it. Opening cash already includes the factor’s advance. The £8,500 retained from settlement is not a second receipt. The remaining £1,500 clears once. Moving £2,000 of supplier payments to Tuesday requires agreement. Both routes close Tuesday at £4,500, even when Friday has a shortfall.

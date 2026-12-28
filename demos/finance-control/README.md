@@ -112,8 +112,8 @@ For a second opinion, use **Check the evidence independently** at the top of the
 
 ### Run the full check on your computer
 
-1. [Download just this example (ZIP)](https://github.com/mitchell-finance/finance-ai-portfolio/releases/download/finance-control-v1/finance-control.zip) and extract it.
-2. Open the extracted `finance-control` folder, then open a terminal there. On Windows, click the folder’s address bar, type `powershell` and press Enter.
+1. [Download just this example (ZIP)](https://mitchell-finance.github.io/finance-ai-portfolio/packs/finance-control.zip) and extract it.
+2. Open `demos/finance-control` in the extracted folder, then open a terminal there. On Windows, click the folder’s address bar, type `powershell` and press Enter.
 3. With Python 3.10 or later installed, run the commands below one at a time. The first prints the corrected accounts and 13-week forecast. The second shows which payment file to hold and why. The third runs nine checks and should finish with `OK`.
 
 ```sh
@@ -123,3 +123,7 @@ python -m unittest discover
 ```
 
 [Read the operating handover](handover.md) · [Back to the finance portfolio](../../README.md)
+
+### Prepare a director’s decision
+
+Compare buying with deferring, trace the £77,900 opening balance and prepare the one-page record. Change collection timing or spending to clear the old record. The founder authorises spend after the controller checks daily payment times. The 13-week view alone cannot establish intraday liquidity.

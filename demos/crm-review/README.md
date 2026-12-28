@@ -6,6 +6,8 @@
 
 I built this example with sample meeting notes to show how I’d review a proposed CRM update before it changes the sales forecast.
 
+**[Further test](https://mitchell-finance.github.io/finance-ai-portfolio/demos/crm-review/#challenge)** · Challenge the £48,000 opportunity with a partial PO, a revision and a withdrawal. Replay the original approval. The withdrawal still wins and the confirmed value remains £0. I keep order cover separate from revenue. Run `node --test challenge.test.mjs` from this folder.
+
 [All finance examples](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)
 
 Optional AI review · Expand a prompt and copy it with the sample records.

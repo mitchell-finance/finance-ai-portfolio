@@ -6,7 +6,9 @@
 
 **“I’m calling this customer in ten minutes. Which invoices should I raise?”**
 
-[Try a separate £18,450 receipt example](https://mitchell-finance.github.io/finance-ai-portfolio/demos/receipt-review/) · [All finance examples](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)
+[Try a separate £18,450 receipt example](https://mitchell-finance.github.io/finance-ai-portfolio/demos/receipt-review/) · **[Further test](https://mitchell-finance.github.io/finance-ai-portfolio/demos/credit-control/#challenge)** · Try the independent £500 payment scenario. DEMO-101 falls from £1,200 to £700. Review the balance, then open a dispute. The account manager takes over and the reminder is withdrawn. No email is sent. Run `node --test challenge.test.mjs` from this folder.
+
+[All finance examples](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)
 
 Optional AI review · Expand a prompt and copy it with the sample records.
 

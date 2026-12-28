@@ -149,10 +149,10 @@ For a credit-control pilot, I’d agree with finance which invoices can be chase
 
 ## Run the examples
 
-Run the finance checks locally with Python 3.10+ and Node.js 20+.
+For a local run I recommend Python 3.13 and Node.js 22. See the [latest automated checks](https://github.com/mitchell-finance/finance-ai-portfolio/actions/workflows/tests.yml) for the exact revision tested.
 
-- **Python:** 159 tests passed across 21 demos using Python 3.13.14. [Portfolio test runner](run_tests.py).
-- **Node.js:** 81 tests passed for the browser logic, invoice controls, migration checks, catalogue and API. [Catalogue checks](checks/exercises.test.mjs).
+- **Python:** 164 tests passed across 21 demos using Python 3.13.14. [Portfolio test runner](run_tests.py).
+- **Node.js:** 95 tests passed for the browser logic, invoice controls, migration checks, catalogue and API. [Catalogue checks](checks/exercises.test.mjs).
 
 From the repository folder, the checks use the standard libraries. The API test starts a temporary local server.
 
@@ -166,10 +166,25 @@ python demos/contract-review/evaluate.py
 For the signed-out desktop and phone-width workflow checks, install Playwright in a Python environment, install its Chromium browser, then run the browser suite. It opens the public demos and compares the cash table with the Python forecast. To test local previews, set FINANCE_DEMO_URL and SCHOOL_DEMO_URL to their server roots.
 
 ```sh
-python -m pip install playwright
+python -m pip install playwright==1.58.0
 python -m playwright install chromium
 python checks/browser_workflows.py
 python checks/catalogue.py
 python checks/journey.py
 python checks/local_http.py
 ```
+
+
+### Check the downloads against the source
+
+In a clean Git checkout, run `python checks/compare_packs.py` to rebuild the finance packs in a temporary directory and compare their contents with the staged source. The comparison catches missing, extra and outdated files even when the download has a valid checksum.
+
+For the full local browser and evidence checks, use the [matching school revision](https://github.com/mitchell-finance/school-finance-lab/tree/d41ee225e6626ebd849d8d5883a412447b9313ca) in a neighbouring folder named `school-finance-lab`. Install Playwright and Chromium as above and run these commands from the finance checkout.
+
+```sh
+python -m unittest discover -s checks -p test_evidence.py
+python checks/verify_packs.py ../school-finance-lab
+python checks/local_suite.py ../school-finance-lab
+```
+
+The browser checks use fictional records. The [invoice concurrency test](demos/invoice-desk/test_reservation.py) uses two database connections. The [receipt challenge](demos/receipt-review/challenge.mjs) replays known messages through a local classifier. These checks do not measure accuracy on unseen customer data.

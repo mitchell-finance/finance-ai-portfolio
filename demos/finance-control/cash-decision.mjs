@@ -1,29 +1,42 @@
+import {project} from "./projection.mjs";
 const el = id => document.getElementById(id);
 const gbp = n => new Intl.NumberFormat('en-GB', {
   style: 'currency', currency: 'GBP', maximumFractionDigits: 0
 }).format(n);
-const sum = values => Object.values(values).reduce((a, b) => a + b, 0);
-
 function render(c) {
   const plan = c.forecast;
   const timing = Number(el('collection').value);
   const buy = el('buy').checked;
-  const openingDebt = sum(c.schedules.unpaid_customer_invoices);
-  const contractor = Math.round(c.contractor.usd * Number(c.contractor.gbp_per_usd) * 100) / 100;
-  const supplierRun = sum(c.schedules.suppliers) + contractor + c.contractor.transfer_fee_gbp;
-  let cash = c.bank_statement.closing;
-  const weeks = [];
-  for (let week = 1; week <= 13; week++) {
-    const receipts = plan.weekly_new_collections + (week === timing ? openingDebt : 0);
-    let payments = plan.weekly_overheads;
-    if (week === 1) payments += supplierRun + (buy ? plan.annual_tool_offer : 0);
-    if (plan.payroll_weeks.includes(week)) payments += c.ledger.payroll;
-    cash += receipts - payments;
-    weeks.push({week, receipts, payments, cash});
-  }
-
+  const {weeks,profit,draft,fee,contractor,deferred,supplierRun,low,breach} = project(c,timing,buy);
+  const alternate = project(c,timing,!buy);
+  const proposal = el('issued');
+  proposal.hidden=true;
+  proposal.textContent='';
+  const close = c.month + ' · Draft ' + gbp(draft) + ' less ' + gbp(deferred) + ' deferred revenue, ' +
+    gbp(contractor) + ' contractor cost and ' + gbp(fee) + ' bank fee gives ' + gbp(profit) + ' operating result.';
+  const link = gbp(c.ledger.bank) + ' ledger less the bank fee gives ' + gbp(c.bank_statement.closing) +
+    ' opening cash. The ' + gbp(supplierRun) + ' first supplier run includes the contractor and transfer fee.';
+  const other = (buy ? 'Defer instead' : 'Buy instead') + ' · Lowest cash ' + gbp(alternate.low.cash) +
+    ' in week ' + alternate.low.week + (alternate.breach ? '. Below the floor.' : '. Floor protected.');
+  el('compare').textContent=other;
+  el('close').textContent=close+' '+link;
+  el('issue').disabled=false;
+  el('issue').onclick=()=>{
+    proposal.textContent=[
+      'Director’s decision · Fictional case',
+      close,link,
+      (timing ? 'Opening invoices collected in week '+timing : 'Opening invoices unpaid') +
+        ' · '+(buy ? 'Buy in week one' : 'Defer the purchase'),
+      el('decision').textContent,el('risk').textContent,el('lowest').textContent,other,
+      'Controller · confirm cleared funds and daily payroll timing. Founder · authorise spending only after the check.',
+      'Weekly balances do not guarantee funds at the time of payment.',
+    ].join('\n\n');
+    proposal.hidden=false;
+    proposal.focus();
+  };
   const base = 215;
-  const y = value => base - value / 380;
+  const maxCash = Math.max(80000,...weeks.map(w=>w.cash));
+  const y = value => base - value / maxCash * 190;
   const x = index => 51 + index * 54;
   const points = weeks.map((w,i)=>x(i)+','+y(w.cash)).join(' ');
   const dots = weeks.map((w,i)=>
@@ -35,8 +48,6 @@ function render(c) {
     '<text x="0" y="'+(y(plan.floor)-7)+'">30k</text><text x="0" y="'+base+'">£0</text>'+
     '<polyline points="'+points+'" stroke="#174cc2" stroke-width="3" fill="none"/>'+dots+'</svg>';
 
-  const breach = weeks.find(w => w.cash < plan.floor);
-  const low = weeks.reduce((a, b) => a.cash <= b.cash ? a : b);
   el('result').classList.toggle('breach', Boolean(breach));
   el('decision').textContent = breach
     ? (buy ? 'Defer the purchase.' : 'Protect payroll and review collections.')

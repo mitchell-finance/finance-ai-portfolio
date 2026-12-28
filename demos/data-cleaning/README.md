@@ -6,6 +6,8 @@
 
 I built this example with sample supplier records and invented bank-account labels. My starting point is an awkward migration decision: a spelling difference can hide a duplicate, but a shared name can also hide two different businesses.
 
+**[Further test](https://mitchell-finance.github.io/finance-ai-portfolio/demos/data-cleaning/#challenge)** · Approve L1, challenge L2 and L3, then reverse L1. Compare the four fictional invoice links before and after reversal. A spelling match cannot change the legal entity or bank details. Run `node --test challenge.test.mjs` from this folder.
+
 [All finance examples](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)
 
 Optional AI review · Expand a prompt and copy it with the sample records.

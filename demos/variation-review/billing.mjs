@@ -1,4 +1,4 @@
-import {openCase,advance,position,jobBilled} from './workflow.mjs';
+import {openCase,advance,position,jobBilled,collect} from './workflow.mjs';
 const el=id=>document.getElementById(id);
 const money=n=>'£'+n.toLocaleString('en-GB');
 async function load(file){
@@ -11,6 +11,17 @@ async function start(){
   let c=openCase(values);
   const firstTitle=el('title').textContent,firstIntro=el('intro').textContent;
   function render(){
+    el('collect').hidden=c.stage!=='closed';
+    if(c.stage==='closed'){
+      el('retention').checked=el('dispute').checked=true;
+      const update=()=>{
+        const x=collect(c,el('retention').checked,el('dispute').checked);
+        el('collectible').textContent=money(x.outstanding)+' open less '+money(x.retention)+' retained and '+
+          money(x.dispute)+' disputed leaves '+money(x.chase)+' to chase. The site lead owns the evidence. Check the release date before chasing retention.';
+      };
+      el('retention').onchange=el('dispute').onchange=update;
+      update();
+    }
     const pos=position(c), posted=jobBilled(c);
     const next=values['2026-11-03'].available-posted;
     const target=c.invoices.find(row=>row.id==='V17-01');
@@ -22,7 +33,7 @@ async function start(){
       case 'october':
         stage='31 October · Finance review';title='100 metres certified. £5,300 available to bill.';
         intro='The site diary records another ten metres. They still need inspection. Choose whether to post the October invoice or leave it in draft.';
-        rows=[['C1 · 100 metres at £85','£8,500'],['B1 · Previously billed and settled','£3,200'],['October invoice V17-01','£5,300']];
+        rows=[['Submitted · 110 metres at £85','£9,350'],['Awaiting certification','£850'],['C1 · 100 metres at £85','£8,500'],['B1 · Previously billed and settled','£3,200'],['October invoice V17-01','£5,300']];
         buttons=[['post','Post £5,300'],['defer','Keep £5,300 in draft']];break;
       case 'certificate':
         stage='3 November · Commercial manager';title='The final ten metres are certified.';

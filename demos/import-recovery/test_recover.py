@@ -54,3 +54,38 @@ class ImportRecoveryTests(unittest.TestCase):
         with self.assertRaises(sqlite3.IntegrityError):
             recover(self.db, BATCH, self.source)
         self.assertEqual(inspect(self.db, BATCH, self.source)[0], ["S101", "S102", "S103"])
+
+    def test_only_reviewed_mapping_can_be_quarantined_and_replayed_after_restart(self):
+        from contextlib import closing
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from recover import quarantine_mapping
+        with TemporaryDirectory() as folder:
+            path = Path(folder)/'stage.db'
+            with closing(sqlite3.connect(path)) as db:
+                initialise(db)
+                with db:
+                    db.executemany('INSERT INTO staged VALUES (?, ?, ?, ?)',
+                                   [(BATCH, *ROWS[0]), (BATCH, 'S102', 'North', 82500), (BATCH, *ROWS[2])])
+                with self.assertRaises(ValueError):
+                    recover(db, BATCH, self.source)
+                with self.assertRaises(ValueError):
+                    quarantine_mapping(db, BATCH, self.source, approval=None)
+                self.assertEqual(inspect(db, BATCH, self.source), ([], [], ['S102']))
+                quarantine_mapping(db, BATCH, self.source, approval='MAP-02')
+            with closing(sqlite3.connect(path)) as db:
+                self.assertEqual(recover(db, BATCH, self.source), ['S102'])
+            with closing(sqlite3.connect(path)) as db:
+                self.assertEqual(recover(db, BATCH, self.source), [])
+                self.assertEqual(db.execute('SELECT invoice, customer, pence FROM staged ORDER BY invoice').fetchall(), ROWS)
+                self.assertEqual(db.execute('SELECT COUNT(*), SUM(pence) FROM staged').fetchone(), (3, 362500))
+                self.assertEqual(db.execute('SELECT * FROM rejected').fetchall(),
+                                 [(BATCH, 'S102', 'North', 82500, 'MAP-02')])
+
+    def test_mapping_decision_cannot_resolve_an_unrelated_difference(self):
+        from recover import quarantine_mapping
+        self.seed([(BATCH, *ROWS[0]), (BATCH, 'S102', 'East', 82500), (BATCH, *ROWS[2])])
+        with self.assertRaises(ValueError):
+            quarantine_mapping(self.db, BATCH, self.source, approval='MAP-02')
+        self.assertEqual(inspect(self.db, BATCH, self.source), ([], [], ['S102']))
+        self.assertEqual(self.db.execute('SELECT * FROM rejected').fetchall(), [])

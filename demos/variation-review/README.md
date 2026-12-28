@@ -79,3 +79,7 @@ I also check the extracted certified quantity against the signed V17 certificate
 Inspect the [case evidence](evidence.json). The prompts at the top include the sample inputs.
 
 > Trace the measured work through the supporting evidence. Which quantity can be put forward, what remains disputed, and which records support your decision? If evidence is missing, say what you would request.
+
+## Separate retention from overdue debt
+
+Complete either route and test a later collection scenario. Both routes leave £850 outstanding. With £300 retained and £200 under dispute, £350 is collectible after the due date. These illustrative terms affect the call list only. The original documents, cash and invoice totals remain intact.

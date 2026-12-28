@@ -66,3 +66,14 @@ export function advance(c,action) {
   c.history.push(event);
   return true;
 }
+
+// Illustrative later collection terms. These do not change the invoiced value.
+export function collect(c,retained,disputed) {
+  if (c.stage !== "closed") throw Error("Certify, post and allocate first");
+  const outstanding=position(c).jobOpen;
+  const retention=retained ? 300 : 0;
+  const dispute=disputed ? 200 : 0;
+  const chase=outstanding-retention-dispute;
+  if (chase<0) throw Error("Deductions exceed the balance");
+  return {outstanding,retention,dispute,chase};
+}

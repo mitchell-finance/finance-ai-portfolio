@@ -53,6 +53,13 @@ def control(route):
 
 def verify(report, route):
     expected = control(route)
+    if "resolution" in report or "reminders" in report:
+        if route != "negation":
+            raise ValueError("Unexpected dispute")
+        note = "Credit controller · Call note CN-8041 confirms the denial. Keep the £18,450 unallocated and reminders paused until revised signed instructions agree with the bank record."
+        if report.get("events", []).count(note) != 1:
+            raise ValueError("Expected one credit controller handover")
+        expected.update(resolution=note, reminders="paused")
     for key, value in expected.items():
         # Compare JSON types as well as values. A numeric 1 is not an approval.
         if json.dumps(report.get(key), sort_keys=True) != json.dumps(value, sort_keys=True):
@@ -69,4 +76,4 @@ if __name__ == "__main__":
         amount = verify(json.loads(args.report.read_text(encoding="utf-8")), args.route)
     except (ValueError, OSError, AttributeError) as error:
         parser.exit(1, f"Check failed. {error}\n")
-    print(f"Agrees with the sample. Net receivable £{amount / 100:,.2f}.")
+    print(f"Agrees with the sample. Net receivable Â£{amount / 100:,.2f}.")

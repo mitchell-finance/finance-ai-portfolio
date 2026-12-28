@@ -78,3 +78,7 @@ If a £750 job has a £1 authorised invoice, I hold the £749 difference for fin
 Inspect the [case evidence](jobs.json). The prompts at the top include the sample inputs.
 
 > Reconcile completed jobs to billing evidence. Which jobs need action and what would you check before raising another invoice? Identify any amount you cannot substantiate. If evidence is missing, say what you would request.
+
+## Follow the £750 draft through correction
+
+Run the check and try to post D23 before and after correcting S13. S14 belongs to J104. Only S13 supports J103. A later agreed cancellation is a separate fictional scenario. Approve credit CN23 and replay both entries. The register keeps the invoice and one linked credit.
