@@ -6,6 +6,8 @@
 
 A signed amendment puts installation up to £83. A surveyor works on the same project on the same day. Does their rate change too? I built this small pilot to see whether a model could find the applicable clause, respect the phase and work date, and refer an unresolved file to a colleague.
 
+Open **Can a correct price still fail?** under the exercise to compare the saved response with four deliberate changes. The changes are simulations and leave the original response intact.
+
 [All finance examples](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)
 
 Optional AI review · Expand a prompt and copy it with the sample records.
@@ -65,7 +67,7 @@ Case D turns on one day. Both sides have already signed the increase to £90, bu
 
 ## Replay the evaluation
 
-From this folder, run `python evaluate.py`. To try another model, give it the complete contents of `prompt.txt` in a fresh session, save its JSON response and run `python evaluate.py path/to/answer.json`. The evaluator reports each decision and its source coverage separately. Extra same-case citations are permitted. A source ID check cannot judge the quality of an explanation.
+From this folder, run `python evaluate.py`. To try another model, give it the complete contents of `prompt.txt` in a fresh session, save its JSON response and run `python evaluate.py path/to/answer.json`. The evaluator reports each decision and its source coverage separately. I require exactly the governing sources in the key. In case A, £68 is right, but citing both the signed agreement and the unsigned draft fails the evidence check. The report separates incorrect prices, missed referrals and unnecessary referrals. A source ID check cannot judge the quality of an explanation.
 
 These are eight purpose-written cases, one model run and a reference key prepared for the exercise. The files contain short transcribed clauses. Before relying on this for billing I would test complete unseen packs, including scans and missing schedules, against decisions recorded independently by a commercial reviewer. Every suggested rate here is for review. Nothing is posted to a ledger.
 

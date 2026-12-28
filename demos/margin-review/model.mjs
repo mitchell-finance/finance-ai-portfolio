@@ -52,7 +52,11 @@ export function screen(history, values) {
     };
   });
 }
-export function investigate(data, route) {
+// Sensitivity exercise. Leave the original records and reviewed months intact.
+export function investigate(data, route, comparator = "original") {
+  if (!["original", "peak"].includes(comparator)) throw Error("Unknown comparison");
+  const history = data.history.map(row => [...row]);
+  if (comparator === "peak") history[0][2] = 640;
   if (!["same", "other", "pending"].includes(route)) throw Error("Unknown evidence set");
   const [a, b] = data.months.map(month);
   const atOldMix = (b.units * a.gp) / a.units;
@@ -67,7 +71,7 @@ export function investigate(data, route) {
     -b.accrual,
   ];
   if (a.gp + changes.reduce((x, y) => x + y, 0) !== b.gp) throw Error("Unexplained difference");
-  const flags = screen(data.history, [(100 * b.express) / b.units, b.standardCost, b.hours]);
+  const flags = screen(history, [(100 * b.express) / b.units, b.standardCost, b.hours]);
   const accrual = { ...data.costs };
   const invoice = { ...data.invoice };
   if (route === "other") invoice.work = "WO-888";
@@ -83,7 +87,7 @@ export function investigate(data, route) {
     : keys.some((k) => !invoice[k] || !accrual[k])
       ? "Incomplete"
       : "Different records";
-  return { a, b, changes, flags, accrual, invoice, same, status, route };
+  return { a, b, changes, flags, history, comparator, accrual, invoice, same, status, route };
 }
 export function summary(m, decision) {
   if (!["hold", "propose"].includes(decision)) throw Error("Record the finance decision first.");

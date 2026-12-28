@@ -151,8 +151,8 @@ For a credit-control pilot, I’d agree with finance which invoices can be chase
 
 Run the finance checks locally with Python 3.10+ and Node.js 20+.
 
-- **Python:** 156 tests passed across 21 demos using Python 3.13.14. [Portfolio test runner](run_tests.py).
-- **Node.js:** 75 tests passed for the browser logic, invoice controls, migration checks, catalogue and API. [Catalogue checks](checks/exercises.test.mjs).
+- **Python:** 159 tests passed across 21 demos using Python 3.13.14. [Portfolio test runner](run_tests.py).
+- **Node.js:** 81 tests passed for the browser logic, invoice controls, migration checks, catalogue and API. [Catalogue checks](checks/exercises.test.mjs).
 
 From the repository folder, the checks use the standard libraries. The API test starts a temporary local server.
 

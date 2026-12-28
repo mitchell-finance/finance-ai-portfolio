@@ -50,6 +50,20 @@ SL-10 October 8,000 standard units and 2,000 express. SL-11 November 7,800 stand
 
 The permitted release would bring profit to £122,000. At the old margin, November would have earned £165,000. That leaves £43,000 to investigate. The sample savings recover £19,000. A further £3.12 per unit across 11,000 units would reach 30% if demand and costs held steady. Dividing £24,000 by 11,000 understates the required increase because a higher price also increases sales.
 
+## Can an £18,500 cost escape detection?
+
+Open **Can an £18,500 cost escape detection?** and change the first comparison month from zero to 640 premium hours. This is a sensitivity test on fictional history. No November posting changes.
+
+| Overtime check | Original history | With one busy month |
+| --- | ---: | ---: |
+| November hours | 740 | 740 |
+| Mean distance to three nearest months | 593.33 h | 420 h |
+| Alert threshold | 60 h | 493.33 h |
+| Model alert | Yes | No |
+| Cost confirmed by OT-11 | £18,500 | £18,500 |
+
+One previous peak makes November less unusual to this model. The £40,000 reported movement still reconciles. I would keep the enquiry open until Operations can match the shifts to orders. Generate a new paper to see which comparison the board is reading. Changing the comparison clears any earlier draft.
+
 ## What the AI does
 
 A small nearest-neighbour model flags unusual changes in express share, standard cost and premium hours. Each column in the [12 fictional months](records.json) is scored separately, in percentage points, pence or hours. For each measure I compare the average distance to its three closest months with the highest leave-one-out distance in the sample. The model has little history and no seasonal adjustment. It cannot establish a cause.

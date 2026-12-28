@@ -35,24 +35,15 @@ export function ledger() {
   }
   return { list, put };
 }
-export function gaps(records) {
-  return source
-    .filter(
-      (s) =>
-        !records.some(
-          (r) =>
-            r.id === s.id &&
-            r.pence === s.pence &&
-            r.customer === s.customer &&
-            r.version >= s.version,
-        ),
-    )
-    .map((s) => s.id)
-    .concat(
-      records
-        .filter((r) => !source.some((s) => s.id === r.id))
-        .map((r) => r.id),
-    );
+// A total can agree despite a duplicate, a stale version or a misdirected invoice.
+export function gaps(records, expected = source) {
+  const ids = new Set([...expected, ...records].map(row=>row.id));
+  return [...ids].filter(id=>{
+    const matches=records.filter(row=>row.id===id);
+    const original=expected.find(row=>row.id===id);
+    return !original || matches.length!==1 ||
+      ['customer','pence','version'].some(field=>matches[0][field]!==original[field]);
+  });
 }
 export const faults = [
   "Duplicate request",
@@ -63,43 +54,36 @@ export const faults = [
   "Out-of-order update",
 ];
 export function simulation(index) {
-  const db = ledger(),
-    events = [],
-    [a, b, c] = source;
-  function send(r, lost = false) {
-    const [code, msg] = db.put(r);
-    events.push(
-      "PUT /invoices/" +
-        r.id +
-        " · v" +
-        r.version +
-        " · " +
-        r.customer +
-        " → " +
-        (lost ? "timeout, outcome unknown" : code + " " + msg),
-    );
+  const db=ledger(), events=[], trace=[];
+  const expected=source.map(row=>({...row}));
+  const [a,b,c]=source;
+  function record(request,response,attempt) {
+    const id='REQ-'+String(trace.length+1).padStart(2,'0');
+    const stored=db.list().find(row=>row.id===request.id) || null;
+    trace.push({id,attempt,request:{...request},response,stored});
+    events.push(id+' · '+attempt+' · '+request.id+' · v'+request.version+
+      ' · '+request.customer+' → '+response);
+  }
+  function send(row,attempt='PUT',lost=false) {
+    const [code,message]=db.put(row);
+    record(row,lost?'Timeout after write':code+' '+message,attempt);
   }
   send(a);
-  if (index === 1) events.push("S102 missing from outbound batch");
-  else if (index === 2) send({ ...b, customer: "East" });
-  else if (index === 4) events.push("PUT /invoices/S102 → 503 unavailable");
-  else send(b, index === 3);
+  if(index===1)record(b,'Omitted before sending','Source check');
+  else if(index===2)send({...b,customer:'East'});
+  else if(index===4)record(b,'503 unavailable before write','PUT');
+  else send(b,'PUT',index===3);
   send(c);
-  if (index === 0) send(b);
-  if (index === 5) send({ ...b, version: 1, pence: 80000 });
+  if(index===0)send(b,'Duplicate PUT');
+  if(index===5)send({...b,version:1,pence:80000},'Late PUT');
   return {
-    events,
-    list: db.list,
-    recover() {
-      const copy = index === 2 ? { ...b, version: 3 } : b;
-      send(copy);
-      events.push(
-        "GET /invoices → " +
-          db.list().length +
-          " records · " +
-          gaps(db.list()).length +
-          " unmatched",
-      );
+    events, trace, expected, list:db.list,
+    recover(){
+      if(index===2)expected[1].version=3;
+      send(expected[1],index===2 && !trace.some(e=>e.request.version===3)
+        ? 'Approved correction' : 'Retry PUT');
+      const rows=db.list();
+      events.push('GET /invoices → '+rows.length+' records · '+gaps(rows,expected).length+' unmatched');
     },
   };
 }

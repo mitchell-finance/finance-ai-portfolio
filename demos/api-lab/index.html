@@ -9,6 +9,15 @@
 <link rel="stylesheet" href="../../assets/desk.css">
 <script type="module" src="../../assets/contact.mjs"></script>
 <script type="module" src="app.mjs"></script>
+<style>
+.trace ol{padding:0;list-style:none}
+.trace li{padding:12px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:10px;font-size:15px}
+.trace strong{color:#104b99}
+.trace span:last-child{font-weight:650}
+.split dl div.target{border-left:3px solid #2268c3;padding-left:8px}
+.trace pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:700px){.trace li{grid-template-columns:1fr;gap:3px}}
+</style>
 </head>
 <body data-demo="api-lab">
 <header><a class="identity" href="../../">Mitchell Finance</a>

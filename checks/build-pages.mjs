@@ -8,7 +8,8 @@ for (const c of cases.filter((c) => c.group !== 5)) {
   const link = root + file;
   const doc = file + "README.md";
   let text = readFileSync(doc, "utf8");
-  if (exercises[c.id] || ["api-lab", "invoice-desk"].includes(c.id)) {
+  // Keep the hand-built API and first-bill screens intact.
+  if (!["api-lab", "first-bill"].includes(c.id) && (exercises[c.id] || c.id === "invoice-desk")) {
     const src = exercises[c.id] ? "../../assets/exercise.mjs" : "app.mjs";
     writeFileSync(
       file + "index.html",

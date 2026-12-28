@@ -166,6 +166,19 @@ function evidence() {
     .join("");
   const explain = [(v) => fmt(v) + "%", money, (v) => fmt(v) + " h"];
   $("flagCount").textContent = m.flags.filter((f) => f.flag).length + " unusual movements";
+  const overtime = m.flags[2];
+  $("finding").textContent = (m.comparator === "peak"
+    ? "One unusually busy month raises the alert threshold. The overtime flag disappears even though November still exceeds the previous high."
+    : "November’s 740 hours trigger an alert. Try a busier historical month to see how the model responds.") +
+    " The £18,500 cost and £40,000 fall in gross profit stay in the ledger.";
+  $("distance").innerHTML = [
+    ["November distance", overtime.score],
+    ["Alert threshold", overtime.limit],
+  ].map(([label,n]) =>
+    `<div><div class="docline"><span>${label}</span><b>${fmt(n)} h</b></div>
+     <div class="scale" aria-hidden="true"><i style="width:${Math.min(100,n / 7.4)}%"></i></div></div>`
+  ).join("") + "<p>Overtime · " + (overtime.flag ? "Flagged" : "Below the alert threshold") +
+    ". Both bars run from 0 to 740 hours. A flag needs a distance above the threshold.</p>";
   $("model").innerHTML =
     '<div class="cards">' +
     m.flags
@@ -175,7 +188,7 @@ function evidence() {
           ["Express share", "Standard unit cost", "Overtime premium hours"][i] +
           " · " +
           explain[i](f.value) +
-          "</b><p>Previous range " +
+          "</b><p>" + (f.flag ? "Flagged" : "No flag") + " · Previous range " +
           explain[i](f.low) +
           " to " +
           explain[i](f.high) +
@@ -323,7 +336,8 @@ function anomalies() {
       : [],
   );
   return (
-    "<h3>Outside the previous 12 months</h3><p>" +
+    "<h3>Model alerts · " + (m.comparator === "peak" ? "Sensitivity test" : "Original comparison") + "</h3><p>" +
+    (m.comparator === "peak" ? "With 640 premium hours substituted for zero in the first comparison month, overtime no longer triggers an alert. The £18,500 cost remains. " : "") +
     flags.join(" · ") +
     ". The model highlights unusual movements for investigation. It does not assign blame.</p>"
   );
@@ -394,6 +408,7 @@ function paper() {
     g.removeAttribute("role");
     g.removeAttribute("tabindex");
     g.removeAttribute("data-doc");
+    g.removeAttribute("aria-description");
   });
   const figure = document.createElement("figure");
   const caption = document.createElement("figcaption");
@@ -426,6 +441,19 @@ $("review").onclick = (e) => {
   panel();
   if (innerWidth < 961) $("review").scrollIntoView();
 };
+$("dismiss").onclick = () => {
+  $("challengeResult").textContent = "Still open. OP-12 offers an explanation but does not identify the orders. OT-11 confirms the hours only.";
+};
+$("request").onclick = () => {
+  $("challengeResult").textContent = "Investigation stays open. Ask Operations to match shift hours to orders by 5 December and explain any unmatched hours.";
+};
+$("comparison").onchange = () => {
+  const generated = !$("report").hidden;
+  clear();
+  m = investigate(data, $("scenario").value, $("comparison").value);
+  evidence();
+  $("challengeResult").textContent = generated ? "The previous draft has been cleared. Generate a new board paper for this comparison." : "";
+};
 function start() {
   stage = 0;
   decision = null;
@@ -433,6 +461,8 @@ function start() {
   $("sources").open = false;
   $("signals").open = false;
   try {
+    $("comparison").value = "original";
+    $("challengeResult").textContent = "";
     m = investigate(data, $("scenario").value);
     metrics();
     waterfall();
@@ -460,7 +490,8 @@ for (const id of ["plain", "check"])
           accrual: m.accrual,
           documents: docs,
           decision,
-          history: data.history,
+          history: m.history,
+          comparator: m.comparator === "peak" ? "Sensitivity only. First month premium hours changed from 0 to 640." : "Original comparator",
           historyUnits: ["express share percent", "standard cost pence", "overtime hours"],
           assumptions: decision
             ? { unitSavingPence: plan().unitPence, hoursRemoved: plan().hours }

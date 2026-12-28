@@ -81,3 +81,21 @@ test("no negative or excessive assumptions", () => {
   ])
     assert.throws(() => recovery(normal, "hold", ...args));
 });
+test("One previous peak can hide overtime without changing either ledger", () => {
+  const original = structuredClone(data);
+  for (const route of ["same", "other", "pending"]) {
+    const base = investigate(data, route);
+    const peak = investigate(data, route, "peak");
+    assert.deepEqual(peak.flags.map(f => f.flag), [true, true, false]);
+    assert.equal(peak.flags[2].score, 420);
+    assert.ok(peak.flags[2].limit > 493 && peak.flags[2].limit < 494);
+    assert.equal(peak.changes[3], -1850000);
+    assert.equal(peak.b.gp - peak.a.gp, -4000000);
+    assert.deepEqual(peak.changes, base.changes);
+    assert.deepEqual(summary(peak,"hold"), summary(base,"hold"));
+    if (route === "same") assert.deepEqual(summary(peak,"propose"),summary(base,"propose"));
+    else assert.throws(() => summary(peak,"propose"), /matching evidence/);
+  }
+  assert.deepEqual(data,original);
+  assert.throws(() => investigate(data,"same","invalid"), /comparison/);
+});

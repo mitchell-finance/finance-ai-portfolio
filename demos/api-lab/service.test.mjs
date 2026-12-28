@@ -9,7 +9,11 @@ for (const [i, fault] of faults.entries())
     assert.deepEqual(gaps(r.list()), [1, 2, 4].includes(i) ? ["S102"] : []);
     r.recover();
     r.recover();
-    assert.deepEqual(gaps(r.list()), []);
+    assert.deepEqual(gaps(r.list(),r.expected), []);
+    assert.deepEqual(r.list(),source.map(row=>i===2 && row.id==='S102'?{...row,version:3}:row));
+    assert.equal(r.trace.at(-1).response,'200 Already applied');
+    assert.equal(r.trace.length,new Set(r.trace.map(t=>t.id)).size);
+    assert.deepEqual(r.trace.at(-1).stored,r.list()[1]);
     assert.equal(r.list().length, 3);
     assert.equal(r.list()[1].version, i === 2 ? 3 : 2);
   });
@@ -50,4 +54,14 @@ test("ledger agrees with the independent batch fixture", () => {
     source,
     JSON.parse(readFileSync(new URL("batch.json", import.meta.url), "utf8")),
   );
+});
+
+test('reconciliation detects duplicate rows and unauthorised newer versions',()=>{
+  assert.deepEqual(gaps([...source,source[1]]),['S102']);
+  assert.deepEqual(gaps(source.map(r=>({...r,version:r.version+1}))),['S101','S102','S103']);
+  const r=simulation(2);
+  r.recover();
+  assert.equal(r.trace[1].stored.customer,'East');
+  assert.equal(r.trace.at(-1).stored.customer,'South');
+  assert.equal(source[1].version,2);
 });

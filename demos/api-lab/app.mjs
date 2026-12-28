@@ -13,12 +13,24 @@ const explain = [
 ];
 init("api-lab", () => ({
   fault: faults[i],
-  source,
+  source: run?.expected || source,
+  trace: run?.trace,
   ledger: run?.list(),
   events: run?.events,
   policy:
-    "One latest version per invoice. Compare id, amount and customer. The corrected mapping is an authorised v3.",
+    "One latest version per invoice. Compare id, version, amount and customer. The corrected mapping is an authorised v3.",
 }));
+el("intro").textContent="Both systems can show £3,625 while £825 sits against the wrong customer. Check S102 before anyone chases the debt.";
+function tracePanel(){
+  const attempts=run.trace.filter(t=>t.request.id==="S102");
+  return '<article class="trace"><small>S102 · How the ledger changed</small><ol>'+
+    attempts.map(({id,attempt,response,request,stored})=>
+      '<li><strong>'+id+' · '+attempt+'</strong><span>'+request.customer+' · v'+request.version+
+      ' · '+gbp(request.pence)+'</span><span>'+response+'</span><span>In Accounts · '+
+      (stored?stored.customer+' · v'+stored.version+' · '+gbp(stored.pence):'No invoice')+'</span></li>').join('')+
+      '</ol><details><summary>Inspect the simulated requests and responses</summary><pre>'+
+      run.events.join("\n")+'</pre><button id="export" class="secondary">Download the trace</button></details></article>';
+}
 function card(title, records) {
   return (
     "<article><small>" +
@@ -37,7 +49,7 @@ function card(title, records) {
 }
 function render() {
   const records = run?.list() || [],
-    missing = gaps(records);
+    missing = gaps(records,run?.expected);
   draw(
     '<label>Choose an integration fault<br><select id="fault">' +
       faults
@@ -53,9 +65,9 @@ function render() {
         )
         .join("") +
       "</select></label><p>" +
-      explain[i] +
+      (confirmed?"Check the latest version of S102 against the original request below. Repeating it should leave a single £825 invoice.":explain[i]) +
       '</p><div class="split">' +
-      card("01 / Order system", source) +
+      card("01 / Order system", run?.expected || source) +
       card("02 / Finance ledger", records) +
       "</div>" +
       '<div role="status" class="outcome ' +
@@ -64,7 +76,7 @@ function render() {
       (!run
         ? "Ready to send three fictional invoices."
         : missing.length
-          ? "Hold · investigate " +
+          ? i===2 ? "Hold · S102 belongs to South. East could be chased for £825 it does not owe." : "Hold · investigate " +
             missing.join(", ") +
             " before releasing the batch."
           : confirmed
@@ -80,24 +92,31 @@ function render() {
             ? "Approve correction and reconcile"
             : "Replay S102 and reconcile") +
       '</button><button class="secondary" id="reset">Reset</button>' +
-      (run
-        ? "<article><small>Request history · simulated transport</small><pre>" +
-          run.events.join("\n") +
-          "</pre></article>"
-        : "") +
-      "<p>The two systems run in this browser. The optional local HTTP server uses the same ledger rules. No external records change.</p>",
+      (run ? tracePanel() : "") +
+      "<p>This browser simulates the network and runs the matching rules locally. All records are fictional.</p>",
   );
+  document.querySelectorAll(".split dt").forEach(term=>{if(term.textContent.startsWith("S102 "))term.parentElement.classList.add("target")});
   el("fault").onchange = (e) => {
     i = Number(e.target.value);
     reset();
+    el("fault").focus();
   };
-  el("reset").onclick = reset;
+  el("reset").onclick = () => {reset();el("fault").focus();};
+  if(run)el("export").onclick=()=>{
+    const report={scenario:faults[i],expected:run.expected,ledger:records,unmatched:missing,trace:run.trace};
+    const link=document.createElement("a");
+    link.download="fictional-invoice-trace.json";
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  };
   el("act").onclick = () => {
     if (run) {
       run.recover();
       confirmed = true;
     } else run = simulation(i);
     render();
+    el("act").focus();
   };
 }
 function reset() {
@@ -106,7 +125,10 @@ function reset() {
   render();
 }
 render();
-const local = document.createElement("p");
+const local = document.createElement("details");
 local.innerHTML =
-  '<a href="../../packs/api-lab.zip" download>Download the two-system API lab</a> · Extract it and run <code>python demos/api-lab/local.py</code> with Python 3.11+. Open the printed address to try the persistent Commercial and Accounts views.';
+  '<summary>Try real local HTTP requests and restart the ledger</summary>'+
+  '<p><a href="../../packs/api-lab.zip" download>Download the two-system API lab</a>. Extract it and run <code>python demos/api-lab/local.py</code> with Python 3.11+. Open the printed address in your browser.</p>'+
+  '<p>Send the wrong customer in Commercial. Approve the repair in Accounts. Restart with the same folder. Three records should remain across the restart, with S102 at version 3 in both systems.</p>'+
+  '<p>The local Python server stores fictional data in two SQLite files. The outage and lost reply remain simulated. <a href="https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/api-lab/test_local.py">Inspect the concurrent request and restart test</a>.</p>';
 document.querySelector("#workspace").after(local);

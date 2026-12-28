@@ -686,3 +686,32 @@ footer {
     padding: 4px;
   }
 }
+
+/* Place the evidence alongside the bridge. Keep the full details optional. */
+.proof {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,215px),1fr));
+  border-left: 3px solid #1757c8;
+  background:#eaf3fc;
+  gap:12px;
+  padding:14px;
+  font-size:14px;
+}
+.challenge {
+  margin: 0 4% 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.challenge select {
+  display:block;
+  max-width:100%;
+  margin-top:8px;
+}
+#distance { max-width:560px; }
+#distance p { font-size:14px; }
+.scale { height:10px; background:#eaf3fc; }
+.scale i { display:block; height:100%; background:#1757c8; }
+#distance > :nth-child(2) i { background:#0e213b; }
+.choices { display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; }
+#challengeResult:not(:empty) { padding:12px; background:#eaf3fc; }

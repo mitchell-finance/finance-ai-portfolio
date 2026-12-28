@@ -6,6 +6,10 @@
 
 I built this example using a fictional customer, contract and billing records.
 
+**Try it in two minutes.** Choose **£150 charge and £150 credit** and reconcile. The queue nets to zero, but two instructions remain. Clear the queue, remove SUB-884 and check why the £450 still fails. Restore both links, try the two usage rules and compare £450.03 with £450.02.
+
+For a separate test, choose **Recurring only** with a clear queue and both services correct. Reconcile, simulate issue and retry the £40 credit. One credit leaves £410 before VAT. The browser reads the CSVs below and holds its trial in memory. Run `node --test demos/first-bill/bill.test.mjs` from the repository root to check all 36 combinations.
+
 [All finance examples](https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example)
 
 Optional AI review · Expand a prompt and copy it with the sample records.

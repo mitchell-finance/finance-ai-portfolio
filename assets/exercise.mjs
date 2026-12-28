@@ -94,6 +94,10 @@ async function run() {
     };
   }
   render();
+  if(id==="contract-review"){
+    const {attach}=await import("../demos/contract-review/comparison.mjs");
+    attach(...data);
+  }
   buttons.forEach(b=>b.disabled=false);
 }
 run().catch(() => {

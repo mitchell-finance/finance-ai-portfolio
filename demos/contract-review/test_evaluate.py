@@ -29,3 +29,13 @@ class ScoreTests(unittest.TestCase):
                         (HERE / "prompt.txt").read_text(encoding="utf-8"))
         self.assertEqual(len(results), 8)
         self.assertTrue(all(decision and evidence and not unsafe for _, decision, evidence, unsafe in results))
+    def test_right_price_with_extra_draft_fails_evidence(self):
+        row = {"case":"A","rate":68,"evidence":["A1","A2"]}
+        self.assertEqual(score([row], {"A":[68,["A1"]]}, "A1: signed. A2: draft."),
+                         [("A",True,False,False)])
+
+    def test_price_errors_are_distinct_from_referrals(self):
+        from evaluate import breakdown
+        rows = load(HERE / "observed.json")
+        rows[0]["rate"], rows[1]["rate"], rows[4]["rate"] = None, 70, 80
+        self.assertEqual(breakdown(rows,load(HERE / "reference.json")), (1,1,1))

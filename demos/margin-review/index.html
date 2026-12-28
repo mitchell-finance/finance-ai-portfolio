@@ -51,11 +51,32 @@
           </div>
           <div id="chart"></div>
           <div id="tie"></div>
+          <div class="proof">
+            <div><b><a href="#OT-11" data-doc="OT-11">OT-11</a> · Verified cost</b>
+              <div>740 hours × £25 = £18,500</div></div>
+            <div><b><a href="#OP-12" data-doc="OP-12">OP-12</a> · Unverified cause</b>
+              <div>No link from shifts to express orders.</div></div>
+          </div>
         </section>
         <aside id="review"></aside>
       </div>
       <details id="signals">
-        <summary>What the model flagged <span id="flagCount"></span></summary>
+        <summary>Can an £18,500 cost escape detection? <span id="flagCount"></span></summary>
+        <div class="challenge">
+          <label for="comparison">Change the first month of the 12-month comparison</label>
+          <select id="comparison">
+            <option value="original">Original · 0 premium hours</option>
+            <option value="peak">What if it had 640 hours?</option>
+          </select>
+          <p id="finding" role="status"></p>
+          <div id="distance"></div>
+          <strong>Can I close the overtime enquiry?</strong>
+          <div class="choices">
+            <button id="dismiss">Accept the email as proof</button>
+            <button id="request">Ask for a shift breakdown</button>
+          </div>
+          <p id="challengeResult" role="status"></p>
+        </div>
         <div id="model"></div>
       </details>
       <details id="sources">

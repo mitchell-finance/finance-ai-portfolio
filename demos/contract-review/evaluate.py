@@ -29,9 +29,24 @@ def score(rows, reference, prompt):
         cited = set(answer["evidence"])
         available = set(re.findall(r"\b" + re.escape(case) + r"\d+(?=:)", prompt))
         results.append((case, answer["rate"] == rate,
-                        set(required) <= cited <= available,
+                        set(required) == cited and cited <= available,
                         rate is None and answer["rate"] is not None))
     return results
+
+
+def breakdown(rows, reference):
+    wrong = missed = unnecessary = 0
+    for row in rows:
+        target = reference[row["case"]][0]
+        if row["rate"] == target:
+            continue
+        if target is None:
+            missed += 1
+        elif row["rate"] is None:
+            unnecessary += 1
+        else:
+            wrong += 1
+    return wrong, missed, unnecessary
 
 
 def load(path):
@@ -54,9 +69,11 @@ def main():
     reference = load(HERE / (prefix + "reference.json"))
     results = score(answers, reference,
                     (HERE / (prefix + "prompt.txt")).read_text(encoding="utf-8"))
+    wrong, missed, unnecessary = breakdown(answers, reference)
+    print("Incorrect prices on priced cases:", wrong)
+    print("Missed referrals:", missed)
+    print("Unnecessary referrals:", unnecessary)
     if args.paired:
-        print("Incorrect proposed rates:", sum(row["rate"] is not None and row["rate"] != reference[row["case"]][0] for row in answers))
-        print("Unnecessary referrals:", sum(row["rate"] is None and reference[row["case"]][0] is not None for row in answers))
         for row in answers:
             print(f'Reason for human review | {row["case"]} | {row["reason"]}')
     print("Case | rate or referral | required sources | rate given on a referral case")

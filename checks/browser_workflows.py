@@ -72,6 +72,21 @@ def finance_cases(page):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
+def check_contract(page):
+    open_case(page, FINANCE + "/demos/contract-review/")
+    page.get_by_text("Can a correct price still fail?", exact=True).click()
+    for label, finding in [
+        ("Include a draft", "Unsupported citations 1"),
+        ("Use the old rate", "Incorrect prices 1"),
+        ("Guess a price", "Missed referrals 1"),
+        ("Refer a clear case", "Unnecessary referrals 1"),
+        ("Saved response", "8/8 decisions supported"),
+    ]:
+        page.get_by_role("button", name=label, exact=True).click()
+        expect(page.get_by_text(finding)).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def school_cases(page):
     open_case(page, SCHOOL + "/trip-settlement/")
     click(page, "Compare statement")
@@ -107,8 +122,9 @@ if __name__ == "__main__":
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             finance_cases(page)
+            check_contract(page)
             school_cases(page)
             assert not errors, errors
-            print(f"Passed seven workflow checks at {width}px")
+            print(f"Passed eight workflow checks at {width}px")
             context.close()
         browser.close()
