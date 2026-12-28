@@ -3,6 +3,7 @@ const $ = (id) => document.getElementById(id);
 const data = await fetch("records.json")
   .then((r) => r.json())
   .catch((e) => {
+    $("ledgerLoading").hidden=true;
     $("review").textContent = "Records unavailable. Refresh to load the ledger.";
     throw e;
   });
@@ -454,12 +455,11 @@ $("comparison").onchange = () => {
   evidence();
   $("challengeResult").textContent = generated ? "The previous draft has been cleared. Generate a new board paper for this comparison." : "";
 };
-function start() {
+function start(resetPanels = true) {
   stage = 0;
   decision = null;
   clear();
-  $("sources").open = false;
-  $("signals").open = false;
+  if (resetPanels) { $("sources").open = false; $("signals").open = false; }
   try {
     $("comparison").value = "original";
     $("challengeResult").textContent = "";
@@ -468,6 +468,8 @@ function start() {
     waterfall();
     evidence();
     panel();
+    document.querySelectorAll("[data-await-ledger]").forEach(node=>node.disabled=false);
+    $("ledgerLoading").hidden=true;
   } catch (e) {
     $("review").textContent = e.message;
     $("ai").hidden = true;
@@ -512,4 +514,4 @@ for (const id of ["plain", "check"])
       $("feedback").textContent = "Copy the selected text.";
     }
   };
-start();
+start(false);

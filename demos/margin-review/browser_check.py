@@ -4,9 +4,15 @@ from playwright.sync_api import sync_playwright, expect
 
 
 def check(page, url, width):
-    page.goto(url)
+    def delay_ledger(route):
+        page.locator("#signals summary").click()
+        expect(page.locator("#comparison")).to_be_disabled()
+        expect(page.locator("#check")).to_be_disabled()
+        route.continue_()
+    page.route("**/records.json", delay_ledger)
+    page.goto(url, wait_until="domcontentloaded")
     expect(page.locator("#flagCount")).to_have_text("3 unusual movements")
-    page.locator("#signals summary").click()
+    expect(page.locator("#comparison")).to_be_enabled()
     expect(page.locator("#model")).to_contain_text("Standard unit cost")
     plot = "#mobile" if width < 661 else "#chart svg"
     page.locator(plot + " [data-doc='AC-77']").click()

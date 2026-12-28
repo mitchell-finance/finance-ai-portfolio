@@ -19,8 +19,8 @@
           <div>
             <strong>Ask your own AI assistant</strong>
             <p>Copy the evidence for the selected case. Nothing is sent automatically.</p>
-            <button id="plain">Copy explanation prompt</button
-            ><button id="check">Copy independent check</button
+            <button disabled data-await-ledger id="plain">Copy explanation prompt</button
+            ><button disabled data-await-ledger id="check">Copy independent check</button
             ><small id="feedback" role="status"></small
             ><textarea hidden readonly aria-label="Prompt to copy"></textarea>
           </div>
@@ -35,7 +35,7 @@
           <p>Follow the figures from the ledger to the board paper.</p>
         </div>
         <label
-          >Evidence for the £12,000 accrual<select id="scenario">
+          >Evidence for the £12,000 accrual<select disabled data-await-ledger id="scenario">
             <option value="same">Matching work order</option>
             <option value="other">Different work order</option>
             <option value="pending">Missing work reference</option>
@@ -60,11 +60,12 @@
         </section>
         <aside id="review"></aside>
       </div>
-      <details id="signals">
+      <p role="status" id="ledgerLoading">Loading the fictional ledger…</p>
+        <details id="signals">
         <summary>Can an £18,500 cost escape detection? <span id="flagCount"></span></summary>
         <div class="challenge">
           <label for="comparison">Change the first month of the 12-month comparison</label>
-          <select id="comparison">
+          <select disabled data-await-ledger id="comparison">
             <option value="original">Original · 0 premium hours</option>
             <option value="peak">What if it had 640 hours?</option>
           </select>
@@ -72,8 +73,8 @@
           <div id="distance"></div>
           <strong>Can I close the overtime enquiry?</strong>
           <div class="choices">
-            <button id="dismiss">Accept the email as proof</button>
-            <button id="request">Ask for a shift breakdown</button>
+            <button disabled data-await-ledger id="dismiss">Accept the email as proof</button>
+            <button disabled data-await-ledger id="request">Ask for a shift breakdown</button>
           </div>
           <p id="challengeResult" role="status"></p>
         </div>
