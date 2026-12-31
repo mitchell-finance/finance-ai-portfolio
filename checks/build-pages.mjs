@@ -35,7 +35,7 @@ for (const c of cases.filter((c) => c.group !== 5)) {
 <details id="ai"><summary>Review with AI</summary></details>
 <section id="workspace" aria-label="Interactive exercise"></section>
 </main>
-<footer><a href="https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/${doc}">Full workings and tests ↗</a></footer>
+<footer><a href="https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/${doc}">Full workings and tests ↗</a> · <a href="https://mitchellfinance.co.uk/">Mitchell Finance website ↗</a></footer>
 </body>
 </html>\n`,
     );

@@ -15,7 +15,15 @@ with ExitStack() as stack:
         stack.callback(server.shutdown)
         os.environ[name]=f'http://127.0.0.1:{server.server_port}'
     base=os.environ['FINANCE_DEMO_URL']
-    runs=[['checks/journey.py'],['checks/catalogue.py'],['checks/browser_workflows.py']]+[[f'demos/{slug}/browser_check.py',base+'/demos/'+slug+'/'] for slug in ['receipt-review','margin-review']]
+    runs = [
+        ['checks/front_door.py'],
+        ['operations/browser_check.py'],
+        ['checks/journey.py'],
+        ['checks/catalogue.py'],
+        ['checks/browser_workflows.py'],
+        *[[f'demos/{slug}/browser_check.py',base+'/demos/'+slug+'/']
+          for slug in ['receipt-review','margin-review']],
+    ]
     for cmd in runs:
         if len(sys.argv)>2 and not any(part in cmd[0] for part in sys.argv[2:]):continue
         subprocess.run([sys.executable,*cmd],cwd=root,check=True)

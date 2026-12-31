@@ -76,4 +76,4 @@ if __name__ == "__main__":
         amount = verify(json.loads(args.report.read_text(encoding="utf-8")), args.route)
     except (ValueError, OSError, AttributeError) as error:
         parser.exit(1, f"Check failed. {error}\n")
-    print(f"Agrees with the sample. Net receivable Â£{amount / 100:,.2f}.")
+    print(f"Agrees with the sample. Net receivable £{amount / 100:,.2f}.")

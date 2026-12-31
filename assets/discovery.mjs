@@ -3,7 +3,7 @@ import { cases, groups } from "./catalogue.mjs";
 // Search terms describe the evidence a visitor can inspect. Product names
 // point to related work, never to a claim that the simulation is connected.
 const topics = {
-  "migration": "Xero Business Central ERP 4PS finance transformation reconciliation project costs import",
+  "migration": "Xero Business Central ERP finance transformation reconciliation project costs import",
   "margin-review": "board reporting management accounts gross margin variance analysis",
   "invoice-desk": "AI automation machine learning classifier OCR supplier PDF duplicate invoice bank fraud",
   "receipt-review": "AI automation machine learning email classifier receipt reconciliation remittance",
@@ -54,7 +54,9 @@ export function findCases(query, group = -1) {
 // Links outside the catalogue never count towards the number of exercises.
 const context = [
   ["multi agent agents", "Website demonstration · Multi-agent order review", "https://mitchellfinance.co.uk/order"],
-  ["xero business central 4ps erp finance transformation migration", "Project experience · Xero to Business Central", "https://mitchellfinance.co.uk/business-central"],
+  ["multi agent agents ai automation collections credit control operations", "AI finance operations · Review £1.2m of invoices", "operations/"],
+  ["programme transformation group enterprise migration board", "Group transformation · Six companies and three ledgers", "https://mitchellfinance.co.uk/programme"],
+  ["xero business central erp finance transformation migration", "Project experience · Xero to Business Central", "https://mitchellfinance.co.uk/business-central"],
   ["crm lead handoff sql", "Source · SQL handoff check", "https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/lead-handoff/handoff.sql"],
   ["python", "Source · Python migration check", "https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/demos/migration/migration.py"],
   ["finance platform", "In development · Request a private demo", "#availability"],

@@ -94,6 +94,11 @@ def build(school=None, output=None):
             cmd = ("For the persistent API run python demos/api-lab/local.py and open "
                    "http://127.0.0.1:8788/ . See demos/api-lab/README.md.\nTests and browser sample\n" + cmd)
         pack(files, target / (slug + ".zip"), shared + own, cmd + SERVE + folder)
+    operations = [e for e in files if e.startswith("operations/")]
+    if "operations/index.html" not in operations or not any(e.endswith(".test.mjs") for e in operations):
+        raise ValueError("Missing AI operations page or tests")
+    pack(files, target / "operations.zip", shared + ["assets/signal.webp"] + operations,
+         "node --test\n" + SERVE + "operations/")
     pack(files, target / "finance.zip", files, "python run_tests.py\nnode --test\n" + SERVE)
     if school is not None:
         source = indexed_files(school)

@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: mitchell-finance/school-finance-lab
-          ref: d41ee225e6626ebd849d8d5883a412447b9313ca
+          ref: 7b5b1f7f55716972ca99a91d31a4aecbdff2da0c
           path: school
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0

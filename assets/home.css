@@ -313,6 +313,55 @@ body > header a { padding-block: 8px; }
 #catalogue { grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr)); }
 :focus-visible { outline-color:var(--action); }
 header :focus-visible, .bio :focus-visible { outline-color: white; }
+.routes {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  margin-top:24px;
+}
+.routes a {
+  display:flex;
+  flex-direction:column;
+  color:#374d69;
+  border:1px solid var(--rule);
+  text-decoration:none;
+  font-weight:400;
+  padding:0 22px 20px;
+}
+.routes svg {
+  background:linear-gradient(120deg,#051428,#0b3760);
+  margin:0 -22px 20px;
+  width:calc(100% + 44px);
+  stroke:#4e94c8;
+  fill:none;
+  stroke-width:1.7;
+}
+.routes svg rect, .routes svg circle { fill:#09284a; stroke:#94defe; }
+.routes svg g circle { fill:#81d7ff; stroke:#0c528b; }
+.routes svg text { stroke:none; fill:white; text-anchor:middle; font-size:17px; font-weight:650; }
+.routes a:hover, .routes a:focus-visible { border-color:var(--action); }
+.routes h3 { font-size:clamp(23px,2.1vw,28px); }
+.routes b { margin-top:auto; padding-top:18px; color:var(--action); }
+.routes a:hover b { text-decoration:underline; }
+.routes .trace { stroke-dasharray:15 85; stroke:#b2f0ff; stroke-width:3; }
+@media (prefers-reduced-motion:no-preference) {
+  .routes .trace { animation: flow 1.45s linear 3; }
+  .routes a:is(:hover,:focus-visible) .trace { animation: flow .95s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset:-100; } }
+}
+#routes nav { font-size:15px; gap:8px 22px; }
+.outcome { max-width:78ch; color:#374d69; font-size:18px; }
+@media(max-width:900px) {
+  .routes { grid-template-columns:1fr; }
+  .routes a { display:grid; grid-template-columns:31% 1fr; gap:7px 18px; padding:16px; }
+  .routes svg { margin:0; width:100%; grid-row:1/5; align-self:center; }
+  .routes h3, .routes b { margin:0; padding:0; }
+}
+@media(max-width:620px) {
+  .routes a { display:flex; gap:10px; }
+  .routes svg { width:calc(100% + 32px); margin:-16px -16px 6px; max-height:110px; }
+  .outcome { font-size:16px; }
+}
 @media(max-width: 850px) {
   .bio { grid-template-columns:64% 1fr; }
   .signal { width:58%; right:-5%; height:auto; top:auto; object-fit:contain; mask-image:radial-gradient(ellipse 56% 58% at 58% 50%,black 50%,transparent 95%); }

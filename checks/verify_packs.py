@@ -20,6 +20,10 @@ def check(file):
             archive.extractall(base)
         if file.stem == "finance":
             commands = [([sys.executable, "run_tests.py"], base), (["node", "--test"], base)]
+        elif file.stem == "operations":
+            if not (base / "operations" / "index.html").is_file():
+                raise ValueError("Missing AI operations page")
+            commands = [(["node", "--test"], base)]
         elif file.stem == "school-evidence":
             commands = [(["node", "--test", "test.mjs"], base)]
         else:

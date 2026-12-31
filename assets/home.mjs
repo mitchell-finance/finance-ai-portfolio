@@ -88,7 +88,7 @@ assessment(
   "the finance portfolio",
   "https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/",
   "packs/finance.zip",
-  "Sample at least one example from each capability in the attached pack. State which files you could not inspect.",
+  "Inspect operations/ for the classifier, finance controls, review decision and CRM recovery. Compare these with demos/api-lab/ and at least one other finance exercise. Distinguish tested behaviour from assumed production capability. School workflows require a separate pack. The website transformation programme is outside this ZIP. State which files you could not inspect.",
 );
 
 import { calculator } from "./benefit.mjs";

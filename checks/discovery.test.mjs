@@ -27,6 +27,8 @@ test("Separate project and evidence links never inflate the result count", () =>
   for(const q of ["Power BI","Excel","agent","finance platform"]) assert.equal(findCases(q).length,0);
   for(const q of ["Power BI","Excel"]) assert.equal(related(q).length,0);
   assert.equal(related("agent")[0][2],"https://mitchellfinance.co.uk/order");
+  assert.ok(related("AI agents").some(([, , href])=>href==="operations/"));
+  assert.equal(related("group transformation")[0][2],"https://mitchellfinance.co.uk/programme");
   assert.equal(related("finance platform")[0][2],"#availability");
   assert.match(related("Python")[0][2],/migration\.py$/);
   assert.match(related("Xero")[0][2],/business-central$/);
