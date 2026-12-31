@@ -88,6 +88,7 @@ class FinanceTests(unittest.TestCase):
         self.apply('approve send report')
         self.assertTrue(all(r['revision']==2 and not r['key'].startswith('West/') for r in self.remote()))
         self.assertIn('£92,000',self.s['report'][2]['text'])
+        self.assertIn('Spending on materials was £22,000 over budget. Spending on labour was £18,000 over budget.', self.s['report'][3]['text'])
 
     def test_supplier_change_never_treated_as_authorised_cash(self):
         self.apply('run approve')

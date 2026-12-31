@@ -83,11 +83,11 @@
  });
  document.addEventListener('DOMContentLoaded',()=>{
   const bar=document.createElement('div');bar.className='mf-scope';
-  bar.innerHTML='<span>'+pages[page]+'</span><div><a href="#review-work">Review with AI</a><a href="/contact?service=finance-software">Discuss a project</a></div>';
+  bar.innerHTML='<span>'+pages[page]+'</span><div><a href="#review-work">Review with AI</a><a href="/contact?service=general">Discuss a project</a></div>';
   document.querySelector('header').after(bar);
   bar.querySelector('a').onclick=e=>{e.preventDefault();end.scrollIntoView({block:'start'});end.querySelector('button').focus({preventScroll:true})};
   const end=document.createElement('section');end.className='mf-end';end.id='review-work';
-  end.innerHTML='<h2>Could this work in your business?</h2><p>I’m Stephen Mitchell. I build finance software and AI workflows around the systems your team already uses.</p><div><a href="/contact?service=finance-software">Discuss a project</a><a href="/portfolio">Explore my work</a><a href="'+github+'">View the technical evidence</a></div><h3>Review this with your own AI</h3><p>Copy a prompt into your preferred assistant. You can add a project brief or job description before sending it.</p><div id="mf-buttons"></div><p id="mf-feedback" role="status"></p><small>Fictional records. Demo progress stays in this tab for up to 24 hours. Optional OpenAI features use the website’s allowance. <a href="/privacy">Privacy and AI use</a></small>';
+  end.innerHTML='<h2>Could this work in your business?</h2><p>I’m Stephen Mitchell. I build finance software and AI workflows around the systems your team already uses.</p><div><a href="/contact?service=general">Discuss a project</a><a href="/portfolio">Explore my work</a><a href="'+github+'">View the technical evidence</a></div><h3>Review this with your own AI</h3><p>Copy a prompt into your preferred assistant. You can add a project brief or job description before sending it.</p><div id="mf-buttons"></div><p id="mf-feedback" role="status"></p><small>Fictional records. Demo progress stays in this tab for up to 24 hours. Optional OpenAI features use the website’s allowance. <a href="/privacy">Privacy and AI use</a></small>';
   document.body.append(end);
   for(const [id,label] of Object.entries(labels)){
     const btn=document.createElement('button');btn.textContent=label;

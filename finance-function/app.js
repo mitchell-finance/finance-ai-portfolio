@@ -263,6 +263,9 @@ function activity(){
     </section>${integration()}</div>${checklist()}`;
 }
 function board(){
+  const prepare=action('report');
+  if(state.phase==='confirmed' && prepare) return head('Ready to prepare the board report', 'The CRM matches the approved list. Prepare the report to see the cash forecast, outstanding balances and decisions for the board.')+
+    `<div class="row">${button(prepare)}${viewButton('activity','See the evidence')}</div>${checklist()}`;
   if(state.phase!=='reported') return head('Board report on hold','Check the list, approve the current balances and confirm every saved task before preparing the report.')+
     `<div class="row">${link('Continue the review','data-page="overview"','primary')}${viewButton('activity','See the evidence')}</div>${checklist()}`;
   return `<article class="paper">
@@ -322,7 +325,7 @@ async function load(id) {
   q('main').setAttribute('aria-busy','true');
   try {
     state = id ? await api('action',{action:id,revision:state.revision}) : await api('state');
-    render('overview', !!id);
+    render(id==='report' && page==='board' && state.phase==='reported' ? 'board' : 'overview', !!id);
     if(id==='hold') q('.prompt').insertAdjacentHTML('beforeend','<p class="ack">£48,000 remains blocked. Independent callback requested.</p>');
     q('#notice').textContent = state.audit.at(-1)?.event || state.headline;
   } catch (err) {

@@ -19,6 +19,7 @@ for file in src.iterdir():
     if file.suffix=='.html':
         text=text.replace('</head>','<link rel="stylesheet" href="/finance-operations/public.css"><script src="/finance-operations/client.js"></script></head>')
         text=text.replace('<title>','<meta name="description" content="Try Stephen Mitchell’s finance simulation. Review cash, invoices, approvals and AI decisions across six fictional companies."><title>')
+        text=text.replace('/finance-operations/client.js"', '/finance-operations/client.js?v=2"').replace('/finance-operations/app.js"', '/finance-operations/app.js?v=2"')
     if file.name=='assistant.js':text=text.replace('maxlength="420"','maxlength="420"').replace('Your question and relevant fictional records','Your question and a summary of fictional records')
     target='desk.html' if file.name=='index.html' else 'index.html' if file.name=='home.html' else file.name
     (out/target).write_text(text,encoding='utf8')

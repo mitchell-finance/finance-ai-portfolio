@@ -399,7 +399,7 @@ def render(db,s):
             dict(title='Liquidity decision',text=f'{cash_note} {action_note} Friday closes at {gbp(forecast[-1]["value"])} only if North A02 pays £135,000 as promised.'),
             dict(title='Supplier controls',text=f'Bill PB-914 for {gbp(ap["bill"]["amount"])} is excluded from the forecast. {supplier_note} Paying on Thursday would reduce cash to {gbp(low["value"]-ap["bill"]["amount"])}.'),
             dict(title='June margin',text=f'Gross profit is {gbp(pnl["actual"])} against a budget of {gbp(pnl["expected"])}. '
-                 + ' '.join(f'{name} is {gbp(actual-plan)} over budget.' for name,plan,actual in pnl['lines'] if actual>plan)
+                 + ' '.join(f"Spending on {name.lower()} was {gbp(actual-plan)} over budget." for name,plan,actual in pnl['lines'] if actual>plan)
                  + ' Ask Commercial to verify prices and hours.' ),
             dict(title='Month-end decision',text=f'Keep consolidation open. East must confirm the {gbp(difference)} service charge IC-32 recorded by North. No balancing entry has been posted.')
         ]

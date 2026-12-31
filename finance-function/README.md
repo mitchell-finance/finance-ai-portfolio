@@ -56,7 +56,7 @@ The payment investigation uses local parsing and six software steps. With consen
 2. **Inspect the £48,000 supplier payment.** The order and delivery agree. The new bank details do not. Quarantine the change. The callback is a fictional instruction.
 3. **Approve internal tasks** then add the £60,000 receipt. West drops off the list. Approval expires. Check the three remaining balances and approve again.
 4. **Simulate a lost reply.** Look in Activity. The CRM saved three tasks but Finance has no confirmation. Recover, retry and check there are still three worth £240,000.
-5. **Prepare the board report.** Check why the £18,000 mismatch keeps consolidation open. Print to PDF or download the evidence. The stand-alone check below verifies the numbers and references.
+5. **Prepare the board report.** Once the CRM matches the approved list, select **Board report** and then **Prepare board report**. Check why the £18,000 mismatch keeps consolidation open. Print to PDF or download the evidence. The stand-alone check below verifies the numbers and references.
 
 ```sh
 python verify.py finance-evidence.json

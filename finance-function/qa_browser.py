@@ -167,7 +167,10 @@ def check_browser(browser, args, width):
     assert lost["integration"]["tasks"] == replay["integration"]["tasks"]
     assert replay["integration"]["confirmed"] and len(replay["integration"]["attempts"]) == 3
     layout("confirmed")
+    go("board")
+    expect(page.locator("#content h1")).to_have_text("Ready to prepare the board report")
     final = action("report", "reported")
+    expect(page.locator("#content h1")).to_have_text("Board update")
     reconcile(final, True)
     go("activity")
     layout("activity", True)
