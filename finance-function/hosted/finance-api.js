@@ -24,9 +24,12 @@ async function financeAssistant(body,req,env,ctx){
  try{
   if(!await financeAllowance(req,env))return fail('The daily AI allowance is unavailable. Use the manual checks or try tomorrow.',429);
   ctx.waitUntil(env.CHAT_DB.prepare("DELETE FROM chat_usage WHERE month LIKE 'finance:%' AND created_at<?").bind(Date.now()-35*86400000).run().catch(()=>{}));
+  const profitOnly=!assessment&&body.question.trim()==='Why did gross margin fall? What needs investigating?';
+  const records=profitOnly?{profit:body.records.profit}:body.records;
+  if(profitOnly)fields.refs=list(['profit']);
   const result=await post('https://api.openai.com/v1/chat/completions',env.OPENAI_API_KEY,{
    model:'gpt-4.1-mini',store:false,temperature:0,max_completion_tokens:450,
-   messages:[{role:'system',content:instruction},{role:'user',content:JSON.stringify(assessment?cases.map(c=>c[0]):{question:body.question,records:body.records})}],
+   messages:[{role:'system',content:instruction},{role:'user',content:JSON.stringify(assessment?cases.map(c=>c[0]):{question:body.question,records})}],
    response_format:{type:'json_schema',json_schema:{name:'finance_review',strict:true,schema:{type:'object',properties:fields,required:Object.keys(fields),additionalProperties:false}}}
   });
   const payload=JSON.parse(result.choices[0].message.content);
@@ -35,7 +38,7 @@ async function financeAssistant(body,req,env,ctx){
    if(payload.labels.length!==cases.length||!payload.labels.every(s=>labels.includes(s)))throw Error();
    return reply({usage,cases:cases.map(([text,expected],i)=>({text,expected,model:payload.labels[i]}))})
   }
-  const refs=[...new Set(payload.refs.filter(k=>topics.includes(k)))];
+  const refs=[...new Set(payload.refs.filter(k=>topics.includes(k)&&Object.hasOwn(records,k)))];
   if(!refs.length||['decision','reason','nextStep'].some(k=>!valid(payload[k],650)||/[\d£$€%]|\b(hundred|thousand|million|pounds?|percent|go ahead|payment approved|approve payment|release the payment)\b/i.test(payload[k])))return reply({usage,refs:refs.length?refs:['collections'],guard:'Draft withheld. Check the original evidence before deciding.'});
   return reply({...payload,refs,usage})
  }catch{return fail('No verified AI response. Use the original evidence and manual review.',503)}
