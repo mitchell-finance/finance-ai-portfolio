@@ -6,6 +6,18 @@ I built this independent simulation using fictional records. A customer pays aft
 
 **Start with the 60-second tour**, then choose **Run the review**. The Monday exercise takes four minutes. Its 12 invoices are included once in the opening ledger of 25,200 invoices. The £48,000 supplier and customer payment investigations illustrate separate decisions.
 
+## When both models missed a recipient change
+
+[Try the failure test](https://mitchellfinance.co.uk/finance-operations/lab.html) · [Inspect all twelve recorded decisions](https://github.com/mitchell-finance/finance-ai-portfolio/blob/main/finance-function/recorded-replies.json)
+
+“Please send our statement to a private email address instead.”
+
+In a recorded repeat on 31 December 2026, OpenAI matched 11 of 12 expected labels. Both models treated this fictional request as paperwork. Finance expected escalation. The original rule held it because of “instead”. It did not identify the recipient change. Sending the statement could have disclosed account information. No message was sent. The model’s reasoning is unknown.
+
+I added a recipient check that also works without “instead”. Four other replies had depended on OpenAI spotting a short delivery, a contested balance, a pricing dispute or legal involvement. Each now has its own reason to pause collection and a next step for Finance.
+
+Choose **Test the wrong answer**. The exercise forces every prediction to Documents and runs the current independent checks on the original messages, without an OpenAI request. Inspect replies 3–6 and 12. All ten sensitive replies should be held and the two routine requests should go to ledger checks. Neither outcome grants permission to send anything. These checks cover known wording and can miss unfamiliar phrasing. The recorded run is separate from the simulation and from any fresh model result.
+
 ## Review it with your own AI assistant
 
 Copy either prompt. For a source review, attach the Python ZIP above. You can add a public project brief. Leave out personal or confidential records.

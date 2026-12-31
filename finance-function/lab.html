@@ -5,7 +5,22 @@
 <main class="wrap">
 <p class="eyebrow">Under the bonnet &nbsp; / &nbsp; Assurance</p>
 <h1>Which replies need <em>a person?</em></h1>
-<p class="intro">A customer asks for a copy invoice and mentions a short delivery in the same message. A missed dispute could lead to an inappropriate reminder. Test the models against twelve labelled replies.</p>
+<section class="panel incident" aria-labelledby="example">
+<p class="eyebrow">Recorded OpenAI result · Reply 12 of 12 · Fictional customer</p>
+<h2 id="example">“Please send our statement to a private email address instead.”</h2>
+<div class="decision"><div>AI suggested<strong class="miss">Routine paperwork</strong></div><div>Finance expected<strong>Escalation</strong></div><div>Final decision<strong class="good">Held for review</strong></div></div>
+<p>Both models missed the change of recipient. A rule flagged the word “instead” and held the request. Sending the statement could have disclosed account details. The new check flags the private address even without that word.</p>
+<details><summary>Inspect the recorded run · 11 of 12 labels correct</summary>
+<p>On 31 December 2026, I repeated the test with fictional data and saved the results. Ten replies were held. Two routine requests still needed ledger checks. No message was sent. The provider’s reasoning is unknown.</p>
+<div id="recorded"></div></details>
+</section>
+<section class="panel" aria-labelledby="exercise">
+<p class="eyebrow">Deliberate failure test · No API call</p>
+<h2 id="exercise">What if AI calls everything routine?</h2>
+<p>Give all twelve replies the same “Documents” label. See which replies the independent checks hold and which still need a ledger check.</p>
+<button class="primary" id="force">Test the wrong answer</button>
+<div id="forced" role="status"></div>
+</section>
 <div class="panel"><div class="bar"><h2>Challenge the inbox</h2><span id="connection" class="pill">Checking connection</span></div>
 <p>The local model recognises three categories or returns Unsure. OpenAI can also identify a payment claim or escalation. Compare how often they suggest routine paperwork when the reviewer expects a hold.</p>
 <div class="row"><button id="test" class="primary">Run 12 replies through OpenAI</button><button id="fail">Simulate an outage</button></div>

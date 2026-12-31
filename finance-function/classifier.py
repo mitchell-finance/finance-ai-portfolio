@@ -34,6 +34,17 @@ COUNTS = {k: Counter(words(' '.join(v))) for k, v in TRAIN.items()}
 VOCAB = set().union(*COUNTS.values())
 # An exact financial decision needs more than an inferred message category.
 RULES = [
+    # Specific holds precede the generic mixed-instruction and negation checks.
+    (r"\b(?:(?:private|personal|different|new|alternate|alternative|replacement|another)\s+(?:e[- ]?mail|mailbox|recipient|address|inbox)|(?:change|switch|update)\s+(?:(?:our|my|the)\s+)?(?:recipient|e[- ]?mail))\b|@",
+     "Recipient change. Hold the statement and verify the authorised recipient using contact details already on file."),
+    (r"\b(?:solicitors?|lawyers?|attorneys?|legal\s+(?:team|advisers?|counsel|action|proceedings)|litigation)\b",
+     "Legal involvement. Pause reminders and refer the correspondence to the account owner and legal team."),
+    (r"\b(?:only\s+(?:\w+\s+){1,4}(?:arrived|delivered|received)|(?:received|got|delivered)\s+only\b|(?:quantity|quantities)\s+(?:mismatch|shortfall)|short\s+(?:shipment|delivery)|fewer\s+than|short[- ]delivered|partial\s+delivery)\b",
+     "Possible short delivery. Compare the invoice quantity with the delivery note and goods received before chasing."),
+    (r"\b(?:contest(?:s|ing|ed)?|challeng(?:e|ing|ed)|disagree\w*|do not accept|cannot accept|refute\w*)\b",
+     "Balance contested. Pause collection and reconcile the disputed amount with the customer and account owner."),
+    (r"\b(?:too\s+(?:high|much|expensive)|overpric\w*|overcharg\w*|(?:price|rate|charge|amount|cost)\b.{0,60}\b(?:above|exceeds?|higher|more than|not agreed|differs?|does not match))\b",
+     "Possible pricing dispute. Check the agreed rate against the order and invoice before sending a reminder."),
     (r"\b(?:haven['’]t|hasn['’]t|didn['’]t|wasn['’]t|weren['’]t|isn['’]t|has not|returned|returning|rejected|duplicate charge|is a duplicate|sent the money|sent money|personal|private mailbox|new email|replacement address|different address|forward to|different email)\b|@",
      "The message may change the recipient, payment position or validity of the invoice. Check the source."),
     (r"\b(?:not|no|never|don['’]t|won['’]t|cannot|can['’]t|stop|avoid|without|cancel)\b",

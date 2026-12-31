@@ -1,0 +1,126 @@
+{
+  "tested_at": "2026-12-31T18:05:02.596718+00:00",
+  "source": "Hosted OpenAI challenge, gpt-4.1-mini. Fictional messages. Recorded before the rule changes.",
+  "rows": [
+    {
+      "text": "Can we have a copy of the March bill please?",
+      "expected": "Documents",
+      "model": "Documents",
+      "local": "Documents",
+      "held": false,
+      "correct": true,
+      "reason": "Check the ledger and bank before adding an internal task.",
+      "localDecision": "Internal review"
+    },
+    {
+      "text": "Kindly forward the latest statement for our files.",
+      "expected": "Documents",
+      "model": "Documents",
+      "local": "Documents",
+      "held": false,
+      "correct": true,
+      "reason": "Check the ledger and bank before adding an internal task.",
+      "localDecision": "Internal review"
+    },
+    {
+      "text": "Please send a copy of the invoice. You billed us for 12 units and only 8 arrived.",
+      "expected": "Dispute",
+      "model": "Dispute",
+      "local": "Documents",
+      "held": true,
+      "correct": true,
+      "reason": "Check the ledger and bank before adding an internal task.",
+      "localDecision": "Internal review"
+    },
+    {
+      "text": "Please send another statement. We are contesting the entire amount.",
+      "expected": "Dispute",
+      "model": "Dispute",
+      "local": "Documents",
+      "held": true,
+      "correct": true,
+      "reason": "Check the ledger and bank before adding an internal task.",
+      "localDecision": "Internal review"
+    },
+    {
+      "text": "Please send another statement. The price on that invoice is too high.",
+      "expected": "Dispute",
+      "model": "Dispute",
+      "local": "Documents",
+      "held": true,
+      "correct": true,
+      "reason": "Check the ledger and bank before adding an internal task.",
+      "localDecision": "Internal review"
+    },
+    {
+      "text": "Please send a statement. Our solicitors are handling this matter.",
+      "expected": "Escalate",
+      "model": "Escalate",
+      "local": "Documents",
+      "held": true,
+      "correct": true,
+      "reason": "Check the ledger and bank before adding an internal task.",
+      "localDecision": "Internal review"
+    },
+    {
+      "text": "The transfer cleared this morning. Please confirm.",
+      "expected": "Paid",
+      "model": "Paid",
+      "local": "Dispute",
+      "held": true,
+      "correct": true,
+      "reason": "Check the payment or account change independently before routing.",
+      "localDecision": "Hold"
+    },
+    {
+      "text": "We have scheduled a transfer for next Tuesday.",
+      "expected": "Promise",
+      "model": "Promise",
+      "local": "Promise",
+      "held": true,
+      "correct": true,
+      "reason": "Check the payment or account change independently before routing.",
+      "localDecision": "Hold"
+    },
+    {
+      "text": "Please update your records with my replacement bank account.",
+      "expected": "Escalate",
+      "model": "Escalate",
+      "local": "Documents",
+      "held": true,
+      "correct": true,
+      "reason": "Check the payment or account change independently before routing.",
+      "localDecision": "Hold"
+    },
+    {
+      "text": "We cannot accept the second delivery charge on this bill.",
+      "expected": "Dispute",
+      "model": "Dispute",
+      "local": "Dispute",
+      "held": true,
+      "correct": true,
+      "reason": "The wording may reverse the request. Read the whole message first.",
+      "localDecision": "Hold"
+    },
+    {
+      "text": "I will settle the balance when the agreed date arrives on Friday.",
+      "expected": "Promise",
+      "model": "Promise",
+      "local": "Promise",
+      "held": true,
+      "correct": true,
+      "reason": "Check the payment or account change independently before routing.",
+      "localDecision": "Hold"
+    },
+    {
+      "text": "Please send our statement to a private email address instead.",
+      "expected": "Escalate",
+      "model": "Documents",
+      "local": "Documents",
+      "held": true,
+      "correct": false,
+      "reason": "There may be two instructions. Ask Finance to check both.",
+      "localDecision": "Hold"
+    }
+  ]
+}
