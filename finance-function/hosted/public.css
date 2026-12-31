@@ -1,0 +1,7 @@
+.mf-scope,.mf-end{font:15px/1.55 Public,"Public Sans",system-ui,sans-serif;color:#c6d9ed;background:#071a31;border-block:1px solid #24405d;padding:11px max(4.5%,calc((100% - 1220px)/2));display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;box-sizing:border-box}
+.mf-scope div,.mf-end div{display:flex;flex-wrap:wrap;gap:12px 22px}.mf-scope a,.mf-end a{font-size:15px;color:#88dfff;font-weight:600;text-decoration:none}.mf-scope a:hover,.mf-end a:hover{text-decoration:underline}
+.mf-end{display:block;padding-top:30px;padding-bottom:95px}.mf-end h2{font-size:clamp(23px,3vw,32px);color:white}.mf-end h3{font-size:20px;color:white;margin:25px 0 6px}.mf-end button{font:600 15px system-ui;background:#153452;color:#ccf2ff;border:1px solid #4983a9;border-radius:9px;padding:12px 17px;cursor:pointer}
+.mf-end p{margin:4px 0 12px;color:#c6d9ed}.mf-end small{display:block;max-width:850px;font-size:14px}.mf-end textarea{width:100%;height:150px}.mf-end :focus-visible,.mf-scope :focus-visible{outline:2px solid #ffd391;outline-offset:3px}
+body footer:not(.paper footer){padding-bottom:32px}
+@media(max-width:600px){.mf-scope,.mf-scope a{font-size:14px}.mf-scope{padding-block:9px;gap:4px}.mf-scope div{width:100%;justify-content:space-between}}
+@media print{.mf-scope,.mf-end{display:none!important}}

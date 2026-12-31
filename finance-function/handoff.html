@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Payment investigation · Mitchell Finance</title>
+<link rel="stylesheet" href="/enterprise.css">
+<link rel="stylesheet" href="/handoff.css">
+<script defer src="/handoff.js"></script>
+<script defer src="/assistant.js"></script>
+</head>
+<body>
+<div id="ops">
+<a class="skip" href="#message">Skip to the message</a>
+<header><div class="frame line">
+<a class="logo" href="/"><svg width="31" height="28" viewBox="0 0 36 32" aria-hidden="true"><path fill="#81d7ff" d="M1 29V3h7v26zM13 29V11h7v18z"/><path fill="#fff" d="M25 29V3h10v7h-3v19z"/></svg>Mitchell Finance</a>
+<span class="sub">Payment investigation</span><span class="chip">Fictional data</span>
+<div class="end line"><a href="/enterprise.html#ledger">Group case</a><a href="/">← Home</a></div>
+</div></header>
+<main class="frame">
+<div class="lead"><div><div class="brow">Cash allocation &nbsp; / &nbsp; Separate customer case</div><h1>Where’s the missing £1,200?</h1>
+<p>One payment covers four invoices. Check the customer’s explanation against the bank and decide what Finance should do about the difference.</p></div><button class="outline" id="reset">Restart case</button></div>
+<div id="ops-banner" role="alert"></div>
+<div id="ops-note" role="status"></div>
+<div class="cols">
+<section class="box hero"><div class="line"><h2>Customer email</h2><span class="chip">Editable example</span></div>
+<form id="investigate">
+<label for="message">Try the original message or change a figure to test the controls.</label>
+<textarea id="message" required rows="5" maxlength="500" placeholder="Loading the fictional customer’s message…"></textarea>
+<div class="line tricks"><button class="text" type="button" data-choice="original">Original</button><button class="text" type="button" data-choice="amount">Change deduction</button><button class="text" type="button" data-choice="ref">Change invoice</button></div>
+<div id="ai-choice"></div>
+<div class="line"><button class="cta" id="run" disabled>Investigate payment →</button></div>
+</form></section>
+<section class="box" id="source" aria-label="Bank and invoice evidence"></section>
+</div>
+<section id="flow" tabindex="-1"></section>
+<section id="result"></section>
+<section id="history"></section>
+</main>
+<footer class="frame"><a href="/">← Return to the finance function</a><span>Independent simulation · No customer contact or ledger posting.</span></footer>
+</div>
+</body></html>

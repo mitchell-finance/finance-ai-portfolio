@@ -10,6 +10,14 @@ I’m Stephen Mitchell, a Finance Director and software developer. I lead financ
 
 These are independent demonstrations with fictional data. Each starts with a business decision. You can try them without signing in.
 
+### [Six companies. You lead Finance.](https://mitchellfinance.co.uk/finance-operations/)
+
+A customer pays after approval. A supplier changes its bank details. Thursday’s tax bill falls before Friday’s promised receipt. Start with the 60-second tour, then decide what to hold and what to tell the board. The 12 review invoices sit inside a ledger of 25,200 fictional invoices.
+
+[Inspect the source and AI review prompts](finance-function/README.md) · [Download the Python application and tests](https://github.com/mitchell-finance/finance-ai-portfolio/raw/refs/heads/main/finance-function/finance-function.zip)
+
+### Explore one decision
+
 - **[Lead a group transformation](https://mitchellfinance.co.uk/programme)** — The fictional group has £150m in annual turnover. Plan an 18-month change across six companies and three ledgers with a £2.5m budget. Defend your recommendation to the board.
 - **[Run AI finance operations](https://mitchell-finance.github.io/finance-ai-portfolio/operations/)** — Review £1.2m of invoices with four agents. Challenge the classification, approve internal tasks and recover a lost CRM response.
 - **[Test a finance integration](https://mitchell-finance.github.io/finance-ai-portfolio/demos/api-lab/)** — Simulate six API faults and check each recovered invoice against the source.
@@ -163,7 +171,7 @@ For a credit-control pilot, I’d agree with finance which invoices can be chase
 
 For a local run I recommend Python 3.13 and Node.js 22. See the [latest automated checks](https://github.com/mitchell-finance/finance-ai-portfolio/actions/workflows/tests.yml) for the exact revision tested.
 
-- **Python:** 164 tests passed across 21 demos using Python 3.13.14. [Portfolio test runner](run_tests.py).
+- **Python:** The [portfolio test runner](run_tests.py) runs the 21 catalogue suites and, with Python 3.11 or later, the [finance function](finance-function/README.md). The runner prints the test count for your download.
 - **Node.js:** `node --test` discovers the [AI operations checks](operations/operations.test.mjs), browser logic, invoice controls, migration checks, [catalogue](checks/exercises.test.mjs) and API. The runner prints totals for the version you download.
 
 From the repository folder, the checks use the standard libraries. The API test starts a temporary local server.

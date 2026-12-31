@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What if Friday’s cash slips? · Mitchell Finance</title>
+<link rel="stylesheet" href="/treasury.css"><script defer src="/treasury.js"></script>
+<script defer src="/assistant.js"></script></head>
+<body>
+<header><div class="wrap strip"><a href="/desk.html">← Finance operations</a><span>Mitchell Finance <i>/</i> Treasury</span></div></header>
+<main class="wrap">
+<p class="eyebrow">Cash planning &nbsp; / &nbsp; Fictional group</p>
+<h1>Can we rely on Friday’s £135,000?</h1>
+<p class="intro">North’s customer has promised to pay. Test a late payment against the £100,000 minimum bank balance. Your assumptions stay here and leave the ledger unchanged.</p>
+<div id="error" role="alert"></div>
+<div class="grid">
+<section class="plot">
+<div class="title"><h2>Closing bank balance</h2><span>GBP</span></div>
+<div class="legend"><span>● &nbsp;On time</span><span>◆ &nbsp;Delayed</span><span>– – &nbsp;Minimum</span></div>
+<div id="graph"></div>
+<div class="figures"><div>Thursday low<strong id="low">…</strong></div><div>Paid on Friday<strong id="best">…</strong></div><div>Delayed<strong id="worst">…</strong></div></div>
+</section>
+<section class="controls">
+<p class="eyebrow">North &nbsp; / &nbsp; A02 &nbsp; / &nbsp; Invoice 1069</p>
+<h2>Change the assumptions</h2>
+<label for="kept">Previous promises kept <output id="k" for="kept">3 of 5</output></label>
+<input id="kept" type="range" min="0" max="5" value="3" step="1">
+<div class="measure"><strong id="odds">…</strong><div><b id="count">Checking past payments</b><br>among 15 similar promises</div></div>
+<label class="toggle"><input id="bill" type="checkbox"><span>Include the blocked £48,000 on Thursday<small>Stress test only. The supplier’s bank change stays blocked.</small></span></label>
+<button id="reset">Reset assumptions</button>
+</section></div>
+<section class="decision" aria-live="polite"><p class="eyebrow">Treasury recommendation</p><h2 id="decision">Checking the forecast…</h2><p id="explain"></p></section>
+<details><summary>Check the forecast, model and source records</summary>
+<h3>From the bank to Friday</h3><div id="rows"></div>
+<h3>How reliable is this estimate?</h3>
+<p>We compare the invoice amount, overdue days and assumed payment history with 180 fictional promises. The percentage is the share of the 15 closest examples paid on time. This model cannot tell you whether this customer will pay.</p>
+<p id="score"></p>
+<p>The last 60 examples were set aside for this test. The data is synthetic and deliberately contains a pattern. Before using a model like this, test it on later transactions from your own business.</p>
+<p><a href="/promises.csv" download>Download all 240 examples ↓</a> &nbsp; <a id="json" download="treasury.json" href="/api/treasury?kept=3">Download this analysis ↓</a></p>
+<div id="peers"></div>
+</details>
+<footer><a href="/desk.html">← Return to the finance desk</a><span>Independent demonstration · No bank connection</span></footer>
+</main></body></html>

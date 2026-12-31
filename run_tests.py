@@ -19,6 +19,8 @@ print(count)
 def main():
     total = 0
     folders = sorted(p for p in (ROOT / "demos").iterdir() if p.is_dir() and not p.name.startswith("."))
+    if sys.version_info >= (3, 11):
+        folders.append(ROOT / "finance-function")
     for folder in folders:
         result = subprocess.run([sys.executable, "-c", CHILD], cwd=folder,
                                 stdout=subprocess.PIPE, text=True)

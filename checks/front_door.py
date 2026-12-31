@@ -9,6 +9,7 @@ programme = "https://mitchellfinance.co.uk/programme"
 
 def check(page):
     page.goto(home)
+    expect(page.locator('.bio .button')).to_have_attribute('href','https://mitchellfinance.co.uk/finance-operations/')
     expect(page.locator("#catalogue a")).to_have_count(25)
     expect(page.locator("#work")).to_contain_text("10 working days, down from 20")
     page.keyboard.press("Tab")

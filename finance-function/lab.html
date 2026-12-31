@@ -1,0 +1,26 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI assurance · Mitchell Finance</title><link rel="stylesheet" href="/home.css"><link rel="stylesheet" href="/lab.css">
+<script defer src="/lab.js"></script><script defer src="/assistant.js"></script></head>
+<body><header><div class="wrap bar"><a href="/" class="brand">← Mitchell Finance</a><nav><a href="/enterprise.html#network">Connections</a><a href="/desk.html">Morning review</a></nav><span class="pill">Fictional data</span></div></header>
+<main class="wrap">
+<p class="eyebrow">Under the bonnet &nbsp; / &nbsp; Assurance</p>
+<h1>Which replies need <em>a person?</em></h1>
+<p class="intro">A customer asks for a copy invoice and mentions a short delivery in the same message. A missed dispute could lead to an inappropriate reminder. Test the models against twelve labelled replies.</p>
+<div class="panel"><div class="bar"><h2>Challenge the inbox</h2><span id="connection" class="pill">Checking connection</span></div>
+<p>The local model recognises three categories or returns Unsure. OpenAI can also identify a payment claim or escalation. Compare how often they suggest routine paperwork when the reviewer expects a hold.</p>
+<div class="row"><button id="test" class="primary">Run 12 replies through OpenAI</button><button id="fail">Simulate an outage</button></div>
+<p class="caption">One API call per batch. No customer messages sent. The outage test uses no API credit.</p>
+<p id="note" role="status"></p><div id="pred"></div></div>
+<div class="panel"><h2>Session activity</h2><p>Last 50 runs in this preview session, including questions asked in other workspaces. Refresh to see new results.</p>
+<div id="metrics" class="grid"></div><p class="caption">Indicative USD cost from returned tokens at $0.40 input and $1.60 output per million. Excludes discounts and any usage we couldn’t measure. Check actual billing separately.</p>
+<details><summary>Inspect requests, response times and outcomes</summary><div id="trace"></div></details></div>
+<div class="panel"><h2>Would the team approve the pilot?</h2><p>For this exercise, a single missed sensitive message stops the pilot. A clean run on twelve messages still needs testing against a larger, independently labelled sample. Nothing here authorises collection or payment.</p>
+<div id="base"></div><a href="/api/evaluation">Download the 30-message local challenge set ↓</a></div>
+<section class="panel"><h2>Follow the software</h2>
+<details open><summary>Architecture and responsibilities</summary><div class="flow"><span>Browser<br><small>Fictional records</small></span>→<span>Python API<br><small>Session and roles</small></span>→<span>Finance database<br><small>SQLite</small></span>→<span>Local CRM<br><small>HTTP + SQLite</small></span></div>
+<p>Ask Finance uses OpenAI to select relevant sources and draft a qualitative answer. The server supplies the numerical evidence. The assistant has read-only access. A response with digits in its prose or missing references is withheld. A person must still check its interpretation.</p>
+<a href="/enterprise.html#network">Trace individual interfaces →</a></details>
+<details><summary>Inspect the AI instructions and limits</summary><p>Use only the supplied sources. Separate confirmed records from assumptions. Show a decision, reason and next check. Never approve, send or post. The model cannot execute SQL. Contact and supplier actions stay outside its authority.</p><p>Questions and relevant fictional evidence go to OpenAI on request. API requests set store to false. Keep real client records out of this demo. The lab saves timing, usage and test labels locally. Browser roles simulate separation of duties, without authenticating separate people.</p></details>
+<details><summary>Reconcile the two stores</summary><p>In the morning review, choose a lost reply after approval. The CRM writes the batch and disconnects. Finance needs a matching key, amount and revision on every task before it can report. The evidence download includes the decision history, model evaluation, finance records and CRM readback.</p><a href="/api/export">Download current JSON evidence ↓</a> · <a href="/desk.html">Run the review →</a></details></section>
+<footer>Mitchell Finance · Independent working simulation. Test data and scenarios are fictional.</footer>
+</main></body></html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>AI finance operations · Mitchell Finance</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+<script defer src="/assistant.js"></script></head>
+<body>
+  <a class="skip" href="#nav">Skip to the workspaces</a>
+  <header>
+    <div class="wrap bar">
+      <button class="brand" data-page="overview" aria-label="Mitchell Finance overview">
+        <svg width="31" height="28" viewBox="0 0 36 32" aria-hidden="true"><path fill="#81d7ff" d="M1 29V3h7v26zM13 29V11h7v18z"/><path fill="#fff" d="M25 29V3h10v7h-3v19z"/></svg>
+        Mitchell Finance
+      </button>
+      <a class="product" href="/">← All workspaces</a>
+      <span class="demo">Fictional data</span>
+      <div class="bar-actions">
+        <button class="subtle" data-info><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>Guide</button>
+        <button class="subtle" data-reset><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>Restart</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="hero" aria-label="Your next decision">
+      <div class="wrap"><p class="loading">Opening the finance desk…</p></div>
+    </section>
+    <div id="error" class="wrap" role="alert"></div>
+    <nav id="nav" class="wrap" aria-label="Workspaces"></nav>
+    <div id="content" class="wrap"></div>
+    <div id="notice" role="status" class="sr"></div>
+  </main>
+  <footer class="wrap">
+    <span>Mitchell Finance &nbsp; / &nbsp; Independent demonstration</span>
+    <span>All records are fictional. No payments or customer messages leave this simulation.</span>
+  </footer>
+  <dialog aria-labelledby="dialog-title">
+    <form method="dialog"><button class="close" aria-label="Close panel">×</button></form>
+    <div id="detail"></div>
+  </dialog>
+  <noscript>This interactive demonstration needs JavaScript.</noscript>
+</body>
+</html>
